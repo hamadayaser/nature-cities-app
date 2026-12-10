@@ -16,7 +16,7 @@
     function start() {
       const set = a.shuffle(uniq()).slice(0, 6); let selE = null, selW = null, left = set.length;
       const wordsOrder = a.shuffle(set);
-      a.root.innerHTML = '<div class="pairs"><div class="col" id="c1">' + set.map((w) => '<div class="card em" data-id="' + w.id + '">' + w.e + '</div>').join('') + '</div><div class="col" id="c2">' + wordsOrder.map((w) => '<div class="card" dir="' + dirOf(a) + '" data-id="' + w.id + '">' + a.esc(W(w, a)) + '</div>').join('') + '</div></div>';
+      a.root.innerHTML = '<div class="pairs"><div class="col" id="c1">' + set.map((w) => '<div class="card em pic" data-id="' + w.id + '">' + (window.NBPic ? NBPic(w.id) : w.e) + '</div>').join('') + '</div><div class="col" id="c2">' + wordsOrder.map((w) => '<div class="card" dir="' + dirOf(a) + '" data-id="' + w.id + '">' + a.esc(W(w, a)) + '</div>').join('') + '</div></div>';
       a.hud('<span>' + (round + 1) + '/' + rounds + '</span><span>✖ ' + mistakes + '</span>');
       a.root.onclick = (e) => {
         const c = e.target.closest('.card'); if (!c || c.classList.contains('ok')) return;
@@ -39,7 +39,7 @@
     const set = a.shuffle(uniq()).slice(0, 8); let cards = [];
     set.forEach((w) => { cards.push({ id: w.id, k: 'e', v: w.e }); cards.push({ id: w.id, k: 'w', v: W(w, a) }); });
     cards = a.shuffle(cards); let open = [], moves = 0, found = 0, lock = false;
-    a.root.innerHTML = '<div class="mem">' + cards.map((c, i) => '<div class="mc" data-i="' + i + '"><div class="bk">❓</div><div class="fr ' + (c.k === 'w' ? 'tx' : '') + '" dir="' + dirOf(a) + '">' + a.esc(c.v) + '</div></div>').join('') + '</div>';
+    a.root.innerHTML = '<div class="mem">' + cards.map((c, i) => '<div class="mc" data-i="' + i + '"><div class="bk">❓</div><div class="fr ' + (c.k === 'w' ? 'tx' : 'pic') + '" dir="' + dirOf(a) + '">' + (c.k === 'e' && window.NBPic ? NBPic(c.id) : a.esc(c.v)) + '</div></div>').join('') + '</div>';
     a.hud('<span>' + a.t('moves') + ': 0</span>');
     a.root.onclick = (e) => {
       const el = e.target.closest('.mc'); if (!el || lock || el.classList.contains('f')) return;
@@ -76,7 +76,10 @@
 
   /* 4) الاختلافات */
   G.diff = (a) => {
-    const d = a.shuffle(DIFFS)[0]; let found = []; let mistakes = 0;
+    let seen = []; try { seen = JSON.parse(localStorage.getItem('nbDiffSeen') || '[]'); } catch (e) { /* ignore */ }
+    let pool = DIFFS.filter((x) => !seen.includes(x.id)); if (!pool.length) { pool = DIFFS; seen = []; }
+    const d = a.shuffle(pool)[0]; seen.push(d.id); try { localStorage.setItem('nbDiffSeen', JSON.stringify(seen)); } catch (e) { /* ignore */ }
+    let found = []; let mistakes = 0;  // كل مرة صورة جديدة لحد ما الصور كلها تخلص
     a.root.innerHTML = '<div class="diff"><div class="dimg" data-s="a"><img src="img/diff/' + d.id + '_a.webp" alt=""></div><div class="dimg" data-s="b"><img src="img/diff/' + d.id + '_b.webp" alt=""></div></div>';
     const upd = () => a.hud('<span>' + a.t('found') + ' ' + found.length + '/5</span><span>✖ ' + mistakes + '</span>'); upd();
     a.root.onclick = (e) => {

@@ -203,7 +203,7 @@
       const c = document.createElement('button'); c.className = 'mem-card'; c.textContent = '❓'; c.dir = dir();
       c.addEventListener('click', () => {
         if (lock || c.classList.contains('flipped') || c.classList.contains('matched')) return;
-        c.classList.add('flipped'); c.textContent = item.txt; if (item.em) c.style.fontSize = '2rem';
+        c.classList.add('flipped'); if (item.em && window.NBPic) { c.innerHTML = NBPic(item.id); c.classList.add('pic'); } else { c.textContent = item.txt; if (item.em) c.style.fontSize = '2rem'; }
         if (!first) { first = { c, item }; return; }
         lock = true; moves++;
         if (first.item.id === item.id) {

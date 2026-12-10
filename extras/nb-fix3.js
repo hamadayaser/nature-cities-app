@@ -11,6 +11,9 @@
   const tx = (o) => (o && (o[L()] || o.en)) || '';
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+  /* ---------- 6) صور الكروت (Magnific) بدل الأيقونات ---------- */
+  window.NBPic = function (id) { return '<img class="nbpic" src="img/cards/w' + String(id).padStart(3, '0') + '.webp" alt="" draggable="false">'; };
+
   /* ---------- 1) تغيير اللغة مايطلّعش أي صوت ---------- */
   const prevApply = applyLanguage;
   applyLanguage = function () {
