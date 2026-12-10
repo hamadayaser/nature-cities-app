@@ -432,3 +432,76 @@ main:has(#view-home.active.h2-on){padding-bottom:4px!important;padding-top:10px!
 .nbx.lab .shaking{animation:labShake .25s infinite}
 @keyframes labShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .nbx.lab .lab-mem{grid-template-columns:repeat(4,1fr)}
+
+/* ===== تعديلات المراجعة (ديسمبر 2026) ===== */
+/* 3) صح / خطأ: علامة صغيرة فوق، ماتغطيش على اللعبة */
+#fbFlash{top:76px!important;font-size:clamp(.95rem,2.2vw,1.25rem)!important;padding:7px 16px!important;border-radius:999px!important;box-shadow:0 6px 16px rgba(0,0,0,.18)!important}
+@media (orientation: landscape) and (max-height: 600px){#fbFlash{top:54px!important}}
+/* 19) اسم "لوحة الشرف" يبان كامل في مربعات البداية + شيل "رحلة تفاعلية مع لانجو" */
+.h2-tile b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.15!important}
+.h2-tile>span:last-child{overflow:visible!important}
+#uiBrandSub{display:none!important}
+/* 16) أسماء كل تحديات الكلمات تبان كاملة (مش أيقونة بس) */
+#view-vocab .section-head > div:last-child{display:flex;flex-wrap:wrap;gap:6px}
+#view-vocab [data-vgame] span{display:inline!important}
+@media (orientation: landscape) and (max-height: 600px){
+  #view-vocab [data-vgame]{font-size:.74rem;padding:6px 9px}
+}
+/* 12) بار تشغيل القصة: سطر واحد رفيع عشان النص ياخد مساحة أكبر */
+@media (orientation: landscape) and (pointer: coarse){
+  .text-col .audio-controls{padding:6px 10px!important;gap:0!important;display:flex!important;align-items:center;flex-wrap:nowrap}
+  .text-col .audio-controls .audio-row{order:1;margin:0!important;gap:6px!important;flex:0 0 auto}
+  .text-col .audio-controls .audio-progress{order:2;flex:1 1 auto;min-width:60px;margin:0 8px!important}
+  .text-col .audio-controls .audio-status{order:3;flex:0 0 auto;margin:0!important;font-size:.72rem!important}
+  .text-col .audio-controls #audioSourceLabel{display:none}
+  .text-col .audio-controls .play-btn{padding:6px 12px!important;font-size:.82rem!important}
+  .text-col .audio-controls .speed-btn{padding:5px 8px!important;font-size:.78rem!important}
+  .text-col .upload-audio-label{display:none!important}
+}
+@media (orientation: landscape) and (max-height: 600px){
+  .story-hint{display:none!important}
+}
+/* 18) أسهم التحكم في لعبة الهرب من العاصفة */
+.nbx .dodge .dg-btn{position:absolute;bottom:34px;width:clamp(56px,9vw,84px);height:clamp(56px,9vw,84px);border-radius:50%;border:3px solid rgba(255,255,255,.85);
+  background:rgba(15,23,42,.45);color:#fff;font-size:clamp(1.4rem,3vw,2rem);font-weight:900;display:flex;align-items:center;justify-content:center;
+  touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;backdrop-filter:blur(2px);z-index:2}
+.nbx .dodge .dg-l{left:18px}.nbx .dodge .dg-r{right:18px}
+.nbx .dodge .dg-btn.on{background:rgba(249,115,22,.85);transform:scale(.94)}
+/* 2) تقدّم لوحة الشرف في الاتجاه الصح */
+#honorPop .hp-n{unicode-bidi:isolate}
+/* 4) تفاصيل التقدّم في لوحة الشرف */
+.stat-box.hd-click{cursor:pointer;transition:transform .15s,box-shadow .15s;position:relative}
+.stat-box.hd-click:hover,.stat-box.hd-click:focus-visible{transform:translateY(-2px);box-shadow:0 8px 18px rgba(37,99,235,.18);outline:none}
+.stat-box.hd-click::after{content:'›';position:absolute;top:4px;inset-inline-end:8px;font-weight:900;color:#2563eb;opacity:.6}
+#hdHint{margin:8px 0 0;font-size:.82rem;font-weight:700;color:#64748b;text-align:center}
+#hdModal{position:fixed;inset:0;z-index:9997;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;padding:14px}
+#hdModal.show{display:flex}
+#hdModal .hd-card{background:#fff;border-radius:22px;width:min(640px,100%);max-height:88dvh;display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(0,0,0,.3);overflow:hidden}
+#hdModal .hd-head{display:flex;align-items:center;gap:10px;padding:14px 16px 8px}
+#hdModal .hd-head h3{flex:1;font-weight:900;font-size:1.15rem;margin:0}
+#hdModal .hd-head b{font-weight:900;color:#2563eb;direction:ltr;unicode-bidi:isolate}
+#hdModal .hd-x{border:0;background:#f1f5f9;border-radius:50%;width:34px;height:34px;font-size:1rem;cursor:pointer}
+#hdModal .hd-bar{height:10px;margin:0 16px 10px;background:#e2e8f0;border-radius:99px;overflow:hidden}
+#hdModal .hd-bar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#16a34a);border-radius:99px}
+#hdModal .hd-list{overflow:auto;padding:0 12px 14px;display:flex;flex-direction:column;gap:6px}
+#hdModal .hd-row{display:flex;align-items:center;gap:10px;border:2px solid #e2e8f0;background:#fff;border-radius:14px;padding:9px 12px;font-family:inherit;font-weight:800;font-size:.92rem;cursor:pointer;text-align:start;color:#0f172a}
+#hdModal .hd-row.ok{background:#f0fdf4;border-color:#86efac}
+#hdModal .hd-st{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#e2e8f0;color:#64748b;flex:0 0 auto}
+#hdModal .hd-row.ok .hd-st{background:#22c55e;color:#fff}
+#hdModal .hd-lb{flex:1;min-width:0}
+#hdModal .hd-tag{font-size:.78rem;color:#2563eb;flex:0 0 auto}
+#hdModal .hd-row.ok .hd-tag{color:#16a34a}
+#hdModal .hd-sub{margin:0 4px 6px;font-size:.85rem;color:#64748b;font-weight:700}
+#hdModal .hd-all{text-align:center;font-weight:900;font-size:1.1rem;padding:18px}
+#hdModal .hd-words{display:flex;flex-wrap:wrap;gap:6px}
+#hdModal .hd-w{border:2px solid #e2e8f0;background:#fff;border-radius:12px;padding:6px 10px;font-family:inherit;font-weight:800;font-size:.86rem;cursor:pointer;display:flex;align-items:center;gap:6px}
+#hdModal .hd-w span{font-size:1.15rem}
+/* 8) هل تعلم + سؤال وجواب: مستطيل لكل فقرة */
+.dyk-wrap{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.dyk-box{display:flex;gap:12px;align-items:flex-start;background:#fff;border:3px solid #f97316;border-radius:18px;padding:12px 14px;line-height:1.9;font-weight:700;color:#1e3a8a}
+.dyk-tag{flex:0 0 auto;background:linear-gradient(135deg,#c4b5fd,#a78bfa);color:#b91c1c;font-weight:900;border-radius:12px;padding:6px 10px;white-space:nowrap;font-size:.95rem}
+.dyk-t{flex:1;min-width:0}
+.qa-card.nbqa .qa-a p{margin:0 0 6px;line-height:1.9}
+.qa-card.nbqa .qa-a ul{margin:4px 0 0;padding-inline-start:22px;line-height:1.9}
+.qa-card.nbqa .qa-a li{margin-bottom:4px}
+.qa-sp{color:#16a34a;font-weight:900}

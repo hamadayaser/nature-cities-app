@@ -965,8 +965,14 @@ function highlightWordAtRatio(ratio, ch) {
   document.querySelectorAll('.story-line').forEach(l => l.classList.remove('active-line'));
   const curEl = wordEls[idx];
   if (curEl) {
-    curEl.parentElement.classList.add('active-line');
-    curEl.parentElement.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    const ln = curEl.parentElement; ln.classList.add('active-line');
+    // السطر الشغال يفضل في نص منطقة النص (مايستخبّاش تحت بار التشغيل)، ومن غير ما الصفحة كلها تتحرك
+    if (window.__lastLine !== ln) {
+      window.__lastLine = ln;
+      const pn = document.getElementById('storyTextPanel');
+      if (pn) { const pr = pn.getBoundingClientRect(), er = ln.getBoundingClientRect();
+        pn.scrollTo({ top: pn.scrollTop + (er.top - pr.top) - (pn.clientHeight - er.height) / 2, behavior: 'smooth' }); }
+    }
   }
   setSceneByRatio(ratio, ch);
 }
@@ -1022,6 +1028,7 @@ function openChapter(chId, keepView) {
   timerElapsed = 0;
 
   // Did You Know & Q&A
+  if (window.NBRenderQA && window.NBRenderQA(ch)) { /* هل تعلم: مستطيل لكل فقرة زي الكتاب */ } else {
   document.getElementById('dykBanner').textContent = data.didYouKnow.join(' ');
   const acc = document.getElementById('qaAccordion');
   acc.innerHTML = '';
@@ -1032,6 +1039,7 @@ function openChapter(chId, keepView) {
     card.querySelector('.qa-q').addEventListener('click', () => card.classList.toggle('open'));
     acc.appendChild(card);
   });
+  }
 
   const doneBtn = document.getElementById('markChapterDoneBtn');
   if (state.readChapters.includes(ch.id)) {
@@ -1637,6 +1645,8 @@ applyLanguage();
 <script src="extras/nb-home.js"></script>
 <script src="extras/nb-back.js"></script>
 <script src="extras/nb-labs.js"></script>
+<script src="extras/nb-qa.js"></script>
+<script src="extras/nb-fix3.js"></script>
 <script>if('serviceWorker' in navigator && location.protocol.startsWith('http')){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
 </body>
 </html>

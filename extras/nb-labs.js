@@ -315,7 +315,7 @@
       html: () => '<div class="lab-w lab-volc" id="labW"><div class="lab-big" id="vEm">🏔️</div><div class="lab-meter"><i id="vBar" style="width:0%"></i></div><div class="lab-cap" id="vCap"></div></div>',
       init(st) { this.st = st; this.step(0, 8); },
       step(score, n) {
-        const st = this.st; if (!st) return; const p = Math.round(score / n * 100);
+        const st = this.st; if (!st || !$('#vBar', st)) return; const p = Math.round(score / n * 100);
         $('#vBar', st).style.width = p + '%';
         $('#vEm', st).textContent = p < 35 ? '🏔️' : p < 75 ? '🌋💨' : '🌋🔥💥';
         $('#vCap', st).textContent = tx(U('كل إجابة صح بتسخّن الصهارة… وصّلها للثوران!', 'Each right answer heats the magma… make it erupt!', 'Chaque bonne réponse chauffe le magma… fais-le entrer en éruption !', 'Jede richtige Antwort heizt das Magma auf … bring den Vulkan zum Ausbruch!'));
@@ -359,6 +359,7 @@
     const hud = () => ($('#labHud', st).innerHTML = '<span>' + esc(tx(T.q)) + ' ' + Math.min(i + 1, n) + '/' + n + '</span><span>⭐ ' + score + '</span>');
     function next() {
       stopT();
+      if (!$('#labQ', st)) return; // اللاعب خرج من اللعبة قبل السؤال اللي بعده
       if (i >= n) { finishLab(id, starsOf(score, n), score + '/' + n + ' ' + tx(T.score)); return; }
       hud();
       const q = qs[i]; const opts = shuffle(q.o.map((o, k) => ({ o, ok: k === 0 })));
@@ -371,6 +372,7 @@
         const right = k != null && opts[k].ok;
         if (right) { score++; btns[k].classList.add('correct'); }
         else { if (k != null) btns[k].classList.add('wrong'); else box.insertAdjacentHTML('beforeend', '<div class="lab-timeup">' + esc(tx(T.timeUp)) + '</div>'); btns[opts.findIndex((x) => x.ok)].classList.add('correct'); }
+        if (!$('#labQ', st)) return;
         w.step(score, n); hud();
         i++; setTimeout(next, right ? 1100 : 1900);
       };

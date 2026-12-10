@@ -92,13 +92,13 @@
   const stopAll = () => { timers.forEach((t) => { clearInterval(t); cancelAnimationFrame(t); }); timers = []; };
   function say(text) { if (window.NBSpeak) return window.NBSpeak(text, L()); try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = (LANGS[L()] || LANGS.en).speech; u.rate = 0.95; speechSynthesis.speak(u); } catch (e) { /* ignore */ } }
   function beep(type) {
+    if (type === 'ok' || type === 'bad') { NBFb.hit(type); return; } // الصوت الموحّد بيطلع من NBFb
     try {
       const A = window.__ac || (window.__ac = new (window.AudioContext || window.webkitAudioContext)());
       const o = A.createOscillator(), g = A.createGain(); const f = { ok: [660, 990], bad: [220, 160], pop: [520, 700], win: [523, 1046] }[type] || [440, 440];
       o.type = type === 'bad' ? 'sawtooth' : 'sine'; o.frequency.setValueAtTime(f[0], A.currentTime); o.frequency.exponentialRampToValueAtTime(f[1], A.currentTime + 0.18);
       g.gain.setValueAtTime(0.12, A.currentTime); g.gain.exponentialRampToValueAtTime(0.001, A.currentTime + 0.25); o.connect(g); g.connect(A.destination); o.start(); o.stop(A.currentTime + 0.26);
     } catch (e) { /* ignore */ }
-    if (type === 'ok' || type === 'bad') NBFb.hit(type);
   }
   function endCard(st, opts) {
     const ov = document.createElement('div'); ov.className = 'ov';
@@ -119,39 +119,67 @@
     const draw = () => { hud.innerHTML = '<span>' + esc(tx(S.round)) + ' ' + Math.min(round, ROUNDS) + '/' + ROUNDS + '</span><span>✖ ' + wrong + '</span>'; $('#bPic', st).textContent = target.e; };
     draw(); say(W(target));
     $('#bSay', st).onclick = () => say(W(target));
-    let items = [], last = performance.now(), spawnIn = 0;
+    let items = [], last = performance.now(), spawnIn = 0.6;
+    // الصعوبة: كل ما الطفل يجاوب صح، البالونة الصح تقل في الظهور والبالونات تسرع شوية
+    let streak = 0, sinceTarget = 0, missed = false, deck = [];
+    const level = () => Math.min(1, (round - 1) / (ROUNDS - 1)); // من 0 لـ 1 على مدار الـ10 أدوار
+    function nextWrong() {
+      // الكلمات الغلط من كوتشينة متلخبطة: ماتتكررش لحد ما الكوتشينة تخلص، ومش موجودة على الشاشة دلوقتي
+      for (let tries = 0; tries < 3; tries++) {
+        if (!deck.length) deck = shuffle(pool.filter((x) => x.id !== target.id));
+        const onScreen = new Set(items.map((b) => b.w.id));
+        const i = deck.findIndex((x) => x.id !== target.id && !onScreen.has(x.id));
+        if (i >= 0) return deck.splice(i, 1)[0];
+        deck = [];
+      }
+      return shuffle(pool.filter((x) => x.id !== target.id))[0];
+    }
     function spawn() {
-      const hasTarget = items.some((b) => b.w.id === target.id);
-      const w = (!hasTarget || Math.random() < 0.3) ? target : shuffle(pool.filter((x) => x.id !== target.id))[0];
+      const hasTarget = items.some((b) => !b.done && b.w.id === target.id);
+      // أول بالونة في كل دور مش الصح، وبعدها الصح بيظهر بعد عدد بالونات بيزيد مع الصعوبة
+      const gap = 2 + Math.round(level() * 3) + (streak >= 3 ? 1 : 0);
+      const chance = Math.max(0.14, 0.42 - level() * 0.28);
+      let isTarget = false;
+      if (!hasTarget && sinceTarget >= 1) {
+        if (missed) isTarget = true;                        // الصح طار من غير ما ياخد باله: يرجع على طول
+        else if (sinceTarget >= gap) isTarget = true;       // ضمان إنه يظهر
+        else isTarget = Math.random() < chance;
+      }
+      const w = isTarget ? target : nextWrong();
+      if (isTarget) { sinceTarget = 0; missed = false; } else sinceTarget++;
       const el = document.createElement('button'); el.className = 'balloon'; el.dir = dir();
       el.style.background = colors[Math.floor(Math.random() * colors.length)];
-      el.style.left = (4 + Math.random() * 74) + '%'; el.textContent = W(w);
-      const b = { el, w, y: -80, v: 38 + Math.random() * 22 + round * 2 };
+      // مكان عشوائي بعيد عن آخر بالونة
+      let x = 4 + Math.random() * 74; const lastB = items[items.length - 1];
+      if (lastB && Math.abs(lastB.x - x) < 16) x = (x + 37) % 78 + 4;
+      el.style.left = x + '%'; el.textContent = W(w);
+      const b = { el, w, x, y: -80, v: 34 + Math.random() * 18 + level() * 40 };
       el.addEventListener('click', () => pop(b));
       arena.appendChild(el); items.push(b);
     }
     function pop(b) {
       if (!run || b.done) return;
       if (b.w.id === target.id) {
-        b.done = 1; beep('ok'); b.el.classList.add('bl-ok'); say(W(target));
+        b.done = 1; beep('ok'); b.el.classList.add('bl-ok'); say(W(target)); streak++;
         setTimeout(() => b.el.remove(), 250);
         items.filter((x) => x !== b).forEach((x) => { x.done = 1; x.el.classList.add('bl-fade'); setTimeout(() => x.el.remove(), 300); });
         items = [];
         if (round >= ROUNDS) { finish(); return; }
-        round++; target = pool[pi++ % pool.length]; draw(); setTimeout(() => say(W(target)), 400); spawnIn = 0.4;
+        round++; target = pool[pi++ % pool.length]; deck = []; sinceTarget = 0; missed = false;
+        draw(); setTimeout(() => say(W(target)), 400); spawnIn = 0.5;
       } else {
-        beep('bad'); wrong++; draw(); b.el.classList.add('bl-bad'); setTimeout(() => b.el.classList.remove('bl-bad'), 400);
+        beep('bad'); wrong++; streak = 0; draw(); b.el.classList.add('bl-bad'); setTimeout(() => b.el.classList.remove('bl-bad'), 400);
       }
     }
     function loop(now) {
       if (!run || !document.body.contains(arena)) return;
       const dt = Math.min(0.05, (now - last) / 1000); last = now; spawnIn -= dt;
-      if (spawnIn <= 0) { spawn(); spawnIn = 1.1; }
+      if (spawnIn <= 0) { spawn(); spawnIn = 1.15 - level() * 0.35; }
       const H = arena.clientHeight;
       items = items.filter((b) => {
         if (b.done) return false;
         b.y += b.v * dt; b.el.style.bottom = b.y + 'px';
-        if (b.y > H + 10) { b.el.remove(); return false; } // البالونة طارت: بييجي غيرها، اللعبة مكملة
+        if (b.y > H + 10) { b.el.remove(); if (b.w.id === target.id) missed = true; return false; } // الصح طار: يرجع تاني
         return true;
       });
       timers.push(requestAnimationFrame(loop));
@@ -268,7 +296,7 @@
   function honorPop(a, b) {
     let h = document.getElementById('honorPop');
     if (!h) { h = document.createElement('div'); h.id = 'honorPop'; document.body.appendChild(h); }
-    h.innerHTML = '<div class="hp-t">' + esc(tx(S.honor)) + '</div><div class="hp-n">' + a + '% ➜ <b>' + b + '%</b></div><div class="hp-bar"><i style="width:' + a + '%"></i></div>';
+    h.innerHTML = '<div class="hp-t">' + esc(tx(S.honor)) + '</div><div class="hp-n" dir="' + dir() + '">' + a + '% ' + (L() === 'ar' ? '⬅' : '➜') + ' <b>' + b + '%</b></div><div class="hp-bar" dir="' + dir() + '"><i style="width:' + a + '%"></i></div>';
     h.className = 'show';
     requestAnimationFrame(() => requestAnimationFrame(() => { const i = h.querySelector('i'); if (i) i.style.width = b + '%'; }));
     clearTimeout(h._t); h._t = setTimeout(() => (h.className = ''), 3800);

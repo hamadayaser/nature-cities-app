@@ -155,27 +155,43 @@
 
   /* 8) اهرب من العاصفة */
   G.dodge = (a) => {
-    a.root.innerHTML = '<div class="dodge"><canvas></canvas></div>';
+    // صعوبة تدريجية: يبدأ بطيء وقليل، وكل ثانية يزيد شوية + سهمين يمين وشمال للتحكم
+    a.root.innerHTML = '<div class="dodge"><canvas></canvas>' +
+      '<button class="dg-btn dg-l" aria-label="left">◀</button><button class="dg-btn dg-r" aria-label="right">▶</button></div>';
     const cv = $('canvas', a.root), c = cv.getContext('2d'); const box = $('.dodge', a.root);
     const Wd = (cv.width = 1180), Hd = (cv.height = 520);
     const img = new Image(); img.src = 'img/kids/fady.webp';
-    const p = { x: Wd / 2, w: 70, h: 120 }; let items = [], lives = 3, score = 0, t = 0, spawn = 0, run = true, last = performance.now(), keys = {}; const DUR = 40; let tl = DUR;
+    const DUR = 45;
+    const p = { x: Wd / 2, w: 70, h: 120 }; let items = [], lives = 3, score = 0, t = 0, spawn = 1.2, run = true, last = performance.now(), keys = {}; let tl = DUR;
     const toX = (e) => { const r = cv.getBoundingClientRect(); const cx = (e.touches ? e.touches[0].clientX : e.clientX); p.x = Math.max(40, Math.min(Wd - 40, (cx - r.left) / r.width * Wd)); };
-    box.addEventListener('pointermove', toX); box.addEventListener('pointerdown', toX);
+    cv.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' || e.buttons) toX(e); }); cv.addEventListener('pointerdown', toX);
     const kd = (e) => (keys[e.key] = 1), ku = (e) => (keys[e.key] = 0); addEventListener('keydown', kd); addEventListener('keyup', ku);
+    // الأسهم: دوس ودوّم = الولد يتحرك
+    [['.dg-l', 'ArrowLeft'], ['.dg-r', 'ArrowRight']].forEach(([sel, k]) => {
+      const bt = $(sel, a.root);
+      const on = (e) => { e.preventDefault(); e.stopPropagation(); keys[k] = 1; bt.classList.add('on'); };
+      const off = (e) => { if (e) e.stopPropagation(); keys[k] = 0; bt.classList.remove('on'); };
+      bt.addEventListener('pointerdown', on); ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => bt.addEventListener(ev, off));
+      bt.addEventListener('contextmenu', (e) => e.preventDefault());
+    });
     const hud = () => a.hud('<span>❤️ ' + lives + '</span><span>⭐ ' + score + '</span><span>⏱ ' + Math.ceil(tl) + '</span>'); hud();
     const stars = []; for (let i = 0; i < 40; i++) stars.push([Math.random() * Wd, Math.random() * 300, Math.random() * 2 + .5]);
     let flash = 0;
     function loop(now) {
       if (!run) return; const dt = Math.min(.05, (now - last) / 1000); last = now; t += dt; tl -= dt; spawn -= dt;
-      if (keys.ArrowLeft) p.x -= 520 * dt; if (keys.ArrowRight) p.x += 520 * dt; p.x = Math.max(40, Math.min(Wd - 40, p.x));
-      const level = 1 + t / 14;
-      if (spawn <= 0) { spawn = Math.max(.22, .7 - t * .008); const r = Math.random(); items.push({ x: 40 + Math.random() * (Wd - 80), y: -40, v: (200 + Math.random() * 150) * level * .8, k: r < .45 ? 'bolt' : r < .62 ? 'rock' : 'star' }); }
+      if (keys.ArrowLeft) p.x -= 560 * dt; if (keys.ArrowRight) p.x += 560 * dt; p.x = Math.max(40, Math.min(Wd - 40, p.x));
+      const lv = Math.min(1, t / DUR);                 // من 0 (سهل) لـ 1 (صعب)
+      if (spawn <= 0) {
+        spawn = 1.25 - lv * 0.9;                        // كل 1.25 ث في الأول ← كل 0.35 ث في الآخر
+        const danger = 0.45 + lv * 0.3;                 // نسبة البرق والصخور تزيد
+        const r = Math.random();
+        items.push({ x: 40 + Math.random() * (Wd - 80), y: -40, v: (150 + Math.random() * 80) * (0.75 + lv * 1.1), k: r < danger * 0.7 ? 'bolt' : r < danger ? 'rock' : 'star' });
+      }
       c.clearRect(0, 0, Wd, Hd);
       const g = c.createLinearGradient(0, 0, 0, Hd); g.addColorStop(0, '#231b45'); g.addColorStop(.6, '#4a3b86'); g.addColorStop(1, '#ff9a62'); c.fillStyle = g; c.fillRect(0, 0, Wd, Hd);
       c.fillStyle = 'rgba(255,255,255,.7)'; stars.forEach((s) => c.fillRect(s[0], s[1], s[2], s[2]));
       c.fillStyle = '#2b2150'; c.fillRect(0, Hd - 26, Wd, 26);
-      if (Math.random() < .004) flash = .5; if (flash > 0) { c.fillStyle = 'rgba(255,255,255,' + flash + ')'; c.fillRect(0, 0, Wd, Hd); flash -= dt * 2; }
+      if (Math.random() < .003 + lv * .004) flash = .5; if (flash > 0) { c.fillStyle = 'rgba(255,255,255,' + flash + ')'; c.fillRect(0, 0, Wd, Hd); flash -= dt * 2; }
       c.font = '46px serif'; c.textAlign = 'center';
       items.forEach((it) => { it.y += it.v * dt; c.fillText(it.k === 'bolt' ? '⚡' : it.k === 'rock' ? '🪨' : '⭐', it.x, it.y + 16); });
       const py = Hd - 26 - p.h;

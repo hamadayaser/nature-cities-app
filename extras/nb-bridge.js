@@ -64,8 +64,15 @@
     };
     if (arPlayer.readyState >= 1) go(); else { arPlayer.addEventListener('loadedmetadata', go, { once: true }); arPlayer.load(); setTimeout(() => { if (arPlayer.readyState < 1) { arOK = false; fallback(text, code); } }, 2500); }
   }
+  // مايتنطقش أي كلام وقت تغيير اللغة، ولا برّه قسمي الألعاب والكلمات
+  window.NBMuted = function () {
+    if (Date.now() < (window.__nbMuteUntil || 0)) return true;
+    const on = (id) => { const e = document.getElementById(id); return e && e.classList.contains('active'); };
+    return !(on('view-games') || on('view-vocab'));
+  };
   function speak(text, code) {
     try {
+      if (window.NBMuted()) return;
       if (code === 'ar') {
         const sg = arSeg(text);
         if (sg) { try { speechSynthesis.cancel(); } catch (e) { /* ignore */ } playSeg(sg, text, code); return; }
@@ -87,7 +94,7 @@
   }
   window.NBSpeak = speak;
   function sfx(type) {
-    if (window.NBFb && (type === 'ok' || type === 'bad')) window.NBFb.hit(type); // عداد صح/خطأ
+    if (type === 'ok' || type === 'bad') { if (window.NBFb) window.NBFb.hit(type); return; } // العداد + الصوت الموحّد من NBFb
     try {
       const A = window.__ac || (window.__ac = new (window.AudioContext || window.webkitAudioContext)());
       const o = A.createOscillator(), g = A.createGain();
