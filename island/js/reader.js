@@ -93,19 +93,49 @@
     // تحميل مسبق للصور
     imgs.forEach(([id]) => { const im = new Image(); im.src = A.img(id); });
 
+    /* كاميرا مستمرة: كل 5 ثواني حركة جديدة ناعمة تبدأ من مكان اللي قبلها */
+    const cams = [null, null];
+    const MOVES = ['zin', 'panL', 'zout', 'panR', 'tiltU', 'zin2', 'tiltD', 'panL'];
+    function lim(s) { return 50 * (s - 1) / s * .82; }
+    function nextState(cur, mv) {
+      let { s, x, y } = cur;
+      switch (mv) {
+        case 'zin': s = Math.min(1.18, s + .09); x *= .5; y *= .5; break;
+        case 'zin2': s = 1.17; x = (Math.random() - .5) * lim(1.17); y = (Math.random() - .5) * lim(1.17) * .6; break;
+        case 'zout': s = 1.05; x *= .3; y *= .3; break;
+        case 'panL': s = Math.max(s, 1.12); x = -lim(s); break;
+        case 'panR': s = Math.max(s, 1.12); x = lim(s); break;
+        case 'tiltU': s = Math.max(s, 1.12); y = -lim(s) * .7; break;
+        case 'tiltD': s = Math.max(s, 1.12); y = lim(s) * .7; break;
+        default: break;
+      }
+      const m = lim(s); x = Math.max(-m, Math.min(m, x)); y = Math.max(-m, Math.min(m, y));
+      return { s, x, y };
+    }
+    const tf = (st) => `scale(${st.s.toFixed(4)}) translate(${st.x.toFixed(3)}%,${st.y.toFixed(3)}%)`;
+    function startCamera(im, k) {
+      const slot = layer; if (cams[slot]) cams[slot].stop = true;
+      const cam = { stop: false, st: { s: 1.05 + (k % 2) * .06, x: 0, y: 0 }, i: k % MOVES.length };
+      cams[slot] = cam;
+      const step = () => {
+        if (cam.stop || !im.isConnected) return;
+        const from = cam.st, to = nextState(from, MOVES[cam.i % MOVES.length]); cam.i++;
+        let a;
+        try { a = im.animate([{ transform: tf(from) }, { transform: tf(to) }], { duration: 5000, easing: 'ease-in-out', fill: 'forwards' }); } catch (e) { return; }
+        cam.st = to; cam.anim = a;
+        a.onfinish = () => { if (!cam.stop) step(); };
+      };
+      step();
+      // الصورة اللي بتختفي تكمّل حركتها لحد ما تخلص الفيد وبعدين تقف
+      const other = cams[1 - slot]; if (other) setTimeout(() => { other.stop = true; }, 1300);
+    }
     function showImg(k, playing) {
       if (k === curImg || k < 0) return; curImg = k;
       const [id, tag] = imgs[k];
       layer = 1 - layer; const sc = scs[layer], im = A.$('img', sc);
       im.src = A.img(id);
       // حركة كاميرا هادية ومتعمّدة: زووم بطيء مع ميل ناحية مختلفة كل مرة
-      dir = -dir; const nextT = nextImgTime(k); const dur = Math.min(22, Math.max(7, nextT ? nextT : 12)) * 1000;
-      const x1 = dir * 2.2, x2 = -dir * 1.8, y1 = (k % 3 - 1) * 1.2;
-      const zoomIn = k % 4 !== 3;
-      if (anim) { /* keep old animating while it fades */ }
-      try {
-        anim = im.animate([{ transform: `scale(${zoomIn ? 1.04 : 1.16}) translate(${x1}%,${y1}%)` }, { transform: `scale(${zoomIn ? 1.16 : 1.04}) translate(${x2}%,${-y1}%)` }], { duration: dur, easing: 'ease-in-out', fill: 'forwards' });
-      } catch (e) { /* old browsers */ }
+      startCamera(im, k);
       scs.forEach((s, i) => s.classList.toggle('on', i === layer));
       // المؤثرات
       fx.set(PART[tag] || '');
