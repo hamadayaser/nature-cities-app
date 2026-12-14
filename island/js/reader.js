@@ -79,9 +79,9 @@
     html += '</p>';
     const next = c < 15 ? `<div class="nextch"><button class="btn teal" id="nextCh">${A.esc(A.t('nextCh'))}</button></div>` : '';
     view.innerHTML = `<div class="reader">
-      <div class="stage"><div class="sc"><img alt=""></div><div class="sc"><img alt=""></div><div class="tint"></div><canvas></canvas><div class="flash"></div><div class="vig"></div><div class="chtitle">${c} • ${A.esc(ch.title)}</div></div>
+      <div class="stage"><div class="sc"><img alt=""></div><div class="sc"><img alt=""></div><div class="tint"></div><canvas></canvas><div class="flash"></div><div class="vig"></div></div>
       <div class="tpanel">${hasA ? '' : `<div class="noaudio">${A.esc(A.t('noAudio'))}</div>`}<div class="tscroll" lang="${L}">${html}${next}</div>
-      ${hasA ? `<div class="ctrl"><button class="play" id="pp">▶</button><button class="sm" id="rw" aria-label="-10">⟲</button><div class="prog" id="pg"><i></i></div><span class="tm" id="tm">0:00 / ${A.fmt(ch.d)}</span></div>` : ''}</div></div>`;
+      ${hasA ? `<div class="ctrl"><button class="play" id="pp">▶</button><button class="sm" id="rw" aria-label="-10">⟲</button><button class="sm spd" id="spd">${(A.SV.rate || 1)}×</button><div class="prog" id="pg"><i></i></div><span class="tm" id="tm">0:00 / ${A.fmt(ch.d)}</span></div>` : ''}</div></div>`;
     const stage = A.$('.stage', view), scs = A.$$('.sc', stage), tint = A.$('.tint', stage), flash = A.$('.flash', stage);
     const fx = FX(A.$('canvas', stage));
     const scroller = A.$('.tscroll', view), sns = A.$$('.sn', view);
@@ -153,10 +153,19 @@
     function setSn(i, scroll = true) {
       if (i === curSn) return; curSn = i;
       sns.forEach((s, j) => { s.classList.toggle('on', j === i); s.classList.toggle('past', j < i); });
-      if (scroll && sns[i]) {
-        const el = sns[i], top = el.offsetTop - scroller.clientHeight * .35;
-        scroller.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-      }
+      if (scroll && sns[i]) follow(0, true);
+    }
+    // النص بيطلع لفوق لوحده: الجملة اللي بتتقري تفضل ظاهرة كلها، ولو طويلة الشاشة تمشي معاها
+    let lastTop = -1;
+    function follow(frac, force) {
+      const el = sns[curSn]; if (!el) return;
+      const H = scroller.clientHeight, r = el.getBoundingClientRect(), sr = scroller.getBoundingClientRect();
+      const elTop = r.top - sr.top + scroller.scrollTop, elH = r.height;
+      let top;
+      if (elH <= H * .7) top = elTop - H * .18;
+      else top = elTop - H * .12 + Math.max(0, Math.min(1, frac)) * (elH - H * .6);
+      top = Math.max(0, Math.round(top));
+      if (force || Math.abs(top - lastTop) > 24) { lastTop = top; scroller.scrollTo({ top, behavior: 'smooth' }); }
     }
     function snForTime(t) { let k = 0; for (let i = 0; i < ch.t.length; i++) { if (ch.t[i] <= t + .12) k = i; else break; } return k; }
 
@@ -169,14 +178,20 @@
       const upd = () => {
         const t = audio.currentTime, d = audio.duration || ch.d;
         bar.style.width = (t / d * 100) + '%'; tm.textContent = `${A.fmt(t)} / ${A.fmt(d)}`;
-        setSn(snForTime(t)); showImg(imgForTime(t), !audio.paused);
-        if (t / d > .92) markRead();
+        const si = snForTime(t); setSn(si); showImg(imgForTime(t), !audio.paused);
+        const s0 = ch.t[si], s1 = ch.t[si + 1] || d; follow((t - s0) / Math.max(.5, s1 - s0), false);
+        if (t >= d - 1.5) markRead();
       };
       audio.addEventListener('timeupdate', upd);
       audio.addEventListener('play', () => { pp.textContent = '❚❚'; A.guide(''); });
       audio.addEventListener('pause', () => { pp.textContent = '▶'; });
       audio.addEventListener('ended', () => { pp.textContent = '▶'; markRead(); A.confetti(40); SFX.win(); });
       pp.addEventListener('click', () => { SFX.unlock(); if (audio.paused) audio.play().catch(() => {}); else audio.pause(); });
+      const RATES = [.75, 1, 1.25, 1.5];
+      const setRate = (r) => { audio.playbackRate = r; try { audio.preservesPitch = true; audio.webkitPreservesPitch = true; } catch (e) { /* */ } A.$('#spd', view).textContent = r + '×'; };
+      setRate(A.SV.rate || 1);
+      audio.addEventListener('loadedmetadata', () => setRate(A.SV.rate || 1));
+      A.$('#spd', view).addEventListener('click', () => { const i = RATES.indexOf(A.SV.rate || 1); A.SV.rate = RATES[(i + 1) % RATES.length]; A.save(); setRate(A.SV.rate); SFX.click(); A.toast((A.lang === 'ar' ? 'سرعة القراءة ' : A.lang === 'en' ? 'Reading speed ' : A.lang === 'fr' ? 'Vitesse ' : 'Tempo ') + A.SV.rate + '×', 'info', 900); });
       A.$('#rw', view).addEventListener('click', () => { audio.currentTime = Math.max(0, audio.currentTime - 10); upd(); });
       pg.addEventListener('click', (e) => {
         const r = pg.getBoundingClientRect(); let f = (e.clientX - r.left) / r.width; if (getComputedStyle(pg).direction === 'rtl') f = 1 - f;
