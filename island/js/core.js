@@ -54,7 +54,7 @@
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const pick = (a, n) => shuffle(a).slice(0, n);
   const fmt = (s) => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
-  const img = (id) => 'img/ch/' + id + '.webp';
+  const img = (id) => 'img/ch/' + id + (id === 'c04_01' ? '_' + (SV.lang || 'ar') : '') + '.webp';
 
   const App = {
     LANGS, LI, UI, SV, $, $$, esc, shuffle, pick, fmt, img,

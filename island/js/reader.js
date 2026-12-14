@@ -112,8 +112,11 @@
       const m = lim(s); x = Math.max(-m, Math.min(m, x)); y = Math.max(-m, Math.min(m, y));
       return { s, x, y };
     }
-    const tf = (st) => `scale(${st.s.toFixed(4)}) translate(${st.x.toFixed(3)}%,${st.y.toFixed(3)}%)`;
-    function startCamera(im, k) {
+    // صور مهمة أطرافها: حركة أهدى عشان مفيش حاجة تتقص
+    const GENTLE = { c14_12: .35 };
+    const tf = (st, g = 1) => `scale(${(1 + (st.s - 1) * g).toFixed(4)}) translate(${(st.x * g).toFixed(3)}%,${(st.y * g).toFixed(3)}%)`;
+    function startCamera(im, k, id) {
+      const g = GENTLE[id] || 1;
       const slot = layer; if (cams[slot]) cams[slot].stop = true;
       const cam = { stop: false, st: { s: 1.05 + (k % 2) * .06, x: 0, y: 0 }, i: k % MOVES.length };
       cams[slot] = cam;
@@ -121,7 +124,7 @@
         if (cam.stop || !im.isConnected) return;
         const from = cam.st, to = nextState(from, MOVES[cam.i % MOVES.length]); cam.i++;
         let a;
-        try { a = im.animate([{ transform: tf(from) }, { transform: tf(to) }], { duration: 5000, easing: 'ease-in-out', fill: 'forwards' }); } catch (e) { return; }
+        try { a = im.animate([{ transform: tf(from, g) }, { transform: tf(to, g) }], { duration: 5000, easing: 'ease-in-out', fill: 'forwards' }); } catch (e) { return; }
         cam.st = to; cam.anim = a;
         a.onfinish = () => { if (!cam.stop) step(); };
       };
@@ -135,7 +138,7 @@
       layer = 1 - layer; const sc = scs[layer], im = A.$('img', sc);
       im.src = A.img(id);
       // حركة كاميرا هادية ومتعمّدة: زووم بطيء مع ميل ناحية مختلفة كل مرة
-      startCamera(im, k);
+      startCamera(im, k, id);
       scs.forEach((s, i) => s.classList.toggle('on', i === layer));
       // المؤثرات
       fx.set(PART[tag] || '');
