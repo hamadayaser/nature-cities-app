@@ -113,8 +113,9 @@
     rounds: 8, init() { pSet = A.shuffle(window.G_PLANETS); },
     round(r, api) {
       const [im, txt] = pSet[r]; const wrong = A.pick(window.G_PLANETS.filter((p) => p[0] !== im), 2);
-      const box = document.createElement('div'); box.style.cssText = 'display:flex;gap:16px;align-items:center;width:100%;max-width:1150px;flex:1;min-height:0';
-      box.innerHTML = `<div style="flex:1.1;align-self:stretch;border-radius:22px;box-shadow:var(--sh);background:url(${A.img(im)}) center/cover"></div><div style="flex:1;display:flex;flex-direction:column;gap:14px;align-items:center"></div>`;
+      const box = document.createElement('div'); box.style.cssText = 'display:flex;gap:16px;align-items:stretch;width:100%;max-width:1150px;flex:1;min-height:0';
+      box.innerHTML = `<div style="flex:1.15;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center"><div class="frm" style="border-radius:22px;box-shadow:var(--sh);background:url(${A.img(im)}) center/cover"></div></div><div style="${A.sideCol}"></div>`;
+      A.frame169(box.firstElementChild, A.$('.frm', box));
       const side = box.lastElementChild;
       side.append(A.qbox(say(L4('مين ده اللي قابله الأمير الصغير؟', 'Who did the Little Prince meet here?', 'Qui le Petit Prince a-t-il rencontré ici ?', 'Wen traf der kleine Prinz hier?'))));
       const o = A.textOpts(api, [T(txt), T(wrong[0][1]), T(wrong[1][1])], 0); o.style.flexDirection = 'column'; side.append(o);
@@ -138,55 +139,72 @@
     },
   };
 
-  /* 14) رسام الجزيرة — فرشاة سحرية بترجّع ألوان الرسمة، أو ألوان حرة */
+  /* 14) رسام الجزيرة — صفحات تلوين بخطوط تقيلة: دوسة تلوّن المساحة كلها، أو فرشاة */
   A.GAMES.paint = {
     rounds: 1, noScore: true,
     round(r, api) {
-      let page = 0, tool = 'magic', color = '#ff6b5b', size = 34, cleanup;
-      const cols = ['magic', '#ff6b5b', '#f5b335', '#ffd76a', '#22b864', '#1fb5a3', '#3aa8ff', '#7b5cff', '#ff6fae', '#8a5a2b', '#ffffff'];
+      let page = 0, tool = 'fill', color = '#ff6b5b', size = 22;
+      const cols = ['#ff6b5b', '#ff9f43', '#ffd76a', '#22b864', '#9be15d', '#1fb5a3', '#3aa8ff', '#1e3a8a', '#7b5cff', '#ff6fae', '#f3c6a5', '#8a5a2b', '#9aa0a6', '#ffffff'];
       const wrap = document.createElement('div'); wrap.className = 'paintwrap';
-      wrap.innerHTML = `<div class="palette">${cols.map((c) => c === 'magic' ? '<button class="tool on" data-c="magic" title="magic">🪄</button>' : `<button class="sw" data-c="${c}" style="background:${c}"></button>`).join('')}
-        <button class="tool" data-s="18">•</button><button class="tool" data-s="34">●</button><button class="tool" data-s="60">⬤</button></div>
+      wrap.innerHTML = `<div class="palette">${cols.map((c, i) => `<button class="sw${i === 0 ? ' on' : ''}" data-c="${c}" style="background:${c}"></button>`).join('')}</div>
         <div class="paintcv"><canvas></canvas></div>
-        <div class="palette"><button class="tool" id="pPrev">◀</button><button class="tool" id="pNext">▶</button><button class="tool" id="pClr">🧽</button><button class="tool" id="pDone" style="background:var(--ok);color:#fff">✔</button></div>`;
-      api.body.append(A.qbox(say(L4('لوّن الرسمة بالفرشاة السحرية 🪄 أو بالألوان اللي تحبها!', 'Color the picture with the magic brush 🪄 or your own colors!', 'Colorie avec le pinceau magique 🪄 ou tes couleurs !', 'Male mit dem Zauberpinsel 🪄 oder deinen Farben!'))), wrap);
+        <div class="palette"><button class="tool on" data-t="fill" title="fill">🪣</button><button class="tool" data-t="brush" title="brush">🖌️</button><button class="tool" id="pUndo">↩️</button><button class="tool" id="pPrev">◀</button><button class="tool" id="pNext">▶</button><button class="tool" id="pClr">🧽</button><button class="tool" id="pDone" style="background:var(--ok);color:#fff">✔</button></div>`;
+      const qb = A.qbox(say(L4('دوس على أي مساحة 🪣 تتلوّن كلها، أو لوّن بالفرشاة 🖌️', 'Tap any area 🪣 to fill it, or use the brush 🖌️', 'Touche une zone 🪣 pour la colorier, ou prends le pinceau 🖌️', 'Tippe auf eine Fläche 🪣 zum Ausmalen oder nimm den Pinsel 🖌️')));
+      qb.style.fontSize = '14px'; qb.style.padding = '6px 14px'; api.body.append(qb, wrap);
       const cv = A.$('canvas', wrap), ctx = cv.getContext('2d');
-      const src = new Image(), gray = document.createElement('canvas'), paint = document.createElement('canvas'), magicL = document.createElement('canvas');
-      let W = 1200, H = 675;
+      const W = 1280, H = 720; cv.width = W; cv.height = H;
+      const line = document.createElement('canvas'), fill = document.createElement('canvas'); line.width = fill.width = W; line.height = fill.height = H;
+      const lc = line.getContext('2d'), fc = fill.getContext('2d', { willReadFrequently: true });
+      let labels = null, hist = [];
       function load() {
-        src.onload = () => {
-          W = cv.width = gray.width = paint.width = magicL.width = 1200; H = cv.height = gray.height = paint.height = magicL.height = 675;
-          const g = gray.getContext('2d'); g.drawImage(src, 0, 0, W, H);
-          const d = g.getImageData(0, 0, W, H); const a = d.data;
-          for (let i = 0; i < a.length; i += 4) { const y = .3 * a[i] + .59 * a[i + 1] + .11 * a[i + 2]; const v = 255 - (255 - y) * .55; a[i] = a[i + 1] = a[i + 2] = v; }
-          g.putImageData(d, 0, 0); paint.getContext('2d').clearRect(0, 0, W, H); magicL.getContext('2d').clearRect(0, 0, W, H); render(); fit();
+        const im = new Image();
+        im.onload = () => {
+          lc.clearRect(0, 0, W, H); lc.fillStyle = '#fff'; lc.fillRect(0, 0, W, H); lc.drawImage(im, 0, 0, W, H);
+          const d = lc.getImageData(0, 0, W, H).data; const wall = new Uint8Array(W * H);
+          for (let i = 0, j = 0; j < W * H; i += 4, j++) wall[j] = (d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11) < 150 ? 1 : 0;
+          // نتخن الخطوط بكسل عشان الفجوات الصغيرة ما تسرّبش اللون
+          const w2 = wall.slice();
+          for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const k = y * W + x; if (wall[k]) { w2[k - 1] = w2[k + 1] = w2[k - W] = w2[k + W] = 1; } }
+          labels = new Int32Array(W * H).fill(-1); let n = 0; const st = new Int32Array(W * H);
+          for (let k0 = 0; k0 < W * H; k0++) {
+            if (w2[k0] || labels[k0] >= 0) continue;
+            let sp = 0; st[sp++] = k0; labels[k0] = n;
+            while (sp) { const k = st[--sp]; const x = k % W; const nb = [x > 0 ? k - 1 : -1, x < W - 1 ? k + 1 : -1, k - W, k + W];
+              for (const q of nb) if (q >= 0 && q < W * H && !w2[q] && labels[q] < 0) { labels[q] = n; st[sp++] = q; } }
+            n++;
+          }
+          fc.fillStyle = '#fff'; fc.fillRect(0, 0, W, H); hist = []; render(); fit();
         };
-        src.src = A.img(window.PAINT[page]);
+        im.src = 'img/paint/' + window.PAINT[page] + '.webp';
       }
       function fit() { const box = A.$('.paintcv', wrap).getBoundingClientRect(); const s = Math.min(box.width / W, box.height / H); cv.style.width = W * s + 'px'; cv.style.height = H * s + 'px'; }
-      function render() { ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(gray, 0, 0); ctx.drawImage(magicL, 0, 0); ctx.globalCompositeOperation = 'multiply'; ctx.drawImage(paint, 0, 0); ctx.globalCompositeOperation = 'source-over'; }
+      function render() { ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(fill, 0, 0); ctx.globalCompositeOperation = 'multiply'; ctx.drawImage(line, 0, 0); ctx.globalCompositeOperation = 'source-over'; }
+      const snap = () => { hist.push(fc.getImageData(0, 0, W, H)); if (hist.length > 15) hist.shift(); };
+      function bucket(x, y) {
+        if (!labels) return; let k = (y | 0) * W + (x | 0); let L = labels[k];
+        if (L < 0) { // دوسة على خط: ندوّر على أقرب مساحة
+          for (let r = 1; r < 8 && L < 0; r++) for (const [dx, dy] of [[r, 0], [-r, 0], [0, r], [0, -r]]) { const q = ((y | 0) + dy) * W + (x | 0) + dx; if (q >= 0 && q < W * H && labels[q] >= 0) { L = labels[q]; break; } }
+          if (L < 0) return;
+        }
+        snap();
+        const img = fc.getImageData(0, 0, W, H), a = img.data; const c = parseInt(color.slice(1), 16), R = c >> 16, G = (c >> 8) & 255, B = c & 255;
+        for (let j = 0, i = 0; j < labels.length; j++, i += 4) if (labels[j] === L) { a[i] = R; a[i + 1] = G; a[i + 2] = B; }
+        // نلوّن حواف الخط اللي حوالين المساحة عشان مايفضلش خط أبيض
+        for (let j = W; j < labels.length - W; j++) if (labels[j] < 0 && (labels[j - 1] === L || labels[j + 1] === L || labels[j - W] === L || labels[j + W] === L)) { const i = j * 4; a[i] = R; a[i + 1] = G; a[i + 2] = B; }
+        fc.putImageData(img, 0, 0); render(); SFX.pop();
+      }
       let drawing = false, last = null;
       const pos = (e) => { const rc = cv.getBoundingClientRect(); return { x: (e.clientX - rc.left) / rc.width * W, y: (e.clientY - rc.top) / rc.height * H }; };
-      function stroke(p) {
-        const pc = paint.getContext('2d'); pc.lineCap = 'round'; pc.lineJoin = 'round'; pc.lineWidth = size;
-        if (tool === 'magic') { pc.save(); pc.beginPath(); pc.moveTo(last.x, last.y); pc.lineTo(p.x, p.y); pc.lineWidth = size * 1.6; pc.strokeStyle = '#000'; pc.globalCompositeOperation = 'source-over';
-          // نرسم الرسمة الأصلية جوه الضربة
-          pc.restore(); pc.save(); pc.beginPath(); pc.moveTo(last.x, last.y); pc.lineTo(p.x, p.y); pc.lineWidth = size * 1.6; pc.lineCap = 'round';
-          const tmp = magicTmp; const tc = tmp.getContext('2d'); tc.clearRect(0, 0, W, H); tc.lineCap = 'round'; tc.lineWidth = size * 1.6; tc.strokeStyle = '#000'; tc.beginPath(); tc.moveTo(last.x, last.y); tc.lineTo(p.x, p.y); tc.stroke();
-          tc.globalCompositeOperation = 'source-in'; tc.drawImage(src, 0, 0, W, H); tc.globalCompositeOperation = 'source-over';
-          pc.restore(); magicL.getContext('2d').drawImage(tmp, 0, 0);
-        } else { pc.strokeStyle = color; pc.globalAlpha = .55; pc.beginPath(); pc.moveTo(last.x, last.y); pc.lineTo(p.x, p.y); pc.stroke(); pc.globalAlpha = 1; }
-        last = p; render();
-      }
-      const magicTmp = document.createElement('canvas'); magicTmp.width = 1200; magicTmp.height = 675;
-      cv.addEventListener('pointerdown', (e) => { drawing = true; last = pos(e); cv.setPointerCapture(e.pointerId); stroke(pos(e)); });
+      function stroke(p) { fc.lineCap = 'round'; fc.lineJoin = 'round'; fc.lineWidth = size; fc.strokeStyle = color; fc.beginPath(); fc.moveTo(last.x, last.y); fc.lineTo(p.x, p.y); fc.stroke(); last = p; render(); }
+      cv.addEventListener('pointerdown', (e) => { const p = pos(e); if (tool === 'fill') { bucket(p.x, p.y); return; } snap(); drawing = true; last = p; cv.setPointerCapture(e.pointerId); stroke(p); });
       cv.addEventListener('pointermove', (e) => { if (drawing) stroke(pos(e)); });
       const up = () => { drawing = false; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
-      A.$$('.palette [data-c]', wrap).forEach((b) => b.addEventListener('click', () => { A.$$('.palette [data-c]', wrap).forEach((x) => x.classList.remove('on')); b.classList.add('on'); tool = b.dataset.c === 'magic' ? 'magic' : 'color'; color = b.dataset.c; SFX.click(); }));
-      A.$$('.palette [data-s]', wrap).forEach((b) => b.addEventListener('click', () => { size = +b.dataset.s; SFX.click(); }));
+      A.$$('.palette .sw', wrap).forEach((b) => b.addEventListener('click', () => { A.$$('.palette .sw', wrap).forEach((x) => x.classList.remove('on')); b.classList.add('on'); color = b.dataset.c; SFX.click(); }));
+      A.$$('.palette [data-t]', wrap).forEach((b) => b.addEventListener('click', () => { A.$$('.palette [data-t]', wrap).forEach((x) => x.classList.remove('on')); b.classList.add('on'); tool = b.dataset.t; SFX.click(); }));
+      A.$('#pUndo', wrap).addEventListener('click', () => { const h = hist.pop(); if (h) { fc.putImageData(h, 0, 0); render(); } });
       A.$('#pPrev', wrap).addEventListener('click', () => { page = (page + window.PAINT.length - 1) % window.PAINT.length; load(); });
       A.$('#pNext', wrap).addEventListener('click', () => { page = (page + 1) % window.PAINT.length; load(); });
-      A.$('#pClr', wrap).addEventListener('click', () => { paint.getContext('2d').clearRect(0, 0, W, H); magicL.getContext('2d').clearRect(0, 0, W, H); render(); });
+      A.$('#pClr', wrap).addEventListener('click', () => { snap(); fc.fillStyle = '#fff'; fc.fillRect(0, 0, W, H); render(); });
       A.$('#pDone', wrap).addEventListener('click', () => { A.SV.colored[window.PAINT[page]] = 1; A.save(); A.confetti(50); api.ok(A.t('great')); api.next(600); });
       const ro = new ResizeObserver(fit); ro.observe(A.$('.paintcv', wrap));
       load();

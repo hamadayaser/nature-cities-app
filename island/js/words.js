@@ -30,9 +30,9 @@
       const ws = pool();
       view.innerHTML = `<div class="screen"><div class="wact">${ACTS.map((a) => `<button class="gcard" data-a="${a.id}"><div class="im" style="background-image:url(${A.img(a.img)})"><span>${a.ic}</span></div><div class="tx"><b>${A.esc(A.tr(a.t))}</b><small>${A.esc(A.tr(a.d))}</small></div></button>`).join('')}</div>
         <div class="wtabs">${tabs.map((k) => `<button class="chip ${k === filter ? 'on' : ''}" data-f="${k}">${A.esc(tabName(k))}</button>`).join('')}</div>
-        <div class="wgrid">${ws.map((w) => `<button class="wcard" data-w="${w[0]}"><div class="im" style="background-image:url(${A.img(w[2])})"></div><b lang="${A.lang}">${A.esc(wl(w))}</b><small>${A.LANGS.filter((L) => L !== A.lang).map((L) => A.esc(wl(w, L))).join(' • ')}</small>${A.SV.learned[w[0]] ? '<span class="lv">✓</span>' : ''}</button>`).join('')}</div></div>`;
+        <div class="wgrid">${ws.map((w) => `<button class="wcard" data-w="${w[0]}"><div class="im" style="background-image:url(${A.img(w[2])})"></div><b lang="${A.lang}">${A.esc(wl(w))}</b><small>${A.LANGS.filter((L) => L !== A.lang).map((L) => `<span class="trs" role="button" data-l="${L}" lang="${L}">🔊 ${A.esc(wl(w, L))}</span>`).join(' ')}</small>${A.SV.learned[w[0]] ? '<span class="lv">✓</span>' : ''}</button>`).join('')}</div></div>`;
       A.$$('.chip', view).forEach((b) => b.addEventListener('click', () => { filter = +b.dataset.f; SFX.click(); draw(); }));
-      A.$$('.wcard', view).forEach((b) => b.addEventListener('click', () => { const w = W().find((x) => x[0] === b.dataset.w); say(w); }));
+      A.$$('.wcard', view).forEach((b) => b.addEventListener('click', (e) => { const w = W().find((x) => x[0] === b.dataset.w); const t = e.target.closest('.trs'); if (t) { e.stopPropagation(); SFX.speak(wl(w, t.dataset.l), t.dataset.l); t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 600); return; } say(w); }));
       A.$$('.gcard', view).forEach((b) => b.addEventListener('click', () => { SFX.click(); A.go('wact', b.dataset.a); }));
     }
     draw();
@@ -59,8 +59,11 @@
   };
 
   let set;
+  // اختيارات غلط من أشياء مميزة لحكاية واحدة بس، عشان ما تظهرش في صورة حكاية تانية (لا عمامة ولا كتاب ولا شجر...)
+  const DISTINCT = new Set(['cactus', 'captain', 'monkey', 'coconut', 'genie', 'whale', 'snake', 'egg', 'duck', 'flour', 'carriage', 'fairy', 'mango', 'puppet', 'circus', 'fox', 'swing', 'wolf', 'butterfly', 'mirror', 'necklace', 'rabbit', 'prison', 'telescope', 'giant', 'mouse', 'balloon', 'well', 'sheep', 'plane', 'pencil', 'seed']);
+  const unrelated = (w, n) => A.pick(W().filter((x) => x[0] !== w[0] && Math.abs(x[1] - w[1]) > 0 && x[2] !== w[2] && DISTINCT.has(x[0])), n);
   const pickSet = (n) => { const p = pool(); return A.pick(p.length >= n ? p : W(), n); };
-  const pic = (w, extra = '') => `<div style="height:min(46vh,330px);aspect-ratio:16/10;max-width:90vw;border-radius:22px;background:url(${A.img(w[2])}) center/cover;box-shadow:var(--sh);${extra}"></div>`;
+  const pic = (w, extra = '') => `<div style="height:min(46vh,330px);aspect-ratio:16/9;max-width:90vw;border-radius:22px;background:url(${A.img(w[2])}) center/cover;box-shadow:var(--sh);${extra}"></div>`;
 
   A.GAMES.w_cards = {
     rounds: 8, init() { set = pickSet(8); },
@@ -69,17 +72,18 @@
       const box = document.createElement('div'); box.className = 'flash';
       box.innerHTML = `<div class="im" style="background-image:url(${A.img(w[2])})"></div><div class="info"><div class="w" lang="${A.lang}">${A.esc(wl(w))}</div>
         <button class="btn alt" id="spk">🔊 ${A.esc(L4('اسمع', 'Listen', 'Écouter', 'Hören'))}</button>
-        <div class="tr">${A.LANGS.filter((L) => L !== A.lang).map((L) => `<span><em>${L.toUpperCase()}</em>${A.esc(wl(w, L))}</span>`).join('')}</div>
+        <div class="tr">${A.LANGS.filter((L) => L !== A.lang).map((L) => `<span class="trs" role="button" data-l="${L}" lang="${L}"><em>${L.toUpperCase()}</em>🔊 ${A.esc(wl(w, L))}</span>`).join('')}</div>
         <button class="btn teal" id="know">✓ ${A.esc(L4('عرفتها', 'I know it', 'Je le sais', 'Kann ich'))}</button></div>`;
       api.body.append(box); setTimeout(() => say(w), 350);
       A.$('#spk', box).addEventListener('click', () => say(w));
+      A.$$('.trs', box).forEach((t) => t.addEventListener('click', () => SFX.speak(wl(w, t.dataset.l), t.dataset.l)));
       A.$('#know', box).addEventListener('click', () => { learn(w); api.ok(); api.next(500); });
     },
   };
   A.GAMES.w_pic = {
     rounds: 8, init() { set = pickSet(8); },
     round(r, api) {
-      const w = set[r]; const wrong = A.pick(W().filter((x) => x !== w && x[2] !== w[2]), 2);
+      const w = set[r]; const wrong = unrelated(w, 2);
       const div = document.createElement('div'); div.innerHTML = pic(w); api.body.append(div.firstChild);
       api.body.append(A.textOpts(api, [wl(w), wl(wrong[0]), wl(wrong[1])], 0, () => { learn(w); say(w); }));
     },

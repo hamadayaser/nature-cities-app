@@ -116,6 +116,13 @@
   A.heroChoices = heroChoices; A.textOpts = textOpts;
   const q = (html) => { const d = document.createElement('div'); d.className = 'qbox'; d.innerHTML = html; return d; };
   A.qbox = q;
+  /* إطار صورة 16:9 كامل من غير قص: بيتظبط على المساحة المتاحة */
+  A.frame169 = (holder, frame) => {
+    const fit = () => { if (!holder.isConnected) { ro.disconnect(); return; } const r = holder.getBoundingClientRect(); const w = Math.max(60, Math.min(r.width, r.height * 16 / 9)); frame.style.width = w + 'px'; frame.style.height = (w * 9 / 16) + 'px'; };
+    const ro = new ResizeObserver(fit); ro.observe(holder); requestAnimationFrame(fit);
+  };
+  /* عمود الأسئلة: يتوسّط لو فيه مكان، ويسكرول من غير ما يتقص من فوق */
+  A.sideCol = 'flex:1;min-width:0;min-height:0;align-self:stretch;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:safe center;overflow-y:auto;padding:4px 2px';
 
   /* 1) حاجة مين دي؟ */
   let whoseSet;
@@ -167,10 +174,11 @@
     round(r, api) {
       const it = sesSet[r]; const opts = it.o.map(T);
       const box = document.createElement('div');
-      box.style.cssText = 'display:flex;gap:16px;align-items:center;width:100%;max-width:1100px;flex:1;min-height:0';
-      box.innerHTML = `<div style="flex:1;align-self:stretch;position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--sh);background:url(${A.img('c04_12')}) center/cover">
-        <div class="rock" style="position:absolute;inset:0;background:url(${A.img('c04_01')}) center/cover;transition:transform 1s cubic-bezier(.3,1.3,.5,1),clip-path 1s;transform:translateX(${pushed * (A.lang === 'ar' ? -11 : 11)}%)"></div></div>
-        <div style="flex:1.1;display:flex;flex-direction:column;gap:14px;align-items:center"></div>`;
+      box.style.cssText = 'display:flex;gap:16px;align-items:stretch;width:100%;max-width:1150px;flex:1;min-height:0';
+      box.innerHTML = `<div class="fhold" style="flex:1.15;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center"><div class="frm" style="position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--sh);background:url(${A.img('c04_12')}) center/cover">
+        <div class="rock" style="position:absolute;inset:0;background:url(${A.img('c04_01')}) center/cover;transition:transform 1s cubic-bezier(.3,1.3,.5,1),clip-path 1s;transform:translateX(${pushed * (A.lang === 'ar' ? -11 : 11)}%)"></div></div></div>
+        <div style="${A.sideCol}"></div>`;
+      A.frame169(box.firstElementChild, A.$('.frm', box));
       const right = box.lastElementChild;
       right.append(q(A.esc(T(it.q))));
       right.append(textOpts(api, opts, 0, () => { pushed++; A.$('.rock', box).style.transform = `translateX(${pushed * (A.lang === 'ar' ? -14 : 14)}%)`; SFX.fx('cave'); }));
