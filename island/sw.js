@@ -1,4 +1,4 @@
-const V='island-v8';
+const V='island-v9';
 const SHELL=['./','index.html','css/app.css','js/core.js','js/sfx.js','js/intro.js','js/reader.js','js/games.js','js/games2.js','js/words.js','js/honor.js','js/main.js','js/data-story.js','js/data-words.js','js/data-games.js','js/data-extra.js','img/ui/ilh_logo.png','img/ui/younes_run.webp','img/ui/younes_look.webp','img/ui/artist_club_qr.png','manifest.webmanifest','icon-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
