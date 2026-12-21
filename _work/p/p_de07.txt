@@ -1,0 +1,41 @@
+You are a strict German (native standard Hochdeutsch) audio proofreader for a children's audiobook. Listen to the attached audio VERY carefully from start to end. Below is the exact reference text, numbered by line. The audio should read each line exactly, in order, with natural native pronunciation. Different lines are voiced by different characters.
+
+Report EVERY problem you hear, including:
+1. Any word, phrase or line that is repeated by mistake (very important: short lines sometimes get repeated 2-3 times).
+2. Skipped, swallowed or extra words; words not in the text.
+3. Mispronounced words, wrong names, foreign/Arabic accent on a word, gibberish syllables.
+4. Stuttering, false starts, glitches, strange noises.
+5. A line that is clearly voiced in the wrong mood (e.g. laughing on a sad line).
+
+Output ONLY a list, one problem per row, in this exact format, sorted by time:
+mm:ss | line number | severity (HIGH or LOW) | what was heard | what is wrong (short, in English)
+If you hear no problems at all, write exactly: NO PROBLEMS
+Do not invent problems; only report what you actually hear. Timestamps must be accurate to the second.
+
+Reference text:
+0. Geschichte 7: Das Ende eines Verräters.
+1. Ich kam nachdenklich von der Schule nach Hause, weil etwas zwischen meinen Freundinnen vorgefallen war. Ich ging hinauf zu meiner Großmutter und erzählte ihr: „Meine Freundin Salma hat unserer Freundin Mona ein Geheimnis anvertraut, aber Mona hat es unserer Freundin Nagwa weitererzählt. Salma wurde wütend auf Mona und spricht nicht mehr mit ihr. Dann hat Nagwa Mona verteidigt, was Salma auch auf sie wütend gemacht hat, sodass sie nun auch nicht mehr mit Nagwa spricht.“ Oma sagte:
+2. „Wenn dir jemand ein Geheimnis anvertraut, vertraut er darauf, dass du es für dich behältst. Es jemand anderem zu erzählen, ist ein Vertrauensbruch. Niemand darf das Vertrauen anderer missbrauchen oder jemanden verteidigen, der das tut – genau wie es zwischen Badr und Bahaa geschah.“
+3. Ich fragte meine Großmutter: „Und was ist die Geschichte von Badr und Bahaa?“ Sie erzählte:
+4. Sie waren zwei junge Männer im etwa gleichen Alter, die im selben Viertel wohnten und gemeinsam in einer Tischlerei arbeiteten, die Hadsch Mahfouz gehörte. Hadsch Mahfouz war ein gütiger Mann, der sie gut behandelte und ihnen viel Mitgefühl entgegenbrachte. Beide jungen Männer brauchten die Arbeit, um ihre Mütter und Geschwister zu versorgen. Sie gingen gemeinsam zur Arbeit, kehrten gemeinsam nach Hause zurück und teilten ihre Mahlzeiten; ihre Freundschaft war eng und ihre Zuneigung zueinander stark.
+5. Eines Tages trafen sie auf dem Heimweg von der Arbeit einen älteren Mann namens Mabrouk, der auf sie wartete. Mabrouk hegte tiefen Groll gegen Hadsch Mahfouz; er besaß ebenfalls eine Tischlerei, machte ihm jedoch auf unehrliche Weise Konkurrenz und wünschte sich, dass Hadsch Mahfouz seine Werkstatt und sein ganzes Vermögen verlor. Mabrouk sagte zu Badr und Bahaa:
+6. „Ich habe eine kleine Bitte an euch, und im Gegenzug bezahle ich euch großzügig.“
+7. Er fuhr fort:
+8. „In Hadsch Mahfouz’ Büro liegen einige offizielle Papiere, die ich haben möchte. Sie sind sehr wichtig für mich, und wenn Hadsch Mahfouz sie verliert, wird er einen gewaltigen Schaden erleiden. Wenn ihr mir diese Papiere bringt, zahle ich euch zehntausend ägyptische Pfund, und ihr könnt in meiner Werkstatt für das Doppelte des Gehalts arbeiten, das euch Hadsch Mahfouz zahlt. Was sagt ihr dazu?“
+9. Badr rief empört:
+10. „Was verlangst du da von uns?! Willst du, dass wir Hadsch Mahfouz verraten? Wir sind weder Verräter noch Schurken, ganz gleich, wie sehr wir Geld brauchen!“
+11. Wütend wandte Badr sich von Mabrouk ab und ging davon, und Bahaa folgte ihm. Am nächsten Tag war Bahaa krank und kam nicht zur Arbeit. Badr jedoch ging in die Werkstatt und warnte Hadsch Mahfouz vor Mabrouks Forderung, damit er sich vor diesem Mann in Acht nehmen konnte.
+12. Tage vergingen, und eines Morgens stellte Hadsch Mahfouz schockiert fest, dass wichtige Papiere aus seinem Büro verschwunden waren. Er befragte alle in der Werkstatt und begann dann zu vermuten, dass Badr vielleicht doch Mabrouks Bitte erfüllt und die Papiere gestohlen hatte. Badr schwor ihm, dass er sie nicht gestohlen hatte. Hadsch Mahfouz meldete den Diebstahl der Polizei, damit diese ermittelte. Als der Polizeibeamte ihn fragte:
+13. „Haben Sie jemanden im Verdacht, Ihre Papiere gestohlen zu haben?“
+14. , erzählte Hadsch Mahfouz ihm, was Mabrouk zuvor von Badr und Bahaa verlangt hatte. Die Polizei verhörte beide Männer sowie Mabrouk. Nach langen Ermittlungen gestand Mabrouk seine Tat und gab zu, dass er Bahaa dafür bezahlt hatte, Hadsch Mahfouz zu bestehlen. Beide wurden festgenommen und zu mehreren Jahren Gefängnis verurteilt. Hadsch Mahfouz war zutiefst erschüttert, als er erfuhr, dass Bahaa ihn verraten und bestohlen hatte. Er besuchte ihn im Gefängnis und fragte:
+15. „Warum hast du mich verraten, Bahaa? Ich habe dir vertraut und dich wie meinen eigenen Sohn betrachtet.“
+16. Bahaa antwortete:
+17. „Meine Mutter wurde krank, und ich brauchte viel Geld. Da ging ich zu Mabrouk und sagte ihm, ich würde tun, was er will, wenn er mir eine große Summe zahlt, und er stimmte zu.“
+18. Hadsch Mahfouz sagte:
+19. „Keine Ausrede rechtfertigt Verrat. Du hättest mich um das Geld bitten können, das deine Mutter brauchte, oder es dir von jemand anderem leihen können. Stattdessen hast du den Verrat auf die leichte Schulter genommen und dir Geld auf verbotenem Weg beschafft.“
+20. Bahaa blieb in seiner Gefängniszelle zurück, erfüllt von bitterer Reue über den Verrat, der ihn hinter Gitter gebracht hatte.
+21. Ich fragte meine Großmutter: „Als Bahaa aus dem Gefängnis entlassen wurde, war er da wieder mit Badr befreundet wie früher?“ Oma antwortete:
+22. „Nein. Niemand möchte mit einem Verräter befreundet sein; alle um ihn herum fürchten ihn und halten sich von ihm fern. Und das Schlimmste ist, dass Gott mit ihm unzufrieden ist, denn Gott liebt keine Verräter.“
+23. Dann fügte Oma hinzu:
+24. „Verrat ist immer eine hässliche Tat, aber der hässlichste Verrat überhaupt ist es, jemanden zu verraten, der dir vertraut hat und niemals mit Verrat von dir gerechnet hätte.“
+25. Ich sagte zu meiner Großmutter: „Ja! Der Mensch, der immer geliebt wird, ist der treue und aufrichtige Mensch, der niemals verrät oder täuscht.“

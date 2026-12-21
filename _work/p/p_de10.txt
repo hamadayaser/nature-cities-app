@@ -1,0 +1,65 @@
+You are a strict German (native standard Hochdeutsch) audio proofreader for a children's audiobook. Listen to the attached audio VERY carefully from start to end. Below is the exact reference text, numbered by line. The audio should read each line exactly, in order, with natural native pronunciation. Different lines are voiced by different characters.
+
+Report EVERY problem you hear, including:
+1. Any word, phrase or line that is repeated by mistake (very important: short lines sometimes get repeated 2-3 times).
+2. Skipped, swallowed or extra words; words not in the text.
+3. Mispronounced words, wrong names, foreign/Arabic accent on a word, gibberish syllables.
+4. Stuttering, false starts, glitches, strange noises.
+5. A line that is clearly voiced in the wrong mood (e.g. laughing on a sad line).
+
+Output ONLY a list, one problem per row, in this exact format, sorted by time:
+mm:ss | line number | severity (HIGH or LOW) | what was heard | what is wrong (short, in English)
+If you hear no problems at all, write exactly: NO PROBLEMS
+Do not invent problems; only report what you actually hear. Timestamps must be accurate to the second.
+
+Reference text:
+0. Geschichte 10: Samaan, Burhan und Othman.
+1. Fröhlich sagte ich zu meiner Großmutter: „Onkel Khaled hat Papa angerufen und gesagt, dass er uns mit seinen Kindern besuchen kommt – und wie gut, dass sie gerade heute kommen!“ Oma fragte:
+2. „Warum gerade heute?“
+3. Ich antwortete: „Weil Mama Schalen mit Milchreis gemacht hat – genug für uns sowie für Onkel Khaled und seine drei Kinder.“ Da fragte mich Oma:
+4. „Und was hättest du getan, wenn der Milchreis nur für vier Personen gereicht hätte?“
+5. Ich überlegte eine Weile und sagte: „Ich weiß nicht.“ Sie sagte:
+6. „Ich helfe dir, die Antwort zu finden.“
+7. Ich lächelte und fragte: „Heißt das, du erzählst mir eine Geschichte?“ Oma antwortete:
+8. „Natürlich, Aya“
+9. , und begann:
+10. Samaan war ein wohlhabender Mann, der mit seiner Familie in einem geräumigen Haus lebte. Eines Tages klopfte ein bedürftiger Reisender an seine Tür. Samaan öffnete und sah einen Mann in zerrissener Kleidung, mit zerzaustem Haar und staubigem Gesicht. Der Mann sagte zu Samaan:
+11. „Ich bin hungrig und durstig, ich brauche einen Platz zum Schlafen, und ich habe kein Geld, um mir eine Fahrt zurück nach Hause zu bezahlen.“
+12. Samaan antwortete:
+13. „Ich bin gerade beschäftigt.“
+14. Er ging hinein, brachte einen Wasserbeutel aus Leder heraus und sagte zu dem Mann:
+15. „Trink etwas Wasser und geh weiter.“
+16. Der Mann sah ihn nur an und ging fort, ohne einen Tropfen zu trinken, was Samaan ratlos zurückließ! Wenig später stand der bedürftige Mann vor einem anderen Haus, das einem Mann namens Burhan gehörte. Burhan war weder reich noch arm. Er öffnete die Tür und hörte den bedürftigen Mann sagen:
+17. „Ich bin hungrig und durstig, ich brauche einen Platz zum Schlafen, und ich habe kein Geld, um mir eine Fahrt zurück nach Hause zu bezahlen.“
+18. Burhan dachte bei sich:
+19. „Meine Familie geht vor, wenn es um unser Essen und unser Geld geht.“
+20. Also ging er hinein, holte einen Wasserbeutel aus Leder und sagte zu dem Mann:
+21. „Trink etwas Wasser und geh weiter.“
+22. Der Mann sah ihn an und ging davon, ohne zu trinken, was auch Burhan ratlos zurückließ! Kurz darauf klopfte der bedürftige Mann an die Tür eines armen Mannes, der mit seiner Familie in einem kleinen Haus wohnte. Dieser Mann hieß Othman. Othman öffnete die Tür und hörte den Mann genau dieselben Worte wiederholen, die er schon zu Samaan und Burhan gesagt hatte. Sofort lud Othman ihn herein und sagte:
+23. „Willkommen in meinem Haus! Du bist jetzt mein Gast – bitte nimm Platz.“
+24. Othman ging in ein Zimmer seines Hauses und kam mit Essen und Wasser zurück und stellte seinem Gast beides hin. Das Mahl war einfach und enthielt weder Fleisch noch Fisch, doch es war alles Essen, das Othman im Haus hatte. Der Gast aß und trank, und dann sagte Othman zu ihm:
+25. „Bitte ruh dich aus und schlaf etwas.“
+26. Er breitete seine beste Decke auf dem Boden aus – obwohl sie alles andere als kostbar war – und gab ihm sein bestes Kissen. Der Gast schlief eine Stunde und wachte wieder auf. Othman bot ihm erneut Essen an und sagte:
+27. „Bitte iss.“
+28. Der Gast antwortete:
+29. „Danke, ich bin nicht hungrig, aber ich möchte gern nach Hause zurückkehren.“
+30. Othman sagte:
+31. „Sehr gut, gehen wir“
+32. , und trat mit seinem Gast vor die Tür. Da Othman kein Geld hatte, um die Fahrt für seinen Gast zu bezahlen, ging er zu einem Nachbarn, lieh sich etwas Geld und gab es dem Gast mit den Worten:
+33. „Bitte nimm dieses Geld und miete dir eine Kutsche, die dich nach Hause bringt.“
+34. Der Gast nahm das Geld an und bat Othman dann, ihn bis zu seinem Haus zu begleiten. Othman dachte, der Gast wolle sich für seine Gastfreundschaft und Großzügigkeit revanchieren, und lehnte entschieden ab. Doch der Gast ließ nicht locker und sagte:
+35. „Was wäre, wenn ich dir sagte, dass ich krank bin und unterwegs ohnmächtig werden könnte – würdest du mich wirklich allein nach Hause gehen lassen?“
+36. Schließlich willigte Othman ein, den Gast nur bis vor die Tür seines Hauses zu begleiten. Die beiden stiegen in eine Pferdekutsche, und der Gast wies dem Kutscher den Weg, bis sie sich einem großen Palast näherten. Othman fragte seinen Gast:
+37. „Arbeitest du in diesem Palast?“
+38. Der Gast bat ihn auszusteigen. Als sie auf den Palast zugingen, traten die Wachen an den Toren sofort beiseite und salutierten vor ihnen. Verblüfft wiederholte Othman seine Frage:
+39. „Arbeitest du für den Besitzer dieses Palastes?“
+40. Der Gast antwortete:
+41. „Nein – ich bin der Besitzer dieses Palastes. Ich bin der König.“
+42. Othman stand wie erstarrt da und dachte bei sich: Wie kann dieser bedürftige Mann in zerrissener Kleidung der König sein?! Der König sagte zu ihm:
+43. „Nimm Platz und warte ein paar Minuten auf mich.“
+44. Der König ging in seine Gemächer, wusch sich das Gesicht, wechselte die Kleidung und trat in königlichen Gewändern wieder vor Othman. Er sagte:
+45. „Lass mich dir nun alles erklären. Ich wollte einen Minister ernennen, der eigens für die Angelegenheiten der Armen und Bedürftigen zuständig ist. Ich fragte einen meiner Berater, und er schlug mir drei Männer mit gutem Ruf vor: Samaan, Burhan und Othman. Ich wollte jedoch unter ihnen einen wahrhaft großzügigen Mann wählen, der niemals geizig ist, die Rechte eines Gastes achtet und den Armen gibt.
+46. Deshalb habe ich mich als bedürftiger Mann verkleidet und alle drei Männer nacheinander besucht, um die Großzügigkeit eines jeden zu prüfen. Du bist derjenige, der die Prüfung bestanden hat, weil du alles getan hast, damit sich dein Gast willkommen fühlt. Darum habe ich dich zu einem meiner Minister erwählt.“
+47. Oma sagte:
+48. „Siehst du? Großzügigkeit gegenüber anderen ist eine edle Tugend, die den wahren Charakter eines Menschen zeigt, und Gäste zu ehren ist eine Pflicht – und ihr Wert ist noch größer, wenn der Gastgeber selbst bedürftig ist und seinem Gast dennoch so viel gibt, wie er nur kann.“
+49. Ich sagte zu meiner Großmutter: „Jetzt kenne ich die Antwort auf deine Frage! Wenn wir nur vier Schalen Milchreis hätten, würden wir sie Onkel Khaled und seinen drei Kindern geben, weil sie unsere Gäste sind und es unsere Pflicht ist, sie zu ehren.“

@@ -1,0 +1,55 @@
+You are a strict German (native standard Hochdeutsch) audio proofreader for a children's audiobook. Listen to the attached audio VERY carefully from start to end. Below is the exact reference text, numbered by line. The audio should read each line exactly, in order, with natural native pronunciation. Different lines are voiced by different characters.
+
+Report EVERY problem you hear, including:
+1. Any word, phrase or line that is repeated by mistake (very important: short lines sometimes get repeated 2-3 times).
+2. Skipped, swallowed or extra words; words not in the text.
+3. Mispronounced words, wrong names, foreign/Arabic accent on a word, gibberish syllables.
+4. Stuttering, false starts, glitches, strange noises.
+5. A line that is clearly voiced in the wrong mood (e.g. laughing on a sad line).
+
+Output ONLY a list, one problem per row, in this exact format, sorted by time:
+mm:ss | line number | severity (HIGH or LOW) | what was heard | what is wrong (short, in English)
+If you hear no problems at all, write exactly: NO PROBLEMS
+Do not invent problems; only report what you actually hear. Timestamps must be accurate to the second.
+
+Reference text:
+0. Geschichte 18: Yassin und Yasser.
+1. Ich erzählte meiner Großmutter, was meine Freundin mir berichtet hatte – dass ihre Mutter böse auf sie war und nicht mit ihr sprach. Als ich meine Freundin fragte, warum, sagte sie:
+2. „Ich hasse es, Geschirr zu spülen, deshalb versuche ich immer, mich davor zu drücken, wenn Mama mich darum bittet.“
+3. Oma sagte:
+4. „Was ist schon dabei, wenn deine Freundin sich ein wenig anstrengt oder etwas tut, das sie nicht besonders mag – für ihre Mutter, die all ihre Kraft dafür einsetzt, für sie zu sorgen?“
+5. Dann fügte Oma hinzu:
+6. „Sie sollte wie Yassin sein, nicht wie Yasser.“
+7. Ich fragte meine Großmutter: „Haben Yassin und Yasser eine Geschichte?“ Oma antwortete:
+8. „Natürlich“
+9. , und begann:
+10. Yasser und Yassin waren zwei Brüder, beide über dreißig Jahre alt. Yasser war verheiratet und hatte ein kleines Kind, während Yassin noch Geld sparte, um sich die Kosten einer Hochzeit leisten zu können. Ihr Vater war ein älterer Mann mit schwacher Gesundheit.
+11. Ihr Vater begann, Anzeichen einer Krankheit zu zeigen, und sein Zustand verschlechterte sich immer weiter. Yassin begleitete ihn stets ins Krankenhaus, bis die Ärzte entschieden, dass ihr Vater operiert werden musste. Der Vater hatte nicht genug Geld, um den Eingriff zu bezahlen, also mussten seine beiden Söhne die Kosten übernehmen. Yassin nahm seine gesamten Ersparnisse zusammen und gab sie seinem Vater, doch es reichte für die Operation immer noch nicht aus.
+12. Da rief Yassin seinen Bruder Yasser an, schilderte ihm die Lage und bat ihn, etwas Geld beizusteuern, um den fehlenden Betrag aufzubringen.
+13. Yasser war wohlhabend und hatte eine gut bezahlte Stelle – doch leider war er seinem Vater gegenüber geizig und behielt sein Geld lieber, um sich ein Auto zu kaufen, von dem er schon lange träumte. Als Yassin ihn wegen des Geldes für die Operation ansprach, antwortete Yasser:
+14. „Das Geld, das ich habe, spare ich für ein Auto. Ich habe fast den ganzen Betrag zusammen, und sobald ich den Rest gespart habe, kaufe ich es sofort.“
+15. Yassin war fassungslos über die Worte seines Bruders. Wie konnte er den Kauf eines Autos über die Gesundheit seines eigenen Vaters stellen?! Yassin wusste gar nicht, was er Yasser sagen sollte. Musste er ihn wirklich an die Opfer der Eltern und an ihre Rechte gegenüber ihren Kindern erinnern? Wusste sein Bruder das denn nicht selbst? Hatte er nicht all die Verse und Aussprüche des Propheten gehört, die Güte und Fürsorge gegenüber den Eltern gebieten und betonen? Hatte er keine Angst um den Vater, der ihn großgezogen hatte?
+16. Schämte er sich nicht dafür, dass ihm ein Auto wichtiger war als das Leben seines Vaters? Voller tiefem Zorn auf seinen Bruder beendete Yassin das Gespräch.
+17. Yassin musste sich von zwei anderen Menschen Geld leihen, um die restlichen Kosten der Operation zu decken, und brachte seinen Vater für den Eingriff ins Krankenhaus. Durch Gottes Gnade gelang die Operation, und Yassins Vater kam langsam wieder zu Kräften. Yassin nahm eine zusätzliche Arbeit an, um mehr zu verdienen und das geliehene Geld zurückzuzahlen. Zwei Jahre vergingen, in denen es Yassin gelang, alle seine Schulden zu begleichen – während Yasser sich das Auto kaufte, von dem er geträumt hatte.
+18. Doch Yassers Auto hatte ständig Pannen und musste immer wieder repariert werden, was ihn maßlos ärgerte und ihn fragen ließ:
+19. „Warum hat dieses Auto so viele Pannen, obwohl es nagelneu ist?“
+20. Yassin hingegen hatte immer noch nicht heiraten können, weil er all seine Ersparnisse für die Operation seines Vaters ausgegeben hatte. Eines Tages sagte sein Vater zu ihm:
+21. „Es macht mich traurig für dich, mein Sohn – du hast immer noch nicht geheiratet, nachdem du dein ganzes Geld für meine Operation ausgegeben hast.“
+22. Yassin erwiderte:
+23. „Sag das nicht, Papa! Deine Gesundheit ist mir kostbarer als alle Reichtümer der Welt – und schau, wie viel du für mich ausgegeben hast, um mich großzuziehen und auszubilden!“
+24. Da betete sein Vater für ihn:
+25. „Möge Gott dich segnen, mein Sohn, dir reichliche Versorgung schenken und dich mit einer rechtschaffenen Ehefrau segnen.“
+26. Yassin arbeitete weiter fleißig, bis sein Vorgesetzter ihn eines Tages überraschte und ihm mitteilte, dass er ausgewählt worden sei, ein wichtiges neues Projekt durchzuführen, das mit einer großzügigen Prämie verbunden war, und dass er dank seiner hervorragenden Leistungen und seines Einsatzes zudem für eine Beförderung vorgeschlagen worden sei. Yassin arbeitete mit einigen Kollegen zusammen, bis sie das Projekt erfolgreich abschlossen;
+27. er erhielt seine Prämie, wurde befördert und stieg beruflich immer weiter auf, während sein Einkommen wuchs. Schließlich lebte er im Wohlstand, heiratete, und Gott schenkte ihm ein Kind.
+28. Yasser hingegen bekam zahlreiche Probleme bei der Arbeit und musste Gehaltskürzungen hinnehmen. Auch der Ärger mit seinem Auto hielt an und gipfelte in einem Unfall während der Fahrt, bei dem Yasser mehrere Verletzungen erlitt und ins Krankenhaus eingeliefert wurde. Yassin eilte herbei, um seinen Bruder zu besuchen. Yasser sagte zu ihm:
+29. „Seit ich dieses Auto gekauft habe, gibt es nichts als Pannen; ich hatte nicht einen einzigen Tag Freude am Fahren, und nun endete alles in diesem Unfall!“
+30. Yassin erwiderte:
+31. „Was soll ich dir sagen, mein Bruder? Gott hat keinen Segen in dieses Auto gelegt, das du der Gesundheit deines Vaters vorgezogen hast. Dein Vater war verletzt darüber, dass du es gekauft hast, statt einen Teil der Operationskosten zu übernehmen. Und du weißt, dass Gottes Wohlgefallen an der Zufriedenheit deines Vaters hängt.“
+32. Sanft fügte Yassin hinzu:
+33. „Ich bin nicht schadenfroh, Yasser – du bist mein lieber Bruder, und ich mache mir einfach Sorgen um dich. Du weißt doch: Wer seine Eltern schlecht behandelt und sie damit erzürnt, muss mit Gottes Strafe in dieser Welt und im Jenseits rechnen. Darum hoffe ich, dass du dich mit deinem Vater versöhnst und ihn um Verzeihung bittest; du ahnst gar nicht, wie traurig Papa war, als er erfuhr, dass du ein Auto seiner Gesundheit vorgezogen hast.“
+34. Yasser sagte:
+35. „Ich bitte Gott um Vergebung. Ich habe einen furchtbaren Fehler gemacht, und ich werde mich bei Papa entschuldigen, sobald ich aus dem Krankenhaus entlassen werde, so Gott will.“
+36. Ich fragte meine Großmutter: „Und hat der Vater die Entschuldigung seines Sohnes angenommen?“ Oma antwortete:
+37. „Natürlich! Die Herzen von Eltern sind ihren Kindern gegenüber grenzenlos verzeihend – und außerdem wollte der Vater Yasser keinen Groll nachtragen, aus Angst, Gott könnte seinem Sohn zürnen.“
+38. Ich sagte zu meiner Großmutter: „Ich freue mich für Yassin, weil es ihm jetzt finanziell so gut geht!“ Oma sagte:
+39. „Ja! Gott der Allmächtige hat ihm das Geld ersetzt, das er für die Operation seines Vaters ausgegeben hat, hat ihm aus Seiner Großzügigkeit noch viel mehr gegeben und gesegnet, was Er ihm schenkte. Gott hat ihn auch mit einer rechtschaffenen Frau und einem lieben Kind gesegnet, nachdem er seine Hochzeit für seinen Vater verschoben hatte. Wahrlich, diejenigen, die ihre Eltern ehren, erhalten von Gott in diesem Leben eine Belohnung und im Jenseits eine große Belohnung.“
