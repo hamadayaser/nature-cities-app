@@ -6,8 +6,8 @@
   const SEC = [
     { k: 'stories', im: 'img/ch/c00_05.webp', ring: '#c2452b' },
     { k: 'words', im: 'img/ch/c00_12.webp', ring: '#34408a' },
-    { k: 'games', im: 'img/ui/lango_jump.png', ring: '#d39a2e', lango: 1 },
-    { k: 'honor', im: 'img/ui/lango_celebrate.png', ring: '#2f7d5b', lango: 1 },
+    { k: 'games', im: 'img/ui/lango_jump.png', ring: '#d39a2e', lango: 'img/ch/c03_47.webp' },
+    { k: 'honor', im: 'img/ui/lango_celebrate.png', ring: '#2f7d5b', lango: 'img/ch/c05_15.webp' },
   ];
 
   /* ---- أصوات الصوف (WebAudio) ---- */
@@ -50,7 +50,7 @@
         <span class="yi-sub">${A.esc(A.t('storiesS'))}</span></div>
       <svg class="yi-yarn"><path class="g1"/><path class="g2"/><path class="pull"/></svg>
       <div class="yi-cast">${SEC.map((s, i) => `<button class="yi-ch" data-go="${s.k}" style="--r:${s.ring}" data-i="${i}">
-        <span class="rig"><i class="str"></i><span class="med ${s.lango ? 'lg' : ''}"><img src="${s.im}" alt=""></span>
+        <span class="rig"><i class="str"></i><span class="med ${s.lango ? 'lg' : ''}" ${s.lango ? `style="background-image:url(${s.lango})"` : ''}><img src="${s.im}" alt=""></span>
         <b>${A.esc(A.t(s.k))}</b><span class="bar"><i style="width:${Math.round(pr[s.k] * 100)}%"></i></span></span></button>`).join('')}</div>
       <div class="yi-basket"><svg viewBox="0 0 200 150"><g class="ballg"><g class="ball"><circle cx="100" cy="62" r="44" fill="#c2452b"/>
         <g fill="none" stroke="#e57755" stroke-width="3" stroke-linecap="round"><path d="M62 44 Q100 26 136 48"/><path d="M58 60 Q100 40 142 64"/><path d="M60 78 Q100 58 140 82"/><path d="M70 92 Q100 78 128 96"/><path d="M84 22 Q70 62 86 104" stroke="#8f2c18"/><path d="M104 18 Q88 62 104 106" stroke="#8f2c18"/></g></g>
