@@ -5,9 +5,9 @@
   const BG = 'img/ch/c00_03.webp';
   const SEC = [
     { k: 'stories', im: 'img/ch/c00_05.webp', ring: '#c2452b' },
-    { k: 'words', im: 'img/ch/c00_12.webp', ring: '#34408a' },
-    { k: 'games', im: 'img/ui/lango_jump.png', ring: '#d39a2e', lango: 'img/ch/c05_12.webp' },
-    { k: 'honor', im: 'img/ui/lango_celebrate.png', ring: '#2f7d5b', lango: 'img/ch/c01_05.webp' },
+    { k: 'words', im: 'img/ui/med_words.webp', ring: '#34408a' },
+    { k: 'games', im: 'img/ui/med_games.webp', ring: '#d39a2e' },
+    { k: 'honor', im: 'img/ui/med_honor.webp', ring: '#2f7d5b' },
   ];
 
   /* ---- أصوات الصوف (WebAudio) ---- */
