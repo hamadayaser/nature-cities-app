@@ -1,0 +1,17 @@
+You are a strict German audiobook proofreader. The attached audio contains numbered clips separated by 2 seconds of silence. For each clip below (number | approx time | expected text), listen and decide whether the clip says EXACTLY the expected text once: no missing words, no extra words, no repeated phrases, no garbled/foreign sounds, no cut-off ending, natural pronunciation.
+Output one line per clip only, format: N | OK or BAD | short reason (avoid the characters equals, ampersand, question mark).
+
+1 | 0:00-0:09 | „Einige Wissenschaftler glauben, dass es neben unserem noch einen anderen Planeten gibt, auf dem Leben möglich ist, und sie nennen ihn den Blauen Planeten.“
+2 | 0:11-0:13 | , und fügte traurig hinzu:
+3 | 0:15-0:23 | Hossam entschuldigte sich immer wieder, weinte und flehte den Lehrer an, doch der Lehrer sagte:
+4 | 0:25-0:44 | „Keine Ausrede rechtfertigt Verrat. Du hättest mich um das Geld bitten können, das deine Mutter brauchte, oder es dir von jemand anderem leihen können. Stattdessen hast du den Verrat auf die leichte Schulter genommen und dir Geld auf verbotenem Weg beschafft.“
+5 | 0:46-0:51 | „Reg dich nicht auf – sag einfach Alhamdulillah (gelobt sei Gott).“
+6 | 0:53-1:02 | „Ich bin hungrig und durstig, ich brauche einen Platz zum Schlafen, und ich habe kein Geld, um mir eine Fahrt zurück nach Hause zu bezahlen.“
+7 | 1:04-1:13 | „Ich bin hungrig und durstig, ich brauche einen Platz zum Schlafen, und ich habe kein Geld, um mir eine Fahrt zurück nach Hause zu bezahlen.“
+8 | 1:15-1:20 | „Bitte nimm dieses Geld und miete dir eine Kutsche, die dich nach Hause bringt.“
+9 | 1:22-1:35 | „Was wäre, wenn ich dir sagte, dass ich krank bin und unterwegs ohnmächtig werden könnte – würdest du mich wirklich allein nach Hause gehen lassen?“
+10 | 1:37-2:09 | „Lass mich dir nun alles erklären. Ich wollte einen Minister ernennen, der eigens für die Angelegenheiten der Armen und Bedürftigen zuständig ist. Ich fragte einen meiner Berater, und er schlug mir drei Männer mit gutem Ruf vor: Samaan, Burhan und Othman. Ich wollte jedoch unter ihnen einen wahrhaft großzügigen Mann wählen, der niemals geizig ist, die Rechte eines Gastes achtet und den Armen gibt.
+11 | 2:11-2:22 | „Der Lehrer will, dass ich lerne? Nein – nach allem, was er vor meinen Mitschülern zu mir gesagt hat, lerne ich erst recht nicht!“
+12 | 2:24-2:29 | „Los geht’s, Champion! Ich will deinen Ehrgeiz und deine Klugheit sehen.“
+13 | 2:31-2:36 | „Wunderbar! Gut gemacht! Habe ich dir nicht gesagt, dass du klug bist?!“
+14 | 2:38-2:41 | Hisham sagte zu seinem Vater:
