@@ -1,0 +1,41 @@
+You are a strict French (native Parisian accent) audio proofreader for a children's audiobook. Listen to the attached audio VERY carefully from start to end. Below is the exact reference text, numbered by line. The audio should read each line exactly, in order, with natural native pronunciation. Different lines are voiced by different characters.
+
+Report EVERY problem you hear, including:
+1. Any word, phrase or line that is repeated by mistake (very important: short lines sometimes get repeated 2-3 times).
+2. Skipped, swallowed or extra words; words not in the text.
+3. Mispronounced words, wrong names, foreign/Arabic accent on a word, gibberish syllables.
+4. Stuttering, false starts, glitches, strange noises.
+5. A line that is clearly voiced in the wrong mood (e.g. laughing on a sad line).
+
+Output ONLY a list, one problem per row, in this exact format, sorted by time:
+mm:ss | line number | severity (HIGH or LOW) | what was heard | what is wrong (short, in English)
+If you hear no problems at all, write exactly: NO PROBLEMS
+Do not invent problems; only report what you actually hear. Timestamps must be accurate to the second.
+
+Reference text:
+0. Histoire 7 : La fin d'un traître.
+1. Je suis rentrée de l'école préoccupée par quelque chose qui s'était passé entre mes amies. Je suis montée chez ma grand-mère et je lui ai raconté : « Mon amie Salma a confié un secret à notre amie Mona, mais Mona a révélé le secret à notre amie Nagwa. Salma s'est fâchée contre Mona et ne lui parle plus. Alors Nagwa a pris la défense de Mona, ce qui a aussi mis Salma en colère contre elle, si bien qu'elle ne parle plus à Nagwa non plus. » Grand-mère a dit :
+2. « Quand quelqu'un te confie un secret, il te fait confiance pour le garder. Le répéter à quelqu'un d'autre, c'est trahir cette confiance. On ne doit jamais trahir une confiance ni défendre celui qui la trahit — exactement comme ce qui s'est passé entre Badr et Bahaa. »
+3. J'ai demandé à ma grand-mère : « Et quelle est l'histoire de Badr et Bahaa ? » Elle a raconté :
+4. C'étaient deux jeunes hommes à peu près du même âge qui vivaient dans le même quartier et travaillaient ensemble dans un atelier de menuiserie appartenant à Hadj Mahfouz. Hadj Mahfouz était un homme bon qui les traitait bien et leur témoignait beaucoup de bienveillance. Les deux jeunes gens avaient besoin de ce travail pour subvenir aux besoins de leurs mères et de leurs frères et sœurs. Ils allaient au travail ensemble, rentraient ensemble et partageaient leurs repas ; leur amitié était solide et leur affection profonde.
+5. Un jour, en rentrant du travail, ils trouvèrent un homme plus âgé nommé Mabrouk qui les attendait. Mabrouk éprouvait une profonde rancœur envers Hadj Mahfouz ; il possédait un atelier de menuiserie comme lui, mais il le concurrençait de manière malhonnête et souhaitait que Hadj Mahfouz perde son atelier et tous ses biens. Mabrouk dit à Badr et Bahaa :
+6. « J'ai un petit service à vous demander, et en échange je vous paierai généreusement. »
+7. Il poursuivit :
+8. « Il y a des papiers officiels que je veux récupérer dans le bureau de Hadj Mahfouz. Ils sont très importants pour moi, et si Hadj Mahfouz les perd, il subira une énorme perte. Si vous me remettez ces papiers, je vous donnerai dix mille livres égyptiennes, et vous viendrez travailler dans mon atelier pour le double du salaire que Hadj Mahfouz vous verse. Qu'en dites-vous ? »
+9. Badr s'écria :
+10. « Qu'est-ce que tu nous demandes là ?! Tu veux que nous trahissions Hadj Mahfouz ? Nous ne sommes ni des traîtres ni des vauriens, quel que soit notre besoin d'argent ! »
+11. Badr s'éloigna de Mabrouk en colère, et Bahaa le suivit. Le lendemain, Bahaa était malade et ne vint pas travailler. Badr, en revanche, se rendit à l'atelier et prévint Hadj Mahfouz de la demande de Mabrouk pour qu'il se méfie de cet homme.
+12. Les jours passèrent et, un matin, Hadj Mahfouz fut choqué de découvrir que des papiers importants avaient disparu de son bureau. Il interrogea tout le monde dans l'atelier, puis commença à soupçonner que Badr avait peut-être cédé à la demande de Mabrouk et volé les papiers. Badr lui jura qu'il ne les avait pas volés. Hadj Mahfouz signala le vol à la police afin qu'elle mène l'enquête. Lorsque l'enquêteur lui demanda :
+13. « Soupçonnez-vous quelqu'un d'avoir volé vos papiers ? »
+14. Hadj Mahfouz lui raconta ce que Mabrouk avait auparavant demandé à Badr et Bahaa. La police les interrogea tous les deux ainsi que Mabrouk. Après une longue enquête, Mabrouk avoua son crime et reconnut qu'il avait payé Bahaa pour voler Hadj Mahfouz. Tous deux furent arrêtés et condamnés à plusieurs années de prison. Hadj Mahfouz fut profondément bouleversé d'apprendre que Bahaa l'avait trahi et volé. Il alla lui rendre visite en prison et lui demanda :
+15. « Pourquoi m'as-tu trahi, Bahaa ? Je te faisais confiance et je te considérais comme mon propre fils. »
+16. Bahaa répondit :
+17. « Ma mère est tombée malade et j'avais besoin de beaucoup d'argent. Alors je suis allé voir Mabrouk et je lui ai dit que je ferais ce qu'il voulait en échange d'une grosse somme, et il a accepté. »
+18. Hadj Mahfouz lui dit :
+19. « Aucune excuse ne justifie la trahison. Tu aurais pu me demander l'argent dont ta mère avait besoin, ou l'emprunter à quelqu'un d'autre. Au lieu de cela, tu as pris la trahison à la légère et obtenu de l'argent par une voie interdite. »
+20. Bahaa resta dans sa cellule, rongé par un amer remords pour la trahison qui l'avait mené derrière les barreaux.
+21. J'ai demandé à ma grand-mère : « Quand Bahaa est sorti de prison, est-il redevenu ami avec Badr comme avant ? » Grand-mère a répondu :
+22. « Non. Personne ne veut être l'ami d'un traître ; tout le monde autour de lui le craint et s'éloigne de lui. Et le pire, c'est que Dieu est mécontent de lui, car Dieu n'aime pas les traîtres. »
+23. Puis Grand-mère a ajouté :
+24. « La trahison est toujours un acte laid, mais la plus laide de toutes est de trahir quelqu'un qui te faisait confiance et qui ne s'attendait pas à ce que tu le trahisses. »
+25. J'ai dit à ma grand-mère : « Oui ! La personne qui est toujours aimée, c'est la personne loyale et sincère qui ne trahit et ne trompe jamais. »

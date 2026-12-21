@@ -1,0 +1,56 @@
+You are a strict French (native Parisian accent) audio proofreader for a children's audiobook. Listen to the attached audio VERY carefully from start to end. Below is the exact reference text, numbered by line. The audio should read each line exactly, in order, with natural native pronunciation. Different lines are voiced by different characters.
+
+Report EVERY problem you hear, including:
+1. Any word, phrase or line that is repeated by mistake (very important: short lines sometimes get repeated 2-3 times).
+2. Skipped, swallowed or extra words; words not in the text.
+3. Mispronounced words, wrong names, foreign/Arabic accent on a word, gibberish syllables.
+4. Stuttering, false starts, glitches, strange noises.
+5. A line that is clearly voiced in the wrong mood (e.g. laughing on a sad line).
+
+Output ONLY a list, one problem per row, in this exact format, sorted by time:
+mm:ss | line number | severity (HIGH or LOW) | what was heard | what is wrong (short, in English)
+If you hear no problems at all, write exactly: NO PROBLEMS
+Do not invent problems; only report what you actually hear. Timestamps must be accurate to the second.
+
+Reference text:
+0. Histoire 6 : Hossam apprend à s'organiser.
+1. Je devais sortir avec Papa, mon frère et Grand-mère. Tout le monde était déjà habillé sauf moi — je n'avais pas fini de me préparer. Ma mère n'arrêtait pas de m'appeler, et j'ai répondu que je cherchais ma chaussette. Maman est entrée dans ma chambre, a cherché un petit moment, m'a tendu ma chaussette et a dit :
+2. « N'oublie plus où tu mets tes vêtements. »
+3. Nous sommes tous sortis de la maison et je me suis assise à côté de Grand-mère dans la voiture. Elle m'a demandé :
+4. « Pourquoi as-tu mis autant de temps à te préparer ? »
+5. Je lui ai raconté ce qui s'était passé, et elle a dit :
+6. « Eh bien, cela me rappelle quelque chose. »
+7. J'ai souri et j'ai dit : « On dirait que tu vas me raconter une histoire ! » Elle a répondu :
+8. « Bien sûr, Aya »
+9. Et elle a commencé :
+10. Il était une fois un garçon nommé Hossam qui ne connaissait rien au rangement ni à l'organisation. Sa chambre était toujours dans un désordre complet : ses jouets étaient éparpillés sur le sol, ses vêtements empilés sur le lit, et ses livres fourrés dans le coffre à jouets. Il ne remettait jamais rien à sa place. Hossam ne savait pas non plus organiser son temps : il ne fixait jamais un moment précis pour étudier et un autre pour se reposer ;
+11. au lieu de cela, il faisait simplement ce qu'il voulait quand il en avait envie, sans aucun programme. Lorsque les examens de Hossam approchèrent, son père lui promit de lui acheter un jouet s'il obtenait de bonnes notes. Enthousiaste, Hossam commença à étudier sérieusement.
+12. À dix heures du soir, la veille de l'examen, sa mère lui dit :
+13. « Va dormir, Hossam, c'est l'heure de se coucher. »
+14. Mais Hossam ne prêtait aucune attention à l'importance du temps ni à son organisation ; il n'alla donc pas au lit et continua de jouer jusqu'à ce que le sommeil le gagne en plein milieu de ses jouets. Le matin, sa mère le réveilla en colère et lui dit :
+15. « Dépêche-toi de te préparer pour l'école afin de ne pas rater ton examen ! »
+16. Hossam bondit en toute hâte et, alors qu'il commençait à enfiler son uniforme scolaire, il ne trouva pas sa chemise d'école. Il chercha dans tous les coins de la chambre, mais en vain. Pensant que la chemise pouvait se trouver dans le placard, Hossam ouvrit les portes du placard — et une avalanche de vêtements, de fournitures et de jouets s'abattit sur lui ! Hossam fouilla dans le tas, jetant des affaires à droite et à gauche, sans parvenir à trouver sa chemise.
+17. Il jeta un œil plus profondément dans le placard et vit encore d'autres montagnes de désordre, au point d'avoir l'impression à cet instant que son placard était devenu plus grand et plus profond — comme une grotte sombre habitée par toutes sortes de créatures qui se disputaient entre elles.
+18. Au milieu de ce tas en désordre, Hossam aperçut sa brosse à dents et se demanda :
+19. « Depuis combien de temps cette brosse à dents est-elle ici ? »
+20. La brosse à dents se tourna vers lui et dit :
+21. « Je suis ici depuis des mois. »
+22. Hossam fut stupéfait d'entendre sa brosse à dents lui parler ! Elle continua :
+23. « Tu m'as laissée ici un soir après t'être brossé les dents »
+24. Puis elle ajouta tristement :
+25. « Je suis coincée dans cet endroit sombre et en désordre depuis des mois — ce qui veut dire que tu ne t'es pas brossé les dents depuis ce jour-là ! »
+26. Hossam avoua :
+27. « Oui, chaque fois que Maman me disait de me brosser les dents, je te cherchais sans te trouver. »
+28. Juste à ce moment-là, un ours en peluche bondit droit devant le visage de Hossam. Hossam le serra dans ses bras et s'écria :
+29. « Mon cher nounours, tu es là ! Tant de fois j'ai voulu jouer avec toi et je ne te trouvais jamais ! »
+30. Hossam continua de découvrir toutes les affaires qu'il avait oubliées dans son placard depuis si longtemps, jusqu'à ce que le temps passe et qu'il soit en retard pour l'école. Il enfila une autre chemise — pas celle de son uniforme scolaire — et dévala les escaliers, courant jusqu'à l'école pour entrer essoufflé dans la salle d'examen. Le professeur avait déjà distribué les sujets d'examen aux élèves. Il dit à Hossam :
+31. « Tu es en retard pour l'examen. »
+32. Puis il regarda la chemise de Hossam et ajouta :
+33. « De plus, tu ne portes pas l'uniforme scolaire. Pour ces deux raisons, tu ne pourras pas passer l'examen. »
+34. Hossam eut beau s'excuser, pleurer et supplier le professeur, celui-ci répondit :
+35. « Ce sont les règles de l'école, et tu aurais dû les respecter. »
+36. J'ai dit à ma grand-mère : « Pauvre Hossam ! Son père ne lui achètera pas le jouet puisqu'il n'a même pas pu passer l'examen. » Grand-mère a répondu :
+37. « Ce n'est pas un “pauvre Hossam” : il a eu tort dès le début et il doit assumer les conséquences de son erreur. »
+38. J'ai dit à ma grand-mère : « Mais moi, j'aime les fins heureuses dans les histoires ! » Grand-mère a souri et a dit :
+39. « C'était vraiment une fin heureuse ! Hossam a appris une leçon dont il s'est souvenu toute sa vie. Il a appris que l'organisation est très importante et qu'elle est l'une des clés fondamentales de la réussite. Il a aussi appris que lorsqu'il range ses affaires à leur place, il peut les retrouver vite et facilement chaque fois qu'il en a besoin. Il a appris à réserver du temps pour ce qu'il devait faire, ainsi que pour le repos et le jeu. Ainsi, Hossam est devenu une personne organisée ;
+40. grâce à cela, il a excellé à chaque étape de ses études et est finalement devenu un ingénieur brillant. »

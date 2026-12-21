@@ -1,0 +1,65 @@
+You are a strict French (native Parisian accent) audio proofreader for a children's audiobook. Listen to the attached audio VERY carefully from start to end. Below is the exact reference text, numbered by line. The audio should read each line exactly, in order, with natural native pronunciation. Different lines are voiced by different characters.
+
+Report EVERY problem you hear, including:
+1. Any word, phrase or line that is repeated by mistake (very important: short lines sometimes get repeated 2-3 times).
+2. Skipped, swallowed or extra words; words not in the text.
+3. Mispronounced words, wrong names, foreign/Arabic accent on a word, gibberish syllables.
+4. Stuttering, false starts, glitches, strange noises.
+5. A line that is clearly voiced in the wrong mood (e.g. laughing on a sad line).
+
+Output ONLY a list, one problem per row, in this exact format, sorted by time:
+mm:ss | line number | severity (HIGH or LOW) | what was heard | what is wrong (short, in English)
+If you hear no problems at all, write exactly: NO PROBLEMS
+Do not invent problems; only report what you actually hear. Timestamps must be accurate to the second.
+
+Reference text:
+0. Histoire 10 : Samaan, Burhan et Othman.
+1. J'ai dit joyeusement à ma grand-mère : « Oncle Khaled a appelé Papa pour dire qu'il vient nous rendre visite avec ses enfants, et c'est tellement bien qu'ils viennent aujourd'hui en particulier ! » Grand-mère a demandé :
+2. « Pourquoi aujourd'hui en particulier ? »
+3. J'ai répondu : « Parce que Maman a préparé des bols de riz au lait — assez pour nous ainsi que pour Oncle Khaled et ses trois enfants. » Grand-mère m'a alors demandé :
+4. « Et qu'aurais-tu fait s'il n'y avait eu assez de bols que pour quatre personnes ? »
+5. J'ai réfléchi un moment et j'ai dit : « Je ne sais pas. » Elle a dit :
+6. « Je vais t'aider à trouver la réponse. »
+7. J'ai souri et demandé : « Ça veut dire que tu vas me raconter une histoire ? » Grand-mère a répondu :
+8. « Bien sûr, Aya »
+9. Et elle a commencé :
+10. Samaan était un homme aisé qui vivait avec sa famille dans une vaste maison. Un jour, un voyageur dans le besoin frappa à sa porte. Samaan ouvrit et trouva un homme aux vêtements en lambeaux, aux cheveux ébouriffés et au visage couvert de poussière. L'homme dit à Samaan :
+11. « J'ai faim et soif, j'ai besoin d'un endroit pour dormir, et je n'ai pas d'argent pour payer un moyen de transport afin de rentrer chez moi. »
+12. Samaan répondit :
+13. « Je suis occupé en ce moment. »
+14. Il rentra chez lui, ressortit avec une outre d'eau et dit à l'homme :
+15. « Bois un peu d'eau et poursuis ton chemin. »
+16. L'homme se contenta de le regarder et s'éloigna sans boire une goutte, laissant Samaan perplexe ! Peu après, l'homme dans le besoin se présenta devant une autre maison, appartenant à un homme nommé Burhan. Burhan n'était ni riche ni pauvre. Il ouvrit la porte et entendit l'homme dire :
+17. « J'ai faim et soif, j'ai besoin d'un endroit pour dormir, et je n'ai pas d'argent pour payer un moyen de transport afin de rentrer chez moi. »
+18. Burhan pensa en lui-même :
+19. « Ma famille passe avant tout pour notre nourriture et notre argent. »
+20. Il rentra donc chez lui, rapporta une outre d'eau et dit à l'homme :
+21. « Bois un peu d'eau et poursuis ton chemin. »
+22. L'homme le regarda et repartit sans boire, laissant Burhan perplexe lui aussi ! Un peu plus tard, l'homme dans le besoin frappa à la porte d'un homme pauvre qui vivait avec sa famille dans une petite maison. Cet homme s'appelait Othman. Othman ouvrit la porte et entendit le voyageur répéter exactement les mêmes mots qu'il avait dits à Samaan et à Burhan. Aussitôt, Othman l'invita à entrer et lui dit :
+23. « Sois le bienvenu chez moi ! Tu es désormais mon invité — je t'en prie, assieds-toi. »
+24. Othman entra dans une pièce de sa maison et revint avec de la nourriture et de l'eau, qu'il posa devant son hôte. Le repas était simple, sans viande ni poisson, mais c'était toute la nourriture qu'Othman avait chez lui. L'invité mangea et but, puis Othman lui dit :
+25. « Je t'en prie, repose-toi et dors un peu. »
+26. Il étendit sur le sol sa plus belle couverture — même si elle était loin d'être luxueuse — et lui donna son meilleur oreiller. L'invité dormit une heure puis se réveilla. Othman lui proposa de nouveau à manger en disant :
+27. « Mange, je t'en prie. »
+28. L'invité répondit :
+29. « Merci, je n'ai pas faim, mais je voudrais rentrer chez moi. »
+30. Othman dit :
+31. « Très bien, allons-y »
+32. Et sortit avec son hôte. Comme Othman n'avait pas d'argent pour payer le trajet de son invité, il alla chez un voisin, emprunta un peu d'argent et le remit à son hôte en disant :
+33. « Prends cet argent, je t'en prie, et loue une calèche pour rentrer chez toi. »
+34. L'invité accepta l'argent puis demanda à Othman de l'accompagner jusque chez lui. Pensant que l'invité voulait lui rendre la pareille pour son accueil et sa générosité, Othman refusa fermement. Mais l'invité insista :
+35. « Et si je te disais que je suis malade et que je risque de m'évanouir en chemin — me laisserais-tu vraiment rentrer seul chez moi ? »
+36. Finalement, Othman accepta d'accompagner son hôte seulement jusqu'à la porte de sa maison. Tous deux montèrent dans une calèche tirée par un cheval, et l'invité indiqua le chemin au cocher jusqu'à ce qu'ils approchent d'un grand palais. Othman demanda à son hôte :
+37. « Travailles-tu dans ce palais ? »
+38. L'invité lui demanda de descendre. Alors qu'ils s'avançaient vers le palais, les gardes postés aux portes s'écartèrent aussitôt et les saluèrent. Stupéfait, Othman répéta sa question :
+39. « Travailles-tu pour le propriétaire de ce palais ? »
+40. L'invité répondit :
+41. « Non — je suis le propriétaire de ce palais. Je suis le roi. »
+42. Othman resta figé, pensant en lui-même : Comment cet homme dans le besoin aux vêtements déchirés peut-il être le roi ?! Le roi lui dit :
+43. « Assieds-toi et attends-moi quelques minutes. »
+44. Le roi entra dans ses appartements, se lava le visage, changea de vêtements et revint vers Othman vêtu d'habits royaux. Il lui dit :
+45. « Laisse-moi t'expliquer maintenant. Je voulais nommer un ministre spécialement chargé des affaires des pauvres et des nécessiteux. J'ai consulté l'un de mes conseillers, qui m'a proposé trois hommes de bonne réputation : Samaan, Burhan et Othman. Cependant, je voulais choisir parmi eux un homme vraiment généreux, jamais avare envers les gens, qui respecte les droits de l'invité et donne aux pauvres.
+46. Je me suis donc déguisé en homme dans le besoin et je suis allé voir ces trois hommes, un par un, pour découvrir comment chacun accueillerait un homme dans le besoin. C'est toi qui as réussi l'épreuve, en faisant tout ton possible pour bien accueillir ton invité. C'est pourquoi je t'ai choisi pour être l'un de mes ministres. »
+47. Grand-mère a dit :
+48. « Vois-tu ? La générosité envers les gens est une noble vertu qui reflète la vraie valeur d'une personne, et honorer ses invités est un devoir — et sa valeur est encore plus grande lorsque l'hôte lui-même est dans le besoin, mais offre tout de même tout ce qu'il peut à son invité. »
+49. J'ai dit à ma grand-mère : « Maintenant je connais la réponse à ta question ! Si nous n'avions que quatre bols de riz au lait, nous les servirions à Oncle Khaled et à ses trois enfants, parce que ce sont nos invités et que c'est notre devoir de les honorer. »
