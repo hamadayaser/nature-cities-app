@@ -1,0 +1,53 @@
+You are a strict French (native Parisian accent) audio proofreader for a children's audiobook. Listen to the attached audio VERY carefully from start to end. Below is the exact reference text, numbered by line. The audio should read each line exactly, in order, with natural native pronunciation. Different lines are voiced by different characters.
+
+Report EVERY problem you hear, including:
+1. Any word, phrase or line that is repeated by mistake (very important: short lines sometimes get repeated 2-3 times).
+2. Skipped, swallowed or extra words; words not in the text.
+3. Mispronounced words, wrong names, foreign/Arabic accent on a word, gibberish syllables.
+4. Stuttering, false starts, glitches, strange noises.
+5. A line that is clearly voiced in the wrong mood (e.g. laughing on a sad line).
+
+Output ONLY a list, one problem per row, in this exact format, sorted by time:
+mm:ss | line number | severity (HIGH or LOW) | what was heard | what is wrong (short, in English)
+If you hear no problems at all, write exactly: NO PROBLEMS
+Do not invent problems; only report what you actually hear. Timestamps must be accurate to the second.
+
+Reference text:
+0. Histoire 16 : Iman et les droits des voisins.
+1. J'étais en visite chez ma grand-mère lorsque notre voisine Oum Sameh a frappé à la porte. Je suis allée ouvrir, et elle m'a tendu une assiette de pâtisseries en disant :
+2. « Tiens, Aya — apporte s'il te plaît cette assiette à ta grand-mère. »
+3. J'ai apporté l'assiette à Grand-mère, qui m'a demandé d'aller frapper chez notre voisine pour lui transmettre ses remerciements, ce que j'ai fait. Ensuite, j'ai demandé à Grand-mère : « Notre voisine fêtait-elle quelque chose ? Est-ce pour cela qu'elle t'a donné ces pâtisseries ? » Grand-mère a répondu :
+4. « Non, c'est simplement un cadeau de sa part — cela fait partie des échanges de cadeaux et de bienveillance entre voisins. Si seulement Iman avait été comme elle ! »
+5. J'ai demandé à ma grand-mère : « Iman a-t-elle aussi une histoire ? » Grand-mère a dit :
+6. « Bien sûr, Aya »
+7. Et elle a commencé à la raconter :
+8. Iman vivait avec son mari dans un appartement au deuxième étage d'un immeuble appartenant à son père. Elle avait une voisine nommée Rabab qui habitait au premier étage du même immeuble, son mari ayant loué l'appartement au père d'Iman. Iman ne tenait aucun compte des droits de ses voisins, car elle considérait que l'immeuble appartenait à son père et pensait pouvoir y faire tout ce qui lui plaisait sans se soucier de personne.
+9. Iman laissait le son de sa télévision à plein volume, dérangeant les voisins sans se préoccuper de ceux qui essayaient de dormir ou d'étudier. Elle balayait les escaliers devant son appartement sans ramasser la poussière — la laissant au contraire s'accumuler au premier étage juste devant la porte de Rabab. Même lorsqu'Iman étendait son linge, elle ne prenait jamais la peine de bien l'essorer, si bien que l'eau savonneuse dégoulinait directement sur le linge propre que Rabab venait de laver. Iman faisait ainsi du tort à sa voisine.
+10. Dieu Tout-Puissant désapprouve ces façons d'agir, qui manquent de respect.
+11. Rabab demanda plus d'une fois à Iman d'arrêter d'agir ainsi, mais Iman ne changea jamais d'attitude. Un jour, Iman sortit acheter des légumes en laissant ses deux jeunes fils à la maison. Rabab était aussi sortie à peu près au même moment, mais elle rentra avant Iman. Alors que Rabab se tenait devant sa porte pour l'ouvrir, elle entendit un petit enfant pleurer à l'étage au-dessus. Elle pensa en elle-même :
+12. « Ce doit être Mazen, le plus jeune fils d'Iman, qui pleure. Son frère lui a sans doute pris un jouet ou quelque chose et va le lui rendre dans un instant pour qu'il se calme. »
+13. Rabab entra dans son appartement, mais elle restait inquiète au sujet du petit Mazen. Elle se dit :
+14. « Je devrais vraiment aller voir comment va cet enfant — peut-être que sa mère n'est pas à la maison. »
+15. Rabab monta les escaliers jusqu'à l'appartement d'Iman et frappa à la porte. Mazen, âgé de quatre ans, ouvrit tout en sanglotant. Rabab lui demanda :
+16. « Pourquoi pleures-tu ? »
+17. Mazen répondit :
+18. « Je jouais avec Momen, et maintenant sa tête saigne ! »
+19. Inquiète, Rabab lui demanda :
+20. « Ta maman est-elle avec lui ? »
+21. Mazen répondit :
+22. « Non, Maman n'est pas là. »
+23. Rabab se précipita à l'intérieur et trouva Momen, âgé de neuf ans, en pleurs près de la fenêtre, le visage couvert de sang. Rabab comprit que Momen s'était cogné la tête contre le bord de la fenêtre et s'était coupé. Elle fit aussitôt descendre les deux garçons dans son propre appartement, confia Mazen à sa fille de treize ans, et emmena Momen d'urgence à l'hôpital.
+24. À l'hôpital, Momen fut soigné et sa plaie fut recousue tandis que Rabab lui tenait la main et l'encourageait à supporter la douleur. Une fois sa tête bandée, Rabab acheta du jus pour Momen afin de le calmer et de le rassurer. Rabab resta avec Momen à l'hôpital jusqu'à ce qu'il se calme, puis elle le ramena à la maison. En approchant de l'immeuble, Rabab trouva Iman en train de chercher ses deux garçons dans une panique totale.
+25. « Mazen est avec ma fille et il va bien »
+26. Lui dit Rabab pour la rassurer. Puis elle lui raconta ce qui était arrivé à Momen. Iman serra fort son fils blessé contre sa poitrine et dit :
+27. « Je ne sais pas comment te remercier, Rabab ! Tu as sauvé la vie de mon fils pendant mon absence ! »
+28. Rabab répondit :
+29. « Grâce à Dieu, qui l'a protégé. »
+30. Lorsqu'Iman remarqua les taches de sang de son fils encore présentes sur les vêtements de Rabab, elle fut envahie par une profonde honte d'elle-même et de toutes les méchancetés qu'elle avait fait subir à Rabab. Les larmes coulant sur son visage, elle dit :
+31. « Je suis vraiment désolée pour tout ce que j'ai fait pour te déranger. Je t'en prie, pardonne-moi. »
+32. Rabab répondit avec bonté :
+33. « N'y pense plus. Que Dieu nous pardonne à tous, et tournons ensemble une nouvelle page. »
+34. J'ai dit à ma grand-mère : « Un voisin est vraiment la personne la plus proche de nous, et la première à pouvoir nous secourir en cas de problème ! » Grand-mère a répondu :
+35. « Oui — et aussi la personne la plus proche pour t'aider dans les occasions heureuses. Dieu nous demande de bien traiter nos voisins, de prendre de leurs nouvelles et de les aider quand ils en ont besoin. Si notre voisin a faim et n'a rien à manger, offrons-lui de quoi manger ou de l'argent pour acheter à manger avant d'aller dormir. »
+36. Après que j'ai fini de manger les pâtisseries avec Grand-mère, elle m'a dit :
+37. « Demain, si Dieu le veut, je préparerai du riz au lait et j'en enverrai à notre voisine dans son assiette. Nous rendons toujours l'assiette d'un voisin avec quelque chose à partager. C'est ainsi que nous montrons notre gentillesse en retour. »
