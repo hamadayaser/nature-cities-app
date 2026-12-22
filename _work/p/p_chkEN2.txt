@@ -1,0 +1,43 @@
+You are a strict English audiobook proofreader. The attached audio contains numbered clips separated by 2 seconds of silence. For each clip below (number | approx start time | expected text), decide whether the clip says EXACTLY the expected text once: no missing words, no extra words before or after, no repeated phrases, no garbled or foreign sounds, no cut-off start or ending, correct pronunciation.
+Output one line per clip only, format: N | OK or BAD | short reason (avoid the characters equals, ampersand, question mark).
+
+1 | 0:00 | Then Hisham asked his father,
+2 | 0:04 | "Don't we have any relatives at all in this city, even distant ones?"
+3 | 0:11 | "Yes, I have a cousin named Ali who lives in our city. May God forgive me—I grew lazy about visiting him and asking about him until contact between us was completely cut off."
+4 | 0:25 | "And upon you be peace, my son! What is your name?"
+5 | 0:31 | "How happy you have made me with your visit, my son! You have reconnected a family tie that had been severed for years."
+6 | 0:40 | "You gave me the plant and the special water to irrigate it so it would yield gold for me—how can I ever thank you, Uncle?!"
+7 | 0:51 | "Rather, it was you who watered the plant by staying close to your family, visiting your relatives, and treating them with kindness. May God bless your gold and grant you the reward of those who uphold ties of kinship—a reward far more precious than gold."
+8 | 1:12 | During the voyage, Farid and Walid gazed out the window at the breathtaking view of space, completely mesmerized by its beauty. They also began getting to know the other passengers aboard the ship. They met Tika, a resident of Mars who had been visiting Venus and was now returning home. When Tika learned that Farid and Walid were from Earth, he exclaimed,
+9 | 1:43 | The spacecraft landed and passengers began disembarking. Waiting outside was a line of soldiers standing on both sides of the exit, checking every passenger who stepped out. Farid and Walid noticed that the soldiers asked each passenger a question before letting them pass. As Walid's turn drew near, he overheard a soldier asking one passenger,
+10 | 2:14 | "Are you from Planet Earth?"
+11 | 2:18 | Farid didn't understand what was happening, yet he felt reassured and happily enjoyed the food and sweets offered to him. When Farid was invited to meet the Ruler of Mars, the Ruler said to him,
+12 | 2:35 | The middle daughter said,
+13 | 2:39 | "Your Highness, please forgive me for the old shawl, and for our humble home that isn't worthy of you, and for—"
+14 | 2:48 | Bahira gently interrupted her,
+15 | 2:52 | They all hurried to the farmer's house, and when Bahira saw her sister, she embraced her, saying,
+16 | 3:02 | Rabab went inside her apartment, yet her mind remained uneasy about little Mazen. She said to herself,
+17 | 3:13 | Rabab climbed the stairs to Iman's apartment and knocked on the door. Four-year-old Mazen opened it, still sobbing. Rabab asked him,
+18 | 3:27 | Rabab answered kindly,
+19 | 3:31 | Mai pushed through the crowd of neighbors gathered around her building, screaming,
+20 | 3:39 | Mai breathed a huge sigh of relief, hurried into the neighbor's apartment, threw herself into her mother's arms, and thanked God she was safe. Then she asked,
+21 | 3:55 | Mai asked her mother,
+22 | 3:58 | Mai asked,
+23 | 4:02 | Mai asked,
+24 | 4:05 | Mai asked,
+25 | 4:08 | "We are all brothers and sisters, helping one another in joy and in sorrow. Never turn away your brother's outstretched hand—for when he needs you, he will find your hand stretched out to help him too, won't he?"
+26 | 4:26 | Filled with deep anger at his brother, Yassin ended the phone call.
+27 | 4:34 | "May God bless you, my son, grant you abundant provision, and bless you with a righteous wife."
+28 | 4:43 | "Where is the necklace, Walaa?"
+29 | 4:47 | "I gave it to Heba."
+30 | 4:50 | "I had a box containing some gold dinars and a gold bracelet that belonged to my late wife, may God have mercy on her, and the box was stolen along with everything inside it."
+31 | 5:04 | "Do you suspect anyone in particular of stealing the box?"
+32 | 5:10 | "Yes, I suspect two people: one is my neighbor Rashid ibn Farid, and the other is..."
+33 | 5:18 | "How dare you accuse Master Kamel ibn Ma'moun?! Don't you know he is the judge's own brother?!"
+34 | 5:27 | "Let him say whatever he wishes. He has every right to suspect my brother—indeed, he has every right to suspect even me, as long as there is a reason for that suspicion."
+35 | 5:41 | "And why do you suspect these two men in particular?"
+36 | 5:46 | "Very well, I have noted your complaint. You may leave now, and I will summon you later, God willing."
+37 | 5:56 | Then the judge added,
+38 | 6:00 | "If I found a box like that, I wouldn't mind paying ten gold dinars to buy it from whoever owns it."
+39 | 6:09 | "Here is a box with the exact features you're looking for! You can buy it from me."
+40 | 6:16 | "This box is wonderful, brother, though I don't have the money on me right now. I'll come back to buy it later."

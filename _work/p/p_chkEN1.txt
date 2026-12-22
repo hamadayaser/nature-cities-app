@@ -1,0 +1,44 @@
+You are a strict English audiobook proofreader. The attached audio contains numbered clips separated by 2 seconds of silence. For each clip below (number | approx start time | expected text), decide whether the clip says EXACTLY the expected text once: no missing words, no extra words before or after, no repeated phrases, no garbled or foreign sounds, no cut-off start or ending, correct pronunciation.
+Output one line per clip only, format: N | OK or BAD | short reason (avoid the characters equals, ampersand, question mark).
+
+1 | 0:00 | "No matter the risks of the journey, I will not miss the chance to be the first astronaut to visit the Blue Planet."
+2 | 0:09 | "Open it and see what's inside."
+3 | 0:13 | I said,
+4 | 0:16 | But Hossam paid no attention to the importance of time or scheduling, so he didn't go to bed—he kept playing until sleep overcame him right in the middle of his toys. In the morning, his mother woke him up angrily and said,
+5 | 0:36 | "How long has this toothbrush been in here?"
+6 | 0:41 | "You left me here one night after brushing your teeth with me,"
+7 | 0:46 | "Yes, whenever Mom told me to brush my teeth, I looked for you and couldn't find you."
+8 | 0:54 | "Moreover, you are not wearing the school uniform. For these two reasons, you will not be allowed to take the exam."
+9 | 1:04 | "Those are the school's rules, and you were supposed to follow them."
+10 | 1:10 | "Do you suspect anyone in particular of stealing from you?"
+11 | 1:15 | "Why did you betray me, Bahaa? I trusted you and thought of you like my own son."
+12 | 1:24 | "I don't know why the alarm clock broke down and stopped working today of all days!"
+13 | 1:31 | "How can I attend the conference in these dirty clothes?!"
+14 | 1:37 | "Perhaps Qaf stands for 'Qadri' and Meem stands for 'Murad'—meaning Qadri ibn Murad, the chief merchant of the kingdom. If so, this horse belongs to him, and we must return it to him."
+15 | 1:52 | "Is this young man a relative of yours, sir? And does this horse belong to you?"
+16 | 1:59 | Then he stepped closer to the saddle, read the two engraved letters, and exclaimed,
+17 | 2:08 | "Qaf and Meem! Those letters stand for Qasr (palace) and Malaki (royal). They mark a horse from the royal palace!"
+18 | 2:19 | "Oh my God! That is the King's grandson! The Royal Palace guards have been searching for him since last night! He went out riding yesterday for a stroll and never returned. He may have had an accident or fallen off his horse and hurt himself. God knows exactly what happened to him!"
+19 | 2:40 | Later, the King learned that Adnan was the one who had rescued both his grandson and the horse, so he ordered a magnificent reward for him and sent some of his soldiers to Adnan's house. When Adnan opened his door, he saw the soldiers holding an ornate chest and a rolled parchment, with a flock of goats and sheep behind them. One of the soldiers announced,
+20 | 3:12 | "I am hungry and thirsty, I need a place to sleep, and I have no money to pay for a ride back to my home."
+21 | 3:21 | Burhan thought to himself,
+22 | 3:25 | "Welcome to my home! You are my guest now—please have a seat."
+23 | 3:32 | The guest replied,
+24 | 3:35 | "Thank you, I am not hungry, but I would like to return to my home."
+25 | 3:42 | Othman said,
+26 | 3:45 | "Please take this money and hire a carriage to take you home."
+27 | 3:50 | "What if I told you I am ill and might faint on the way—would you really leave me to go home alone?"
+28 | 3:59 | The guest replied,
+29 | 4:02 | "Have a seat and wait for me for a few minutes."
+30 | 4:07 | "Let me explain now. I wanted to appoint a minister specifically in charge of the affairs of the poor and needy. I asked one of my advisors, who nominated three men of good reputation: Samaan, Burhan, and Othman. However, I wanted to choose among them a truly generous man who is never stingy with people, who honors the rights of a guest, and who gives to the poor. So I disguised myself as a needy man and visited all three of you to test each man's generosity.
+31 | 4:43 | You were the one who passed the test, doing everything you could to make your guest welcome. Therefore, I have chosen you to be one of my ministers."
+32 | 4:56 | The servant replied in a voice trembling with fear,
+33 | 5:02 | "My lord the Minister, His Majesty the King has summoned you to appear before him immediately."
+34 | 5:09 | "The teacher wants me to study? No—I won't study after everything he said to me in front of my classmates!"
+35 | 5:18 | "Tell me, Alaa, what do you want to be when you grow up?"
+36 | 5:23 | "Would you like to become an astronaut?"
+37 | 5:27 | The teacher asked,
+38 | 5:31 | "Or would you like to become an inventor or a scientist?"
+39 | 5:36 | "Whatever career you choose when you grow up, there is just one thing you need to do right now: study. And studying is easy as long as you understand the lessons in class—all you have to do is review them at home and answer a few practice questions. Is there anything stopping you from doing that?"
+40 | 5:59 | "Go for it, champion! I want to see your determination and brilliance."
+41 | 6:05 | "Wonderful! Well done! Didn't I tell you that you're smart?!"
