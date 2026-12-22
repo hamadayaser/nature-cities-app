@@ -1,0 +1,46 @@
+You are a strict French audiobook proofreader. The attached audio contains numbered clips separated by 2 seconds of silence. For each clip below (number | approx start time | expected text), decide whether the clip says EXACTLY the expected text once: no missing words, no extra words before or after, no repeated phrases, no garbled or foreign sounds, no cut-off start or ending, correct pronunciation.
+Output one line per clip only, format: N | OK or BAD | short reason (avoid the characters equals, ampersand, question mark).
+
+1 | 0:00 | « Qaf et Mim, ce sont les initiales de Qasr Malaki (palais royal). Ce cheval vient du palais ! »
+2 | 0:09 | « Qaf et Mim, ce sont les initiales de Qasr Malaki (palais royal). Ce cheval vient du palais ! »
+3 | 0:18 | « Qaf et Mim, ce sont les initiales de Qasr Malaki (palais royal). Ce cheval vient du palais ! »
+4 | 0:25 | Il rentra chez lui, ressortit avec une outre d'eau et dit à l'homme :
+5 | 0:32 | Il rentra chez lui, ressortit avec une outre d'eau et dit à l'homme :
+6 | 0:39 | Il rentra chez lui, ressortit avec une outre d'eau et dit à l'homme :
+7 | 0:44 | « Qui es-tu ? »
+8 | 0:47 | « Qui es-tu ? »
+9 | 0:50 | Je racontais à ma grand-mère ce que mon amie m'avait dit — que sa mère était fâchée contre elle et ne lui parlait plus. Quand j'ai demandé pourquoi à mon amie, elle m'a répondu :
+10 | 1:02 | Je racontais à ma grand-mère ce que mon amie m'avait dit — que sa mère était fâchée contre elle et ne lui parlait plus. Quand j'ai demandé pourquoi à mon amie, elle m'a répondu :
+11 | 1:14 | Je racontais à ma grand-mère ce que mon amie m'avait dit — que sa mère était fâchée contre elle et ne lui parlait plus. Quand j'ai demandé pourquoi à mon amie, elle m'a répondu :
+12 | 1:24 | « Pourquoi cette voiture a-t-elle autant de pannes alors qu'elle est toute neuve ? »
+13 | 1:30 | « Pourquoi cette voiture a-t-elle autant de pannes alors qu'elle est toute neuve ? »
+14 | 1:36 | « Pourquoi cette voiture a-t-elle autant de pannes alors qu'elle est toute neuve ? »
+15 | 1:42 | « Oui ! Dieu Tout-Puissant l'a dédommagé de l'argent qu'il avait dépensé pour l'opération de son père, lui a donné encore davantage par Sa générosité et a béni ce qu'Il lui a donné. Dieu l'a aussi béni d'une épouse vertueuse et d'un adorable enfant après qu'il eut repoussé son mariage pour son père. Vraiment, ceux qui honorent leurs parents reçoivent une récompense de Dieu dans cette vie et une grande récompense dans l'au-delà. »
+16 | 2:13 | « Oui ! Dieu Tout-Puissant l'a dédommagé de l'argent qu'il avait dépensé pour l'opération de son père, lui a donné encore davantage par Sa générosité et a béni ce qu'Il lui a donné. Dieu l'a aussi béni d'une épouse vertueuse et d'un adorable enfant après qu'il eut repoussé son mariage pour son père. Vraiment, ceux qui honorent leurs parents reçoivent une récompense de Dieu dans cette vie et une grande récompense dans l'au-delà. »
+17 | 2:44 | « Oui ! Dieu Tout-Puissant l'a dédommagé de l'argent qu'il avait dépensé pour l'opération de son père, lui a donné encore davantage par Sa générosité et a béni ce qu'Il lui a donné. Dieu l'a aussi béni d'une épouse vertueuse et d'un adorable enfant après qu'il eut repoussé son mariage pour son père. Vraiment, ceux qui honorent leurs parents reçoivent une récompense de Dieu dans cette vie et une grande récompense dans l'au-delà. »
+18 | 3:14 | Walaa dit :
+19 | 3:17 | Walaa dit :
+20 | 3:20 | Walaa dit :
+21 | 3:23 | Walaa sourit et dit :
+22 | 3:27 | Walaa sourit et dit :
+23 | 3:31 | Walaa sourit et dit :
+24 | 3:36 | Hala dit :
+25 | 3:38 | Hala dit :
+26 | 3:41 | Hala dit :
+27 | 3:45 | « Oui ! Dieu Tout-Puissant l'a dédommagé de l'argent qu'il avait dépensé pour l'opération de son père, lui a donné encore davantage par Sa générosité et a béni ce qu'Il lui a donné. Dieu l'a aussi béni d'une épouse vertueuse et d'un adorable enfant après qu'il eut repoussé son mariage pour son père. Vraiment, ceux qui honorent leurs parents reçoivent une récompense de Dieu dans cette vie et une grande récompense dans l'au-delà. »
+28 | 4:17 | « Oui ! Dieu Tout-Puissant l'a dédommagé de l'argent qu'il avait dépensé pour l'opération de son père, lui a donné encore davantage par Sa générosité et a béni ce qu'Il lui a donné. Dieu l'a aussi béni d'une épouse vertueuse et d'un adorable enfant après qu'il eut repoussé son mariage pour son père. Vraiment, ceux qui honorent leurs parents reçoivent une récompense de Dieu dans cette vie et une grande récompense dans l'au-delà. »
+29 | 4:46 | « Pourquoi cette voiture a-t-elle autant de pannes alors qu'elle est toute neuve ? »
+30 | 4:50 | « Pourquoi cette voiture a-t-elle autant de pannes alors qu'elle est toute neuve ? »
+31 | 4:53 | Je racontais à ma grand-mère ce que mon amie m'avait dit — que sa mère était fâchée contre elle et ne lui parlait plus. Quand j'ai demandé pourquoi à mon amie, elle m'a répondu :
+32 | 5:02 | Je racontais à ma grand-mère ce que mon amie m'avait dit — que sa mère était fâchée contre elle et ne lui parlait plus. Quand j'ai demandé pourquoi à mon amie, elle m'a répondu :
+33 | 5:10 | Il rentra chez lui, ressortit avec une outre d'eau et dit à l'homme :
+34 | 5:16 | Il rentra chez lui, ressortit avec une outre d'eau et dit à l'homme :
+35 | 5:21 | « Qaf et Mim, ce sont les initiales de Qasr Malaki (palais royal). Ce cheval vient du palais ! »
+36 | 5:30 | « Qaf et Mim, ce sont les initiales de Qasr Malaki (palais royal). Ce cheval vient du palais ! »
+37 | 5:37 | Walaa dit :
+38 | 5:43 | Walaa dit :
+39 | 6:01 | Walaa sourit et dit :
+40 | 6:03 | Walaa sourit et dit :
+41 | 6:06 | Hala dit :
+42 | 6:24 | Hala dit :
+43 | 6:42 | « Qui es-tu ? »
