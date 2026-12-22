@@ -374,3 +374,4 @@ h2.sec{font-family:var(--fh);font-size:clamp(22px,4.4vh,34px);color:var(--ink);f
 .jd-act{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .jd-act .btn:disabled{opacity:.4;filter:grayscale(.6)}
 @media(max-height:480px){.jd.later .jd-say p{display:none}}
+.hintc{animation:hintP .8s infinite alternate}@keyframes hintP{from{opacity:.35}}

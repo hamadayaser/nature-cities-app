@@ -14,7 +14,7 @@
       const d = dSet[r]; const need = d.d.length; let found = 0;
       api.body.append(A.qbox(`${say(L4('اكتشف', 'Find', 'Trouve', 'Finde'))} ${need} ${say(L4('فروق في الصورة اللي على اليسار 👈', 'differences in the second picture', 'différences dans la 2ᵉ image', 'Unterschiede im zweiten Bild'))} <span class="pill" id="dcnt">0 / ${need}</span>`));
       const row = document.createElement('div');
-      row.style.cssText = 'display:flex;gap:12px;width:100%;max-width:1200px;direction:ltr';
+      row.style.cssText = 'display:flex;gap:12px;width:100%;max-width:min(1200px,calc((100vh - 245px) * 3.55));direction:ltr';
       const mk = (src, click) => `<div class="dpic" style="flex:1;position:relative;border-radius:16px;overflow:hidden;box-shadow:var(--sh);aspect-ratio:16/9;${click ? 'cursor:crosshair' : ''}"><img src="${src}" style="width:100%;height:100%;display:block" alt=""><svg viewBox="0 0 1000 562" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></svg></div>`;
       // الصورة الأصلية يمين في العربي، والمعدّلة اللي بيدوس عليها
       row.innerHTML = A.lang === 'ar' ? mk(`img/diff/${d.id}_b.webp`, 1) + mk(`img/diff/${d.id}_a.webp`, 0) : mk(`img/diff/${d.id}_a.webp`, 0) + mk(`img/diff/${d.id}_b.webp`, 1);
@@ -27,11 +27,25 @@
       });
       pics.forEach((p) => p.addEventListener('click', (e) => {
         const rc = p.getBoundingClientRect(); const x = (e.clientX - rc.left) / rc.width, y = (e.clientY - rc.top) / rc.height;
-        let k = -1; d.d.forEach(([dx, dy, dr], i) => { const ddx = (x - dx), ddy = (y - dy) * 562 / 1000; if (Math.hypot(ddx, ddy) < dr * 1.6 + .02 && !hit.has(i)) k = i; });
-        if (k >= 0) { hit.add(k); found++; mark(d.d[k][0], d.d[k][1], d.d[k][2], true); SFX.ok(); A.$('#dcnt', api.body).textContent = `${found} / ${need}`; if (found === need) { api.ok(); api.next(1200); } }
+        let k = -1, bd = 9; d.d.forEach(([dx, dy, dr], i) => { const q = Math.hypot(x - dx, (y - dy) * 562 / 1000); if (!hit.has(i) && q < dr * 1.6 + .02 && q < bd) { k = i; bd = q; } });
+        if (k >= 0) { clearHint(); hit.add(k); found++; mark(d.d[k][0], d.d[k][1], d.d[k][2], true); SFX.ok(); A.$('#dcnt', api.body).textContent = `${found} / ${need}`; if (found === need) { api.ok(); api.next(1200); } }
         else { mark(x, y, .03, false); api.bad(); }
       }));
-      api.body.append(row);
+      // 💡 مساعدة: أول دوسة تورّي المنطقة، وتاني دوسة تحدد مكان الفرق بالظبط
+      let hk = -1, step = 0, hel = [];
+      function clearHint() { hel.forEach((c) => c.remove()); hel = []; hk = -1; step = 0; }
+      const hint = document.createElement('button'); hint.className = 'btn alt dhint'; hint.style.cssText = 'margin-top:4px';
+      hint.innerHTML = `💡 ${say(L4('ساعدني', 'Help me', 'Aide-moi', 'Hilf mir'))}`;
+      hint.addEventListener('click', () => {
+        if (found >= need) return; SFX.click();
+        if (hk < 0) { hk = d.d.findIndex((_, i) => !hit.has(i)); step = 1; } else step = 2;
+        hel.forEach((c) => c.remove()); const [dx, dy, dr] = d.d[hk];
+        const rad = step === 1 ? .15 : dr * 1.25, off = step === 1 ? .05 : 0;
+        hel = pics.map((p) => { const c = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+          c.setAttribute('cx', (dx + (dx > .5 ? -off : off)) * 1000); c.setAttribute('cy', (dy + (dy > .5 ? -off : off)) * 562); c.setAttribute('rx', rad * 1000); c.setAttribute('ry', rad * 1000);
+          c.setAttribute('fill', 'rgba(255,213,74,.16)'); c.setAttribute('stroke', '#ffc107'); c.setAttribute('stroke-width', 8); c.setAttribute('stroke-dasharray', '22 14'); c.setAttribute('class', 'hintc'); A.$('svg', p).appendChild(c); return c; });
+      });
+      api.body.append(row, hint);
     },
   };
 
