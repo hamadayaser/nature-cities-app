@@ -1,0 +1,65 @@
+You are a strict English (native American accent) audio proofreader for a children's audiobook. Listen to the attached audio VERY carefully from start to end. Below is the exact reference text, numbered by line. The audio should read each line exactly, in order, with natural native pronunciation. Different lines are voiced by different characters.
+
+Report EVERY problem you hear, including:
+1. Any word, phrase or line that is repeated by mistake (very important: short lines sometimes get repeated 2-3 times).
+2. Skipped, swallowed or extra words; words not in the text.
+3. Mispronounced words, wrong names, foreign/Arabic accent on a word, gibberish syllables.
+4. Stuttering, false starts, glitches, strange noises.
+5. A line that is clearly voiced in the wrong mood (e.g. laughing on a sad line).
+
+Output ONLY a list, one problem per row, in this exact format, sorted by time:
+mm:ss | line number | severity (HIGH or LOW) | what was heard | what is wrong (short, in English)
+If you hear no problems at all, write exactly: NO PROBLEMS
+Do not invent problems; only report what you actually hear. Timestamps must be accurate to the second.
+
+Reference text:
+0. Story 10: Samaan, Burhan, and Othman.
+1. I said happily to my grandmother, "Uncle Khaled called Dad and said he's coming to visit us with his children, and it's so good that they're coming today in particular!" Grandma asked,
+2. "Why today in particular?"
+3. I answered, "Because Mom made bowls of rice pudding—enough for us and for Uncle Khaled and his three children." Grandma then asked me,
+4. "And what would you have done if there were only enough bowls for four people?"
+5. I thought for a while and said, "I don't know." She said,
+6. "I'll help you find the answer."
+7. I smiled and asked, "Does that mean you're going to tell me a story?" Grandma replied,
+8. "Of course, Aya,"
+9. and began:
+10. Samaan was a well-off man who lived with his family in a spacious home. One day, a needy traveler knocked on his door. Samaan opened it to find a man in tattered clothes, with disheveled hair and dust covering his face. The man said to Samaan,
+11. "I am hungry and thirsty, I need a place to sleep, and I have no money to pay for a ride back to my home."
+12. Samaan replied,
+13. "I am busy right now."
+14. He went inside, brought out a waterskin, and told the man,
+15. "Drink some water and be on your way."
+16. The man simply looked at him and walked away without drinking a drop, leaving Samaan puzzled! A short while later, the needy man stood before another house, owned by a man named Burhan. Burhan was neither rich nor poor. He opened the door and heard the needy man say,
+17. "I am hungry and thirsty, I need a place to sleep, and I have no money to pay for a ride back to my home."
+18. Burhan thought to himself,
+19. "My family should come first when it comes to our food and money."
+20. So he went inside, brought out a waterskin, and said to the man,
+21. "Drink some water and be on your way."
+22. The man looked at him and walked away without drinking, leaving Burhan puzzled too! A little later, the needy man knocked on the door of a poor man who lived with his family in a small house. This man's name was Othman. Othman opened the door and heard the needy man repeat the exact same words he had said to Samaan and Burhan. Immediately, Othman invited him inside and said,
+23. "Welcome to my home! You are my guest now—please have a seat."
+24. Othman went into a room in his house and returned with food and water, setting them before his guest. The meal was simple, containing neither meat nor fish, yet it was all the food Othman had in his house. The guest ate and drank, and then Othman said to him,
+25. "Please rest and sleep."
+26. He spread out his finest blanket on the floor—though it was far from luxurious—and gave him his best pillow. The guest slept for an hour and woke up. Othman offered him food once again, saying,
+27. "Please eat."
+28. The guest replied,
+29. "Thank you, I am not hungry, but I would like to return to my home."
+30. Othman said,
+31. "Very well, let's go,"
+32. and walked outside with his guest. Because Othman had no money to hire a ride for his guest, he went to a neighbor, borrowed some money, and handed it to the guest, saying,
+33. "Please take this money and hire a carriage to take you home."
+34. The guest accepted the money and then asked Othman to accompany him to his house. Thinking the guest wanted to repay him for his hospitality and generosity, Othman firmly refused to go. Yet the guest persisted, saying,
+35. "What if I told you I am ill and might faint on the way—would you really leave me to go home alone?"
+36. In the end, Othman agreed to escort the guest only as far as the door of his home. The two boarded a horse-drawn carriage, and the guest gave directions to the driver until they approached a grand palace. Othman asked his guest,
+37. "Do you work in this palace?"
+38. The guest asked him to step down. As they walked toward the palace, the guards at the gates immediately stepped aside and saluted them. Astonished, Othman repeated his question,
+39. "Do you work for the owner of this palace?"
+40. The guest replied,
+41. "No—I am the owner of this palace. I am the King."
+42. Othman stood stunned, thinking to himself: How could this needy man in tattered clothes be the King?! The King said to him,
+43. "Have a seat and wait for me for a few minutes."
+44. The King went into his chambers, washed his face, changed his clothes, and came back out to Othman wearing royal attire. He said,
+45. "Let me explain now. I wanted to appoint a minister specifically in charge of the affairs of the poor and needy. I asked one of my advisors, who nominated three men of good reputation: Samaan, Burhan, and Othman. However, I wanted to choose among them a truly generous man who is never stingy with people, who honors the rights of a guest, and who gives to the poor. So I disguised myself as a needy man and visited all three of you to test each man's generosity.
+46. You were the one who passed the test, doing everything you could to make your guest welcome. Therefore, I have chosen you to be one of my ministers."
+47. Grandma said,
+48. "Do you see? Generosity toward people is a noble virtue that reflects a person's true character, and honoring guests is a duty—and its value grows even greater when the host himself is in need, yet still offers everything he can to his guest."
+49. I said to my grandmother, "Now I know the answer to your question! If we only had four bowls of rice pudding, we would serve them to Uncle Khaled and his three children, because they are our guests and it is our duty to honor them."

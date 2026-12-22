@@ -1,0 +1,44 @@
+You are a strict English (native American accent) audio proofreader for a children's audiobook. Listen to the attached audio VERY carefully from start to end. Below is the exact reference text, numbered by line. The audio should read each line exactly, in order, with natural native pronunciation. Different lines are voiced by different characters.
+
+Report EVERY problem you hear, including:
+1. Any word, phrase or line that is repeated by mistake (very important: short lines sometimes get repeated 2-3 times).
+2. Skipped, swallowed or extra words; words not in the text.
+3. Mispronounced words, wrong names, foreign/Arabic accent on a word, gibberish syllables.
+4. Stuttering, false starts, glitches, strange noises.
+5. A line that is clearly voiced in the wrong mood (e.g. laughing on a sad line).
+
+Output ONLY a list, one problem per row, in this exact format, sorted by time:
+mm:ss | line number | severity (HIGH or LOW) | what was heard | what is wrong (short, in English)
+If you hear no problems at all, write exactly: NO PROBLEMS
+Do not invent problems; only report what you actually hear. Timestamps must be accurate to the second.
+
+Reference text:
+0. Story 8: Samir and the Big Conference.
+1. I caught a cold and developed a high fever. I stayed sick for two days, missing school—and right then came the day of the school trip I had signed up for. Of course, I couldn't go on the trip. I felt terribly sad and sat on my bed crying. Then Grandma walked into my room to check on how I was doing and asked,
+2. "Why are you crying?"
+3. I told her, "I missed the school trip today—the one I've been waiting two weeks for!" Grandma patted my shoulder and said,
+4. "Don't be sad. God has decreed, and whatever He wills comes to pass. You've just reminded me of Samir."
+5. I started wiping away my tears and looked attentively at Grandma. She asked,
+6. "Would you like to hear Samir's story?"
+7. I nodded, and Grandma said,
+8. "Listen then, Aya,"
+9. and began:
+10. Samir was an employee at an investment company. The company assigned him to attend an important conference in a different governorate from the one he lived in. Samir waited eagerly for the day of the conference because he would receive a generous bonus for participating in it. On the night before the conference, Samir went to bed early and set his alarm clock for five o'clock in the morning so he wouldn't miss the train on which he had booked a seat—the train heading to the governorate where the conference was to be held.
+11. Samir fell asleep. In the morning, he opened his eyes and looked at the alarm clock, only to discover that the alarm clock had stopped at two o'clock—which was why it hadn't rung at the time he had set. Samir sprang out of bed and checked another clock, seeing that it was already five-thirty in the morning! Realizing he was half an hour late, he prayed and got dressed in a hurry. When his wife woke up, he told her what had happened and complained,
+12. "I don't know why the alarm clock broke down and stopped working today of all days!"
+13. His wife told him,
+14. "Don't get upset—just say Alhamdulillah (praise be to God)."
+15. Samir rushed out of the house and stood waiting for the bus that would take him to the train station. Suddenly, it began to rain, and a thick fog and mist rolled in, making visibility poor and slowing all traffic to a crawl. After a long wait, the bus finally arrived. Samir got on, and as the bus crept along slowly, Samir grew angrier and angrier, glancing at his wristwatch and realizing he was running very late for his train. His wife called to check on him. He told her about the rain and the delay it had caused, and she said,
+16. "Don't be angry—just say Alhamdulillah."
+17. Samir was puzzled by her calm response, yet he said,
+18. "Alhamdulillah, whatever happens."
+19. At last, the bus reached the area near the train station. As Samir stepped off, his foot slipped on the wet ground; he fell down and his clothes were splattered with mud. He got back up, practically boiling with anger, and muttered,
+20. "How can I attend the conference in these dirty clothes?!"
+21. He hurried into the train station and asked about his train, only to learn that it had departed ten minutes earlier. He asked about another train heading to the same governorate, and was told the next one didn't leave until evening—after the conference would already be over. Samir felt deeply crushed. He had missed the train, missed the conference, and missed the bonus. He returned home filled with frustration and regret. When his wife saw him in that state, she gently said,
+22. "Don't be sad. God has decreed, and whatever He wills comes to pass. Say Alhamdulillah."
+23. An hour later, while Samir was sitting in front of the television, he saw a news bulletin reporting a collision between two trains that had left a large number of passengers injured. From the details of the report, he learned that one of the two colliding trains was the very train he had missed! Immediately, he began praising and thanking God from the bottom of his heart that he had missed the train and that God had saved him from that terrible accident.
+24. I said to my grandmother, "It's as if everything that happened to Samir was meant to save him!" Grandma replied,
+25. "The alarm clock broke down—and that was by God's decree. It rained, and that delayed the bus—and that was by God's decree. Then Samir missed the train—and that too was by God's decree. Samir got angry because he didn't know what would have happened if he had boarded that train, whereas God knows everything. Missing the train was actually what was best for him, even though he didn't know it."
+26. I said to my grandmother, "Truly, everything God decrees for us is good, even if we don't realize it at the time. We must always be content with God's decree and praise Him for it. So I thank God that I didn't go on the trip." Just then, my mother knocked on the door and announced,
+27. "Good news! The school trip has been postponed because the bus driver had to be absent for personal reasons."
+28. I looked at my grandmother, we exchanged smiles, and I felt overwhelmed with joy.

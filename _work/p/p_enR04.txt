@@ -1,0 +1,50 @@
+You are a strict English (native American accent) audio proofreader for a children's audiobook. Listen to the attached audio VERY carefully from start to end. Below is the exact reference text, numbered by line. The audio should read each line exactly, in order, with natural native pronunciation. Different lines are voiced by different characters.
+
+Report EVERY problem you hear, including:
+1. Any word, phrase or line that is repeated by mistake (very important: short lines sometimes get repeated 2-3 times).
+2. Skipped, swallowed or extra words; words not in the text.
+3. Mispronounced words, wrong names, foreign/Arabic accent on a word, gibberish syllables.
+4. Stuttering, false starts, glitches, strange noises.
+5. A line that is clearly voiced in the wrong mood (e.g. laughing on a sad line).
+
+Output ONLY a list, one problem per row, in this exact format, sorted by time:
+mm:ss | line number | severity (HIGH or LOW) | what was heard | what is wrong (short, in English)
+If you hear no problems at all, write exactly: NO PROBLEMS
+Do not invent problems; only report what you actually hear. Timestamps must be accurate to the second.
+
+Reference text:
+0. Story 4: The Amazing Bag.
+1. One day, I went to visit my grandmother and found her busy tidying up some of the things in her room, so I decided to sit with her and help her organize. Grandma opened a large wooden chest in her room, which she had previously told me used to serve as a wardrobe in the old days. It was a wooden chest decorated with brass that gave it a lovely traditional look. Inside the chest, I saw some clothes and bedcovers, and then my eyes fell on a handbag that looked quite old. I asked my grandmother,
+2. "Why do you keep this bag, Grandma? It looks suitable for a little girl, not a grown woman!" She said to me,
+3. "It's not just any bag; it's an amazing bag."
+4. I looked at her and asked, "Grandma, will you tell me its story?" She replied,
+5. "Of course, Aya,"
+6. and began to tell it:
+7. My mother gave me this bag when I was ten years old, right as Eid was approaching. I was overjoyed with my bag. On Eid morning, I wore it with my new clothes, and my mother said,
+8. "Open it and see what's inside."
+9. When I opened it, I found 25 piasters, a quarter of an Egyptian pound.
+10. I laughed and said to my grandmother, "Your Eid gift was 25 piasters? That wouldn't buy anything!" Grandma replied,
+11. "Back then, when I was a child, that was worth quite a lot! A child could buy plenty of candy and juices with it, and maybe even a small toy too."
+12. I nodded to show that I understood. Grandma continued,
+13. "After the Eid prayer, I went down to the street to play with my friends and buy some candy, while my mother watched me from the balcony to make sure I was safe. In front of the candy shop, I saw our neighbor's little boy standing sadly, staring at a small toy. I thought to myself that he probably had no money because his father was poor, so I asked him, 'Do you want this toy, Ali?' He said, 'Yes.' So I bought it and handed it to him, saying, 'Here you go—it's yours for Eid.'"
+14. Overwhelming joy lit up his face. He took the toy and skipped away happily. I found that the money I had left was only enough to buy two pieces of chewing gum, so I bought them, put one in my mouth and the other in my bag, and went on my way.
+15. On the second day of Eid, I went downstairs to play outside my house with my friend. After playing for a while, my friend decided to buy some candy. When she opened her bag, she burst into tears because her money wasn't there—it had fallen out somewhere without her noticing. We searched around us together for the money, but in vain. I tried to comfort my friend and remembered that I still had a piece of gum in my bag, so I decided to give it to her. I opened my bag, and before I could pull out the gum, I found 25 piasters inside!
+16. I couldn't understand where those piasters had come from, since I had spent everything I had on the first day of Eid. Still, I told my friend that I had money and that we should share it. I gave her half and kept half, and each of us bought the candy we wanted.
+17. On the third day of Eid, I was outside the house. I opened my bag to take out a tissue, and to my astonishment, there were even more piasters inside! I stood stunned for a few seconds, and then I concluded that this bag must be magical—every time I spent the money in it, it produced more money for me! I ran straight to my mother and shouted,
+18. "Mom! Mom! Did you know this bag of mine is magical?"
+19. My mother smiled and asked,
+20. "How so?"
+21. I said,
+22. "Every time I spend the money inside it, it makes more money for me!"
+23. My mother laughed heartily and said,
+24. "That's impossible. Let me explain what happened."
+25. My mother asked me,
+26. "What did you do with your money on the first and second days of Eid?"
+27. I told her everything I had done. My mother said,
+28. "Well, you spent your money doing good—you made a poor child happy with a toy, and you helped your friend in a crisis when she lost her money. And the reward for spending money on good deeds is blessing (barakah) in one's wealth—meaning it increases. Whoever spends their money helping others finds their wealth growing, not shrinking."
+29. At this point, I asked my grandmother, "If we give some of our money away, how can we still have as much as before?" Grandma replied,
+30. "What is meant by blessing and increase in wealth is that God afterward provides you with the like of what you gave—or even more; or God makes whatever money remains with you enough for all your needs and for even more things than you expected; or God keeps illnesses and misfortunes away from you, so you don't have to spend a lot on medical bills or dealing with a crisis."
+31. I said to my grandmother, "Still, I don't understand how the money ended up in your bag after you had spent it all the day before!" Grandma laughed and said,
+32. "My mother explained to me that she had been watching me from the balcony whenever I went down to the street to keep an eye on me. She saw how I helped others, was impressed by what I had done, and wanted to teach me that spending money on goodness and helping people brings wonderful results and a great reward. So she would slip the money into my bag while I was asleep—without telling me—so that I would wonder and think about it, paying close attention to the lesson and remembering it forever."
+33. Then Grandma added,
+34. "And indeed, my little one, my mother's way of teaching me succeeded! I have remembered this story ever since, and I still keep this bag and cherish it because it reminds me of my mother and the great lesson she taught me."

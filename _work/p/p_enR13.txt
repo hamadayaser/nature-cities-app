@@ -1,0 +1,57 @@
+You are a strict English (native American accent) audio proofreader for a children's audiobook. Listen to the attached audio VERY carefully from start to end. Below is the exact reference text, numbered by line. The audio should read each line exactly, in order, with natural native pronunciation. Different lines are voiced by different characters.
+
+Report EVERY problem you hear, including:
+1. Any word, phrase or line that is repeated by mistake (very important: short lines sometimes get repeated 2-3 times).
+2. Skipped, swallowed or extra words; words not in the text.
+3. Mispronounced words, wrong names, foreign/Arabic accent on a word, gibberish syllables.
+4. Stuttering, false starts, glitches, strange noises.
+5. A line that is clearly voiced in the wrong mood (e.g. laughing on a sad line).
+
+Output ONLY a list, one problem per row, in this exact format, sorted by time:
+mm:ss | line number | severity (HIGH or LOW) | what was heard | what is wrong (short, in English)
+If you hear no problems at all, write exactly: NO PROBLEMS
+Do not invent problems; only report what you actually hear. Timestamps must be accurate to the second.
+
+Reference text:
+0. Story 13: Hisham and the Plant.
+1. My father was getting ready to travel the next day to visit his father's sister. I said to my grandmother, "I'm surprised by how often he visits her, even though he has to travel to another governorate just to see her!" Grandma said,
+2. "Your father understands the value of staying close to family—just like Hisham."
+3. I asked my grandmother, "Could you please tell me Hisham's story?" She said,
+4. "Of course, Aya."
+5. Then she began:
+6. This is a fictional story about a young man named Hisham. One day, after Hisham performed the Friday prayer—whose sermon was about maintaining ties of kinship, meaning keeping strong, loving relationships with our relatives by visiting them, keeping in touch, sharing in their joys, and helping them through hard times—Hisham began to think: I wish I could uphold my ties of kinship to earn God's reward, yet I don't know any relatives. I have no siblings, and my father has no siblings either, so I have no paternal uncles or aunts.
+7. My mother, may God have mercy on her, used to live with her family in a distant country; when my father traveled there for trade, he married her and they moved here together. So all my maternal uncles and aunts live in that faraway country, and I can't afford the cost of traveling there.
+8. I asked my grandmother, "Why didn't he just call them on the phone or send them text messages?" Grandma smiled and said,
+9. "That was in olden times, long before telephones were invented!"
+10. Then she continued:
+11. Hisham returned home and sat with his father, saying,
+12. "I heard in the sermon today that whoever maintains ties of kinship will have God bless his provision and lengthen his life, and that whoever severs ties of kinship will not enter Paradise."
+13. Then Hisham asked his father,
+14. "Don't we have any relatives at all in this city, even distant ones?"
+15. His father looked visibly moved and replied,
+16. "Yes, I have a cousin named Ali who lives in our city. May God forgive me—I grew lazy about visiting him and asking about him until contact between us was completely cut off."
+17. Hisham said to his father,
+18. "Then tell me where he lives, and I will go visit him!"
+19. His father described where his cousin lived. It was quite far away, though Hisham could reach it with a bit of effort. The next day, Hisham set out toward that neighborhood until he arrived and knocked on the door of a house. An elderly man opened it—it was Hajj Ali. Hisham said,
+20. "Peace be upon you, Uncle. I am your relative; my father is Hajj Rashid, the cousin of Hajj Ali."
+21. Surprised, Hajj Ali replied,
+22. "And upon you be peace, my son! What is your name?"
+23. Hisham stated his full name. Recognizing from the full name that Hisham was indeed his relative, Hajj Ali welcomed him warmly, ordered a meal to be prepared for him, and called all his children to introduce them to Hisham. They all sat together sharing the meal while Hisham felt deeply happy sitting among them; he had discovered relatives he never knew he had, and felt that he belonged to a big family. After everyone finished eating and spent time chatting, Hisham prepared to leave. Hajj Ali said to him,
+24. "How happy you have made me with your visit, my son! You have reconnected a family tie that had been severed for years."
+25. Then he handed Hisham a small tied cloth pouch. Hisham asked,
+26. "What is this, Uncle?"
+27. Hajj Ali replied,
+28. "These are some seeds; take them and plant them."
+29. Hisham was puzzled by the unusual gift, but he accepted it politely so as not to embarrass Hajj Ali. Hisham returned home with the seeds, curious to see what kind of plant would grow from them. He dug a small hole in the ground, placed the seeds inside, covered them with soil, and watered them every day. A few months passed, and Hisham decided to visit Hajj Ali again. At the end of the visit, Hajj Ali asked,
+30. "Have the seeds sprouted yet?"
+31. Hisham answered,
+32. "No."
+33. Hajj Ali stepped into his room, came back out with a waterskin, and handed it to Hisham, saying,
+34. "Give the seeds a few drops of this water every day. They'll sprout, God willing."
+35. Hisham was surprised, yet he took the waterskin home and began watering the plant with it. A month later, he noticed green leaves pushing up through the soil! On Hisham's third visit to Hajj Ali, the elderly man gave him two waterskins to water the plant. Hisham dutifully watered it with that water and watched the plant grow steadily until round, yellow fruits appeared on it.
+36. Amazed by the fruits, Hisham plucked one to see what kind it was. When he brought it close to his nose, it had no scent; it didn't resemble any fruit he knew, and it had a dazzling golden-yellow luster. All of this made Hisham suspect something extraordinary about the fruit, though he dismissed the thought. When he tried to bite into it, he found it rock hard! At that moment, he realized his suspicion might actually be true. Determined to find out, he went to a gold and jewelry merchant and handed him the fruit to examine.
+37. The merchant confirmed that it was a piece of pure gold!
+38. Hisham was utterly astounded—and overjoyed, because the plant had produced many more fruits that he hadn't even picked yet! Hisham visited Hajj Ali and thanked him, saying,
+39. "You gave me the plant and the special water to irrigate it so it would yield gold for me—how can I ever thank you, Uncle?!"
+40. Hajj Ali replied,
+41. "Rather, it was you who watered the plant by staying close to your family, visiting your relatives, and treating them with kindness. May God bless your gold and grant you the reward of those who uphold ties of kinship—a reward far more precious than gold."

@@ -1,0 +1,55 @@
+You are a strict English (native American accent) audio proofreader for a children's audiobook. Listen to the attached audio VERY carefully from start to end. Below is the exact reference text, numbered by line. The audio should read each line exactly, in order, with natural native pronunciation. Different lines are voiced by different characters.
+
+Report EVERY problem you hear, including:
+1. Any word, phrase or line that is repeated by mistake (very important: short lines sometimes get repeated 2-3 times).
+2. Skipped, swallowed or extra words; words not in the text.
+3. Mispronounced words, wrong names, foreign/Arabic accent on a word, gibberish syllables.
+4. Stuttering, false starts, glitches, strange noises.
+5. A line that is clearly voiced in the wrong mood (e.g. laughing on a sad line).
+
+Output ONLY a list, one problem per row, in this exact format, sorted by time:
+mm:ss | line number | severity (HIGH or LOW) | what was heard | what is wrong (short, in English)
+If you hear no problems at all, write exactly: NO PROBLEMS
+Do not invent problems; only report what you actually hear. Timestamps must be accurate to the second.
+
+Reference text:
+0. Story 11: The King, the Minister, and the Servant.
+1. I was telling my grandmother about something that happened in my classroom that day. I said to her, "Imagine, Grandma! The teacher noticed a student talking during the lesson, so she reproached her and asked, 'What are you talking about while I'm explaining?'" "And the girl replied, 'It's none of your business!'" Grandma exclaimed,
+2. "How could she be so rude to her teacher?"
+3. I continued, "And imagine—the teacher didn't punish her or report her to the principal. Instead, she spoke to her calmly and convinced her that she was wrong, and the student apologized." Grandma said,
+4. "What the teacher did was wonderful! She showed forgiveness, and at the same time taught the student right from wrong. That reminds me of what happened in the Kingdom of Coral."
+5. I said to my grandmother, "So you have a story similar to this situation!" Grandma replied,
+6. "Of course, Aya,"
+7. and began to tell it:
+8. Mahran was a minister to the King of the Kingdom of Coral. The minister lived in a grand house almost like a palace, and he had many servants who continuously cleaned and cared for the house. One day, one of the servants was doing his cleaning chores. He lifted a large vase to clean the spot beneath it, but unintentionally tripped and fell; the vase dropped and shattered into pieces.
+9. The servant was filled with terror, for he had broken an expensive vase that held a special place in the minister's heart because it had been a gift from someone dear to him. Fear gripped the servant's heart as he wondered: How will the minister punish me? What will he do to me for what I have done? At that very moment, the minister entered the house and saw the vase shattered on the floor. He demanded angrily,
+10. "Who did this?"
+11. The servant replied in a voice trembling with fear,
+12. "I swear to you, my lord, I did not mean to do it!"
+13. The minister shouted, growing even angrier,
+14. "Don't give me any excuses! You will be severely punished for what you have done—I will..."
+15. Before the minister could finish his sentence, the chamberlain walked in and announced,
+16. "My lord the Minister, His Majesty the King has summoned you to appear before him immediately."
+17. The minister glared at the servant and said,
+18. "I am leaving now, and I will think of a fitting punishment for you when I return."
+19. The minister arrived at the King's palace, stood before him, and said after greeting him,
+20. "I have been informed that you requested my presence, Your Majesty."
+21. With anger written across his face, the King asked,
+22. "Did I not entrust you with building a palace for my eldest son to be his residence after his wedding?"
+23. The minister replied,
+24. "Yes, Your Majesty, you did."
+25. The King asked,
+26. "Did I not order you to summon the finest engineers and builders to construct it?"
+27. The minister replied,
+28. "Yes, Your Majesty, you did."
+29. The King said,
+30. "Today I received word that this palace has collapsed—only a few days after it was built!"
+31. Terror overwhelmed the minister, for he realized he was accountable before the King for the palace's collapse since he had been in charge of its construction. The King asked him,
+32. "Tell me—what would be the appropriate punishment for you?"
+33. The minister could not answer. He began to tremble, thinking: Will the King imprison me for life? Or will he order my execution? The King sighed and then said,
+34. "Listen, Mahran. You know that this palace was built from my own private wealth, not from the people's money. Moreover, Almighty God was merciful to us when the palace collapsed while it was empty, so no one was hurt. Therefore, I have decided to forgive you and let the matter rest, hoping that God will forgive me and overlook my own shortcomings."
+35. The minister felt like someone rescued from drowning. He thanked the King profusely for his forgiveness and noble character, and departed praising Almighty God for saving him from the King's punishment. When the minister returned home, he summoned the servant, who was still waiting in fear for his punishment. The minister said to him,
+36. "Do not be afraid; I have pardoned and forgiven you."
+37. The servant breathed a huge sigh of relief and thanked the minister, praying for every blessing upon him.
+38. I said to my grandmother, "The minister learned forgiveness from the King! The King forgave him, so he forgave the servant." Grandma replied,
+39. "Forgiveness is one of the finest and noblest of virtues, and its value grows even greater when the one who forgives is stronger than the one who erred—having the power to punish, yet choosing to pardon. It takes kindness to forgive someone more powerful than you. It takes even more to forgive someone when you have the power to punish them. That is what is called 'forgiveness when in a position of power.'"

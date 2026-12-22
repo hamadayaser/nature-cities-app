@@ -1,0 +1,44 @@
+You are a strict English (native American accent) audio proofreader for a children's audiobook. Listen to the attached audio VERY carefully from start to end. Below is the exact reference text, numbered by line. The audio should read each line exactly, in order, with natural native pronunciation. Different lines are voiced by different characters.
+
+Report EVERY problem you hear, including:
+1. Any word, phrase or line that is repeated by mistake (very important: short lines sometimes get repeated 2-3 times).
+2. Skipped, swallowed or extra words; words not in the text.
+3. Mispronounced words, wrong names, foreign/Arabic accent on a word, gibberish syllables.
+4. Stuttering, false starts, glitches, strange noises.
+5. A line that is clearly voiced in the wrong mood (e.g. laughing on a sad line).
+
+Output ONLY a list, one problem per row, in this exact format, sorted by time:
+mm:ss | line number | severity (HIGH or LOW) | what was heard | what is wrong (short, in English)
+If you hear no problems at all, write exactly: NO PROBLEMS
+Do not invent problems; only report what you actually hear. Timestamps must be accurate to the second.
+
+Reference text:
+0. Story 3: Planet Ko.
+1. I had the day off from school, so I went upstairs to my grandmother to spend most of the day with her. I sat beside her watching an episode of a cartoon series. The episode was a fictional story about an inhabited planet other than Earth. I turned to Grandma and said, "If there were another planet besides Earth suitable for life, I would travel there and live there for the rest of my life." Grandma looked at me in astonishment and asked,
+2. "Really?"
+3. I said, "Of course! Imagine, Grandma, living in a brand-new world where everything is wondrous to you—the creatures, the houses, the transportation, everything..." Grandma asked,
+4. "And would you spend the rest of your life there?"
+5. I told her, "I would take you with me, along with my dad, my mom, and my friends too." Grandma laughed and said,
+6. "You've just reminded me of a story."
+7. I looked at her and asked, "Could you tell it to me?" She replied,
+8. "Of course, Aya,"
+9. and began to tell it:
+10. Once upon a time, there was a child named Ko.
+11. I interrupted, "What was his name?" She said,
+12. "Ko. It's a name children have on the planet where he lived, for he lived on a planet other than Earth."
+13. Then Grandma continued,
+14. "Ko had a vivid imagination, loved adventure, and was always eager to see everything new and wondrous. He constantly felt bored with his life on his planet, because he went to a place like school to study most days of the year, and spent the rest of the days at home doing nothing exciting." He wished his life would change and that he could live somewhere else full of fun and adventure. Ko's father was a renowned scientist on his planet who studied the universe, galaxies, and planets. Ko once overheard him say,
+15. "Some scientists believe there is another planet besides ours that is suitable for life, and they call it the Blue Planet."
+16. From the moment he heard this, Ko became fascinated. He began imagining blue creatures living on that Blue Planet, eating blue food, and living in blue houses. Ko only knew four colors—white, black, green, and blue—because no other colors existed on his planet. One day, he overheard his father telling his mother,
+17. "No matter the risks of the journey, I will not miss the chance to be the first astronaut to visit the Blue Planet."
+18. Ko realized his father was preparing for a space voyage to the Blue Planet. He felt tremendous excitement at the thought of going there to see its wonders and live a life full of adventure instead of his boring routine on his own planet. On the scheduled day of the trip, Ko went with his father to the space station under the pretext of wanting to see him off before his journey into space. Then, while no one was looking, Ko sneaked inside the spacecraft. He stayed hidden inside until it reached the Blue Planet.
+19. The spacecraft landed on the Blue Planet—which was none other than Planet Earth. When its door opened, Ko slipped out without anyone noticing him. It was nighttime on Earth, and when the sun rose, he began to see things clearly. He was utterly amazed as he saw, for the very first time, things colored yellow, red, orange... and all the colors he had never known on his own planet.
+20. Ko was also surprised to discover that the inhabitants of Earth were not blue monsters as he had imagined, that their food came in countless colors and shapes, and that their homes and vehicles looked unlike anything he had ever seen before. Ko met a group of children, spent long hours with them, and went on many exciting adventures together. The children introduced him to life on Earth.
+21. Every time he learned or saw something new, he felt great amazement, intense excitement, and overwhelming joy—so much so that he decided he would spend the rest of his life on this planet full of surprises and adventures.
+22. Months passed while Ko lived on Earth. He learned from his friends how to live, speak, and behave just like everyone else. Eventually, Ko grew used to the things on Earth and no longer marveled at them. He became accustomed to life on this planet, and his earlier excitement faded.
+23. Then Ko began to feel an uneasy ache. He started to miss his mother and father, wishing he could see his siblings and friends and visit his relatives back on his home planet. He began longing to sleep in his own bed at home, to go to his school, and to walk down the streets of his green-and-blue city. Ko also missed the taste of the food on his planet, especially the dishes his mother used to cook for him.
+24. This homesickness for his homeland—his planet—grew so strong and troubling that he could no longer bear living on Earth, and he decided to return home.
+25. I asked my grandmother, "But how could he leave the joyful life on Earth, with all its many colors and exciting adventures, to go back to his boring life on his own planet?" Grandma replied,
+26. "Because his planet is his true homeland, and a person's love for their homeland surpasses their love for any place they visit, no matter how wonderful it may be. A homeland is where a person's family, loved ones, and friends are; it holds the places where they were born, lived, learned, and made their happiest memories. All of this makes our love and attachment to our homeland deeper than our love for any other place."
+27. I asked my grandmother, "Did Ko make it back to his homeland?" Grandma said,
+28. "He returned to the spot where his spacecraft had landed before and waited for a long time until another ship from his planet arrived to visit Earth a second time. The moment the ship opened its door, he ran toward it and stepped inside, his heart brimming with longing for his beloved homeland."

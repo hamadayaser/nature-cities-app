@@ -1,0 +1,58 @@
+You are a strict English (native American accent) audio proofreader for a children's audiobook. Listen to the attached audio VERY carefully from start to end. Below is the exact reference text, numbered by line. The audio should read each line exactly, in order, with natural native pronunciation. Different lines are voiced by different characters.
+
+Report EVERY problem you hear, including:
+1. Any word, phrase or line that is repeated by mistake (very important: short lines sometimes get repeated 2-3 times).
+2. Skipped, swallowed or extra words; words not in the text.
+3. Mispronounced words, wrong names, foreign/Arabic accent on a word, gibberish syllables.
+4. Stuttering, false starts, glitches, strange noises.
+5. A line that is clearly voiced in the wrong mood (e.g. laughing on a sad line).
+
+Output ONLY a list, one problem per row, in this exact format, sorted by time:
+mm:ss | line number | severity (HIGH or LOW) | what was heard | what is wrong (short, in English)
+If you hear no problems at all, write exactly: NO PROBLEMS
+Do not invent problems; only report what you actually hear. Timestamps must be accurate to the second.
+
+Reference text:
+0. Story 12: Mr. Saleh's Advice.
+1. I was talking to my grandmother about something that puzzled me. I said to her, "I noticed that my friend Rania doesn't pray. I love her and care about her, and I want to talk to her about prayer, but I'm afraid she'll get angry with me. What should I do?" Grandma said,
+2. "Do as Mr. Saleh did with his student Alaa."
+3. I asked my grandmother, "And what did Mr. Saleh do?" She began:
+4. Alaa was a student in the fourth grade of elementary school. He was intelligent and quick to understand, yet he was lazy about studying; as a result, his exam scores were always low. One day, one of the teachers handed back the monthly exam results to the students. Noticing Alaa's low grade, he wanted to advise him to study harder, so he asked him to stand up. Alaa stood up among his classmates, and the teacher spoke to him in a loud voice:
+5. "Why didn't you study your lessons? Do you want to keep getting low grades? Do you want to fall behind everyone in your class?"
+6. Alaa felt deeply embarrassed in front of his classmates and couldn't say a word. The teacher continued in a harsh tone:
+7. "Look at your poor grade on the exam! Are you really this careless, or are you just too lazy to study?"
+8. Alaa started crying after those words. The teacher then said,
+9. "I want you to take studying seriously so you can succeed and excel; otherwise, you will fail and won't be able to get a good job when you grow up."
+10. Alaa went home from school feeling sad and hurt by the teacher's words. When he opened his book to study, he slammed it shut again and said to himself,
+11. "The teacher wants me to study? No—I won't study after everything he said to me in front of my classmates!"
+12. I said to my grandmother, "He's only hurting himself that way, not the teacher!" Grandma replied,
+13. "Of course, but he was so angry at the teacher that he refused to study just to defy him, even though he was the one harmed by that stubbornness."
+14. Then Grandma continued her story:
+15. Fourth grade ended, summer vacation passed, and Alaa entered fifth grade. All of his teachers changed, and among the new teachers was a teacher named Mr. Saleh. He too noticed that Alaa understood the lessons quickly in class yet didn't study them at home, so he wasn't getting high grades. Mr. Saleh decided to advise him in his own way. After Mr. Saleh's class ended, he stepped out of the classroom—but before leaving, he called Alaa over. Standing with him outside the classroom door, he spoke in a calm voice:
+16. "I am very happy with you, Alaa, because you are smart and sharp."
+17. Alaa smiled, and the teacher continued,
+18. "Tell me, Alaa, what do you want to be when you grow up?"
+19. Alaa thought for a moment and replied,
+20. "I don't know."
+21. Mr. Saleh asked,
+22. "Would you like to become an astronaut?"
+23. Alaa began picturing himself in a spaceship floating among galaxies and stars, stepping out of the spacecraft and walking on the surface of the moon or on Mars. Alaa smiled and said,
+24. "That would be amazing!"
+25. The teacher asked,
+26. "Or would you like to become an inventor or a scientist?"
+27. Alaa imagined himself in a science laboratory surrounded by test tubes, mixing chemical substances together to make a new substance. The teacher said,
+28. "Whatever career you choose when you grow up, there is just one thing you need to do right now: study. And studying is easy as long as you understand the lessons in class—all you have to do is review them at home and answer a few practice questions. Is there anything stopping you from doing that?"
+29. Alaa replied,
+30. "No."
+31. The teacher said,
+32. "Then let's make a deal: go home today and study just two lessons, and tell me tomorrow what you did. Then tomorrow study three lessons and tell me the day after—like that every day. Deal?"
+33. Alaa answered,
+34. "Deal!"
+35. Mr. Saleh said,
+36. "Go for it, champion! I want to see your determination and brilliance."
+37. Alaa walked away feeling overjoyed that the teacher had called him a champion and a genius. When he got home, he opened his books enthusiastically and studied three lessons instead of just two! The next day, he told Mr. Saleh, who replied,
+38. "Wonderful! Well done! Didn't I tell you that you're smart?!"
+39. Alaa kept studying every single day and updating his teacher on what he had studied the day before, until his exam scores became very high. Once Alaa saw how good it felt to do well in school—and saw his parents' joy at his success and the teachers' praise for his improvement—he never returned to laziness again. Instead, he remained an outstanding student all the way until he graduated from university.
+40. I said to my grandmother, "Mr. Saleh's advice completely changed Alaa's life!" Grandma replied,
+41. "Yes—that is how good advice should be given. If I want to advise someone, I must not do it in front of others so I don't embarrass them; rather, it should be strictly between the two of us. I should also speak calmly without raising my voice so they don't feel scolded instead of advised, choose gentle and kind words that neither hurt nor humiliate, and make them feel that I love them and truly want what is best for them."
+42. I told my grandmother, "Then I'll say to my friend Rania privately: 'Of course you love God, want to enter Paradise, and don't want God to be displeased with you—so what do you think about keeping up with your prayers? I will keep up with mine too, and each of us can check on the other every day to make sure we've performed all our prayers.'"

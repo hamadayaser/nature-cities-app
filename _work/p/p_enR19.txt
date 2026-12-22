@@ -1,0 +1,58 @@
+You are a strict English (native American accent) audio proofreader for a children's audiobook. Listen to the attached audio VERY carefully from start to end. Below is the exact reference text, numbered by line. The audio should read each line exactly, in order, with natural native pronunciation. Different lines are voiced by different characters.
+
+Report EVERY problem you hear, including:
+1. Any word, phrase or line that is repeated by mistake (very important: short lines sometimes get repeated 2-3 times).
+2. Skipped, swallowed or extra words; words not in the text.
+3. Mispronounced words, wrong names, foreign/Arabic accent on a word, gibberish syllables.
+4. Stuttering, false starts, glitches, strange noises.
+5. A line that is clearly voiced in the wrong mood (e.g. laughing on a sad line).
+
+Output ONLY a list, one problem per row, in this exact format, sorted by time:
+mm:ss | line number | severity (HIGH or LOW) | what was heard | what is wrong (short, in English)
+If you hear no problems at all, write exactly: NO PROBLEMS
+Do not invent problems; only report what you actually hear. Timestamps must be accurate to the second.
+
+Reference text:
+0. Story 19: The Silver Necklace.
+1. I was at my grandmother's telling her about my outing with my father the day before to visit relatives who live in a distant area. I said to her, "Dad and I boarded the subway and sat down. A little while later, an elderly woman got on, so Dad stood up from his seat and let her sit in his place." Grandma said,
+2. "Your father did a wonderful thing! He gave up his seat for the elderly woman out of respect for her age and concern for her, since people can become frail as they get older."
+3. I told Grandma, "And when I said to Dad, 'Sit in my seat and I'll stand,' Dad replied, 'No, you must be tired from the long ride.'" Grandma said,
+4. "Well done to you, and well done to your father once again! He showed compassion for you, mindful that at your young age you tire quickly on long journeys."
+5. Then Grandma added,
+6. "That reminds me of Hala and her two sisters."
+7. I said to my grandmother, "If they have a story, I'd love to hear it!" Grandma replied,
+8. "Of course, Aya,"
+9. and began:
+10. Hala's wedding day was approaching. Hala was the middle of three sisters. Heba, the youngest, was ten, and Walaa, the eldest, had married a year earlier. As Hala prepared for her wedding and got ready to move from her parents' home to the home she would share with her husband, she began going through her belongings to gather what she needed to take with her.
+11. While doing so, Hala opened a desk drawer she hadn't opened in a while and took out her keepsakes. Among them was a lovely silver necklace. She said to Walaa, who was in the room with her,
+12. "I don't need this silver necklace anymore, since I now have a gold necklace."
+13. Walaa said,
+14. "It's still so pretty! If you don't mind, I could take it."
+15. Hala replied,
+16. "Of course, it's yours!"
+17. and handed her the necklace. Just then, Walaa heard their mother calling her from outside the room, so she hurried out, leaving the necklace resting on the table. In the meantime, Heba walked into the room. Approaching the table, she spotted the silver necklace and exclaimed in admiration to Hala,
+18. "How pretty it is! Whose necklace is this?"
+19. Hala hesitated for a moment and then answered,
+20. "It's Walaa's."
+21. Hala noticed disappointment flash across Heba's face, and she immediately realized that Heba wished the necklace were hers. At the end of the day, Walaa returned to her own home taking the necklace with her, while Hala kept thinking: Heba wants the necklace, yet I already gave it to Walaa—what should I do?
+22. Hala felt too embarrassed to ask Walaa for the necklace back after having gifted it to her, because Walaa was her older sister and respecting one's elders is a duty. At the same time, Hala wanted to make Heba happy, because she was her younger sister and showing kindness and compassion to younger ones is a duty as well.
+23. The next day, Walaa came back to help Hala continue her wedding preparations, and Hala noticed her wearing the silver necklace. By the end of the day, when it was time for Walaa to leave and head home, Hala noticed that Walaa was no longer wearing the necklace. Hala asked her,
+24. "Where is the necklace, Walaa?"
+25. Walaa answered,
+26. "I gave it to Heba."
+27. Delighted, Hala asked,
+28. "Really? Why?"
+29. Walaa smiled and said,
+30. "I saw Heba looking at the necklace around my neck with such admiration, so I took it off and gave it to her."
+31. Hala said,
+32. "You did such a kind thing! I could tell Heba really wanted the necklace."
+33. Walaa asked,
+34. "Then why didn't you tell me—or why didn't she tell me herself?"
+35. Hala explained,
+36. "You know how polite Heba is; she always respects her elders, and since you are several years older than her, she didn't want to ask you for something you wanted for yourself."
+37. Walaa replied,
+38. "Yes, and she's my little sister; I love and care for her—sometimes I feel like she's my own daughter, and I could never keep something for myself that she wished for."
+39. Hala smiled and said,
+40. "May God bless both of you and keep you both as my beloved sisters."
+41. I said to my grandmother, "I wish all brothers and sisters treated each other with this kind of love and respect!" Grandma replied,
+42. "Yes—and I wish all people acted this way: the younger treating the older with respect and courtesy, and the older showing mercy, kindness, and tenderness to the younger. If that happened, we would live in a world filled with love and peace."
