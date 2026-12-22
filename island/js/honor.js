@@ -21,7 +21,7 @@
       <div class="honor"><div class="ring" style="--p:${P.total}"><b>${P.total}%</b></div>
       <div class="htiles">${tile('stories', '📖', A.t('stories'), P.read, P.nCh, P.pS)}${tile('games', '⭐', A.t('games'), P.gStars, P.nG * 3, P.pG)}${tile('words', '🔤', A.t('words'), P.learned, P.nW, P.pW)}</div></div>
       <div class="hdetail">${detail()}</div>
-      <div class="reward ${unlocked ? '' : 'lock'}"><div class="qr"><img src="img/ui/artist_club_qr.png" alt=""></div><div>
+      <div class="reward ${unlocked ? '' : 'lock'}">${unlocked ? '<div class="qr"><img src="img/ui/artist_club_qr.png" alt=""></div>' : '<div class="qr" style="display:grid;place-items:center;font-size:56px">🔒</div>'}<div>
         <h4>${unlocked ? '🎉 ' : '🔒 '}${A.esc(L4('مكافأة الأبطال: نادي الفنان الصغير', 'Heroes’ reward: Little Artist Club', 'Récompense : le club du petit artiste', 'Belohnung: Club der kleinen Künstler'))}</h4>
         <p>${A.esc(unlocked ? L4('مبروك! أنت بطل الجزيرة. انضم لنادي الفنان الصغير على تيليجرام.', 'Congratulations, island hero! Join the Little Artist Club on Telegram.', 'Bravo, héros de l’île ! Rejoins le club sur Telegram.', 'Glückwunsch, Inselheld! Tritt dem Club auf Telegram bei.') : L4('اوصل لـ 100% عشان تفتح المكافأة.', 'Reach 100% to unlock the reward.', 'Atteins 100 % pour débloquer la récompense.', 'Erreiche 100 %, um die Belohnung freizuschalten.'))}</p>
         ${unlocked ? `<a class="btn teal" href="${TG}" target="_blank" rel="noopener" style="margin-top:8px;text-decoration:none">✈️ ${A.esc(L4('افتح الجروب', 'Open the group', 'Ouvrir le groupe', 'Gruppe öffnen'))}</a>` : ''}</div></div></div>`;

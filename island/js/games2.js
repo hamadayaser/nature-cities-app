@@ -28,7 +28,7 @@
       pics.forEach((p) => p.addEventListener('click', (e) => {
         const rc = p.getBoundingClientRect(); const x = (e.clientX - rc.left) / rc.width, y = (e.clientY - rc.top) / rc.height;
         let k = -1; d.d.forEach(([dx, dy, dr], i) => { const ddx = (x - dx), ddy = (y - dy) * 562 / 1000; if (Math.hypot(ddx, ddy) < dr * 1.6 + .02 && !hit.has(i)) k = i; });
-        if (k >= 0) { hit.add(k); found++; mark(d.d[k][0], d.d[k][1], d.d[k][2], true); SFX.ok(); A.$('#dcnt', api.body).textContent = `${found} / ${need}`; if (found === need) { api.ok(); api.next(1200); } }
+        if (k >= 0) { hit.add(k); found++; mark(d.d[k][0], d.d[k][1], d.d[k][2], true); SFX.ok(); A.$('#dcnt', api.body).textContent = `${found} / ${need}`; if (found === need) { api.ok(A.tr(L4('برافو! لقيت كل الفروق 🎉', 'Well done! You found all the differences 🎉', 'Bravo ! Tu as trouvé toutes les différences 🎉', 'Super! Du hast alle Unterschiede gefunden 🎉'))); api.next(1500); } }
         else { mark(x, y, .03, false); api.bad(); }
       }));
       api.body.append(row);
