@@ -1,0 +1,59 @@
+You are a strict French (native Parisian accent) audio proofreader for a children's audiobook. Listen to the attached audio VERY carefully from start to end. Below is the exact reference text, numbered by line. The audio should read each line exactly, in order, with natural native pronunciation. Different lines are voiced by different characters.
+
+Report EVERY problem you hear, including:
+1. Any word, phrase or line that is repeated by mistake (very important: short lines sometimes get repeated 2-3 times).
+2. Skipped, swallowed or extra words; words not in the text.
+3. Mispronounced words, wrong names, foreign/Arabic accent on a word, gibberish syllables.
+4. Stuttering, false starts, glitches, strange noises.
+5. A line that is clearly voiced in the wrong mood (e.g. laughing on a sad line).
+
+Output ONLY a list, one problem per row, in this exact format, sorted by time:
+mm:ss | line number | severity (HIGH or LOW) | what was heard | what is wrong (short, in English)
+If you hear no problems at all, write exactly: NO PROBLEMS
+Do not invent problems; only report what you actually hear. Timestamps must be accurate to the second.
+
+Reference text:
+0. Histoire 12 : Le conseil de monsieur Saleh.
+1. Je parlais à ma grand-mère de quelque chose qui m'intriguait. Je lui ai dit : « J'ai remarqué que mon amie Rania ne fait pas la prière. Je l'aime et je tiens à elle, et j'aimerais lui parler de la prière, mais j'ai peur qu'elle se fâche contre moi. Que dois-je faire ? » Grand-mère a dit :
+2. « Fais comme Monsieur Saleh avec son élève Alaa. »
+3. J'ai demandé à ma grand-mère : « Et qu'a fait Monsieur Saleh ? » Elle a commencé :
+4. Alaa était élève en quatrième année de primaire. Il était intelligent et comprenait vite, mais il négligeait ses révisions ; par conséquent, ses notes aux examens étaient toujours faibles. Un jour, l'un des professeurs rendit les résultats de l'examen mensuel aux élèves. En remarquant la mauvaise note d'Alaa, il voulut lui conseiller d'étudier plus sérieusement, et lui demanda donc de se lever. Alaa se leva parmi ses camarades, et le professeur lui parla d'une voix forte :
+5. « Pourquoi n'as-tu pas étudié tes leçons ? Veux-tu continuer à avoir de mauvaises notes ? Veux-tu rester derrière tous tes camarades ? »
+6. Alaa se sentit profondément gêné devant ses camarades et ne put prononcer un seul mot. Le professeur poursuivit sur un ton sévère :
+7. « Regarde ta mauvaise note à l'examen ! Es-tu vraiment aussi négligent, ou es-tu simplement trop paresseux pour étudier ? »
+8. Alaa se mit à pleurer après ces paroles. Le professeur ajouta :
+9. « Je veux que tu prennes tes études au sérieux afin de réussir et d'exceller ; sinon, tu échoueras et tu ne pourras pas trouver un bon métier quand tu seras grand. »
+10. Alaa rentra de l'école triste et blessé par les paroles du professeur. Lorsqu'il ouvrit son livre pour réviser, il le referma brusquement et se dit :
+11. « Le professeur veut que j'étudie ? Non — je n'étudierai pas après tout ce qu'il m'a dit devant mes camarades ! »
+12. J'ai dit à ma grand-mère : « Il ne fait de mal qu'à lui-même de cette façon, pas au professeur ! » Grand-mère a répondu :
+13. « Bien sûr, mais il était tellement en colère contre le professeur qu'il refusait d'étudier juste pour le défier, même s'il était le seul à souffrir de cet entêtement. »
+14. Puis Grand-mère a poursuivi son histoire :
+15. La quatrième année s'acheva, les vacances d'été passèrent et Alaa entra en cinquième année. Tous ses professeurs changèrent, et parmi les nouveaux enseignants se trouvait un professeur nommé Monsieur Saleh. Lui aussi remarqua qu'Alaa comprenait vite les leçons en classe mais ne les révisait pas à la maison, si bien qu'il n'obtenait pas de bonnes notes. Monsieur Saleh décida de le conseiller à sa manière.
+16. À la fin du cours de Monsieur Saleh, celui-ci sortit de la classe — mais avant de partir, il appela Alaa. Debout avec lui devant la porte de la classe, il lui parla d'une voix calme :
+17. « Je suis très content de toi, Alaa, parce que tu es intelligent et vif. »
+18. Alaa sourit, et le professeur continua :
+19. « Dis-moi, Alaa, que veux-tu devenir quand tu seras grand ? »
+20. Alaa réfléchit un instant et répondit :
+21. « Je ne sais pas. »
+22. Monsieur Saleh demanda :
+23. « Aimerais-tu devenir astronaute ? »
+24. Alaa commença à s'imaginer dans un vaisseau spatial flottant parmi les galaxies et les étoiles, sortant du vaisseau et marchant sur la surface de la lune ou sur Mars. Alaa sourit et dit :
+25. « Ce serait génial ! »
+26. Le professeur demanda :
+27. « Ou aimerais-tu devenir inventeur ou scientifique ? »
+28. Alaa s'imagina dans un laboratoire scientifique entouré d'éprouvettes, mélangeant des substances chimiques pour fabriquer une nouvelle substance. Le professeur dit :
+29. « Quel que soit le métier que tu choisiras quand tu seras grand, il n'y a qu'une seule chose que tu dois faire dès maintenant : étudier. Et étudier est facile dès lors que tu comprends les leçons en classe — il te suffit de les relire à la maison et de faire quelques exercices. Y a-t-il quelque chose qui t'en empêche ? »
+30. Alaa répondit :
+31. « Non. »
+32. Le professeur dit :
+33. « Alors passons un accord : rentre chez toi aujourd'hui et révise seulement deux leçons, puis dis-moi demain ce que tu as fait. Demain, révise trois leçons et dis-le-moi le surlendemain — ainsi chaque jour. Marché conclu ? »
+34. Alaa répondit :
+35. « Marché conclu ! »
+36. Monsieur Saleh dit :
+37. « Vas-y, champion ! Je veux voir ta détermination et ton génie. »
+38. Alaa repartit fou de joie que le professeur l'ait appelé champion et génie. En rentrant chez lui, il ouvrit ses livres avec enthousiasme et révisa trois leçons au lieu de deux ! Le lendemain, il le raconta à Monsieur Saleh, qui lui répondit :
+39. « Merveilleux ! Bravo ! Je t'avais bien dit que tu étais intelligent ! »
+40. Alaa continua d'étudier chaque jour et de tenir son professeur informé de ce qu'il avait révisé la veille, jusqu'à ce que ses notes aux examens deviennent excellentes. Une fois qu'Alaa eut vu combien il était agréable de réussir à l'école — et qu'il eut constaté la joie de ses parents devant sa réussite et les éloges des professeurs pour ses progrès — il ne retomba plus jamais dans la paresse. Au contraire, il resta un élève brillant jusqu'à l'obtention de son diplôme universitaire.
+41. J'ai dit à ma grand-mère : « Le conseil de Monsieur Saleh a complètement changé la vie d'Alaa ! » Grand-mère a répondu :
+42. « Oui — c'est ainsi qu'un bon conseil doit être donné. Si je veux conseiller quelqu'un, je ne dois pas le faire devant les autres afin de ne pas l'embarrasser ; cela doit rester strictement entre nous deux. Je dois aussi parler calmement sans élever la voix pour qu'il ne se sente pas grondé au lieu d'être conseillé, choisir des mots doux et bienveillants qui ne blessent ni n'humilient, et lui faire sentir que je l'aime et que je veux vraiment son bien. »
+43. J'ai dit à ma grand-mère : « Alors je dirai à mon amie Rania en privé : “Bien sûr que tu aimes Dieu, que tu veux entrer au Paradis et que tu ne veux pas déplaire à Dieu — alors que penses-tu d'être assidue à tes prières ? Je le serai aussi, et chacune de nous demandera à l'autre chaque jour si nous avons bien accompli toutes nos prières.” »
