@@ -1,0 +1,78 @@
+You are a strict French audiobook proofreader. The attached audio contains numbered clips separated by 2 seconds of silence. For each clip below (number | approx start time | expected text), decide whether the clip says EXACTLY the expected text once: no missing words, no extra words before or after, no repeated phrases, no garbled or foreign sounds, no cut-off start or ending, correct pronunciation.
+Output one line per clip only, format: N | OK or BAD | short reason (avoid the characters equals, ampersand, question mark).
+
+1 | 0:00 | « Travailles-tu pour le propriétaire de ce palais ? »
+2 | 0:02 | « Travailles-tu pour le propriétaire de ce palais ? »
+3 | 0:04 | « Travailles-tu pour le propriétaire de ce palais ? »
+4 | 0:06 | « Travailles-tu pour le propriétaire de ce palais ? »
+5 | 0:10 | « Travailles-tu pour le propriétaire de ce palais ? »
+6 | 0:15 | « Je ne sais pas. »
+7 | 0:19 | « Je ne sais pas. »
+8 | 0:25 | « Je ne sais pas. »
+9 | 0:31 | « Non. »
+10 | 0:35 | « Non. »
+11 | 0:37 | « Non. »
+12 | 0:42 | « Non. »
+13 | 0:47 | « Non. »
+14 | 0:52 | « Oui. »
+15 | 1:08 | « Oui. »
+16 | 1:27 | « Oui. »
+17 | 1:32 | « Oui. »
+18 | 1:34 | « Oui. »
+19 | 1:50 | « Qui es-tu ? »
+20 | 1:56 | « Qui es-tu ? »
+21 | 2:00 | « Qui es-tu ? »
+22 | 2:09 | « Qui es-tu ? »
+23 | 2:15 | « Qui es-tu ? »
+24 | 2:26 | « Qui est cette jeune fille ? »
+25 | 2:34 | « Qui est cette jeune fille ? »
+26 | 2:40 | « Qui est cette jeune fille ? »
+27 | 2:43 | « Qui est cette jeune fille ? »
+28 | 2:47 | « Qui est cette jeune fille ? »
+29 | 2:50 | « Où est mon frère ? »
+30 | 2:54 | « Où est mon frère ? »
+31 | 3:01 | « Où est mon frère ? »
+32 | 3:19 | « Où est mon frère ? »
+33 | 3:36 | « Où est mon frère ? »
+34 | 3:54 | « Que s'est-il passé ? »
+35 | 4:01 | « Que s'est-il passé ? »
+36 | 4:06 | « Que s'est-il passé ? »
+37 | 4:24 | « Que s'est-il passé ? »
+38 | 4:31 | « Que s'est-il passé ? »
+39 | 4:49 | « Alors qu'as-tu fait ? »
+40 | 4:52 | « Alors qu'as-tu fait ? »
+41 | 5:10 | « Alors qu'as-tu fait ? »
+42 | 5:26 | « Alors qu'as-tu fait ? »
+43 | 5:29 | « Alors qu'as-tu fait ? »
+44 | 5:33 | « Et que s'est-il passé ensuite ? »
+45 | 5:40 | « Et que s'est-il passé ensuite ? »
+46 | 5:46 | « Et que s'est-il passé ensuite ? »
+47 | 5:54 | « Et que s'est-il passé ensuite ? »
+48 | 6:01 | « Et que s'est-il passé ensuite ? »
+49 | 6:05 | « Et le feu ? »
+50 | 6:09 | « Et le feu ? »
+51 | 6:11 | « Et le feu ? »
+52 | 6:29 | « Je ne me réjouis pas de ton malheur, Yasser — tu es mon frère bien-aimé, et je m'inquiète seulement pour toi. Tu sais que celui qui désobéit à ses parents et les met en colère s'expose au châtiment de Dieu dans ce monde et dans l'au-delà. Alors j'espère que tu feras la paix avec ton père et lui demanderas pardon ; tu n'as pas idée de la peine que Papa a ressentie en apprenant que tu avais préféré acheter une voiture plutôt que de veiller sur sa santé. »
+53 | 6:58 | « Je ne me réjouis pas de ton malheur, Yasser — tu es mon frère bien-aimé, et je m'inquiète seulement pour toi. Tu sais que celui qui désobéit à ses parents et les met en colère s'expose au châtiment de Dieu dans ce monde et dans l'au-delà. Alors j'espère que tu feras la paix avec ton père et lui demanderas pardon ; tu n'as pas idée de la peine que Papa a ressentie en apprenant que tu avais préféré acheter une voiture plutôt que de veiller sur sa santé. »
+54 | 7:30 | « Quand ce vol a-t-il eu lieu ? »
+55 | 7:48 | « Hier. »
+56 | 7:55 | « Hier. »
+57 | 8:01 | « Hier. »
+58 | 8:12 | « Hier. »
+59 | 8:21 | « C'est un petit coffret en bois, de couleur bleue, orné de motifs de couleur dorée. »
+60 | 8:30 | « C'est un petit coffret en bois, de couleur bleue, orné de motifs de couleur dorée. »
+61 | 8:38 | « C'est un petit coffret en bois, de couleur bleue, orné de motifs de couleur dorée. »
+62 | 8:55 | « Soupçonnes-tu quelqu'un en particulier d'avoir volé le coffret ? »
+63 | 9:01 | « Soupçonnes-tu quelqu'un en particulier d'avoir volé le coffret ? »
+64 | 9:08 | « Oui, je soupçonne deux personnes : l'une est mon voisin Rashid ibn Farid, et l'autre est... »
+65 | 9:16 | « Oui, je soupçonne deux personnes : l'une est mon voisin Rashid ibn Farid, et l'autre est... »
+66 | 9:23 | « Oui, je soupçonne deux personnes : l'une est mon voisin Rashid ibn Farid, et l'autre est... »
+67 | 9:31 | « Oui, je soupçonne deux personnes : l'une est mon voisin Rashid ibn Farid, et l'autre est... »
+68 | 9:38 | « Qui est-ce ? Parle et n'aie pas peur. »
+69 | 9:55 | « Qui est-ce ? Parle et n'aie pas peur. »
+70 | 10:02 | « Et pourquoi soupçonnes-tu ces deux hommes en particulier ? »
+71 | 10:07 | « Et pourquoi soupçonnes-tu ces deux hommes en particulier ? »
+72 | 10:14 | « J'aimerais beaucoup acheter un joli coffret pour que ma femme y range ses bijoux. Je voudrais qu'il soit élégant et beau — disons jaune ou bleu — et idéalement décoré de quelques gravures. »
+73 | 10:28 | « J'aimerais beaucoup acheter un joli coffret pour que ma femme y range ses bijoux. Je voudrais qu'il soit élégant et beau — disons jaune ou bleu — et idéalement décoré de quelques gravures. »
+74 | 10:42 | « Si je trouvais un coffret pareil, cela ne me dérangerait pas de payer dix dinars d'or pour l'acheter à son propriétaire. »
+75 | 10:51 | « Si je trouvais un coffret pareil, cela ne me dérangerait pas de payer dix dinars d'or pour l'acheter à son propriétaire. »
