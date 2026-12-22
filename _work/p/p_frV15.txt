@@ -1,0 +1,85 @@
+You are a strict French (native Parisian accent) audio proofreader for a children's audiobook. Listen to the attached audio VERY carefully from start to end. Below is the exact reference text, numbered by line. The audio should read each line exactly, in order, with natural native pronunciation. Different lines are voiced by different characters.
+
+Report EVERY problem you hear, including:
+1. Any word, phrase or line that is repeated by mistake (very important: short lines sometimes get repeated 2-3 times).
+2. Skipped, swallowed or extra words; words not in the text.
+3. Mispronounced words, wrong names, foreign/Arabic accent on a word, gibberish syllables.
+4. Stuttering, false starts, glitches, strange noises.
+5. A line that is clearly voiced in the wrong mood (e.g. laughing on a sad line).
+
+Output ONLY a list, one problem per row, in this exact format, sorted by time:
+mm:ss | line number | severity (HIGH or LOW) | what was heard | what is wrong (short, in English)
+If you hear no problems at all, write exactly: NO PROBLEMS
+Do not invent problems; only report what you actually hear. Timestamps must be accurate to the second.
+
+Reference text:
+0. Histoire 15 : La princesse Bahira.
+1. Un soir, j'ai dormi chez ma grand-mère et, avant de m'endormir, je lui ai demandé une histoire. Grand-mère a dit :
+2. « Très bien, je vais te raconter une histoire, Aya. »
+3. Puis elle a commencé :
+4. Il y a longtemps, vivaient deux sœurs royales, la princesse Bahira et la princesse Munira, qui habitaient un grand palais et portaient les plus beaux vêtements. Munira était toujours vantarde, arrogante à cause de ses habits et de ses bijoux, et regardait les gens simples de haut. Bahira, au contraire, était humble envers tout le monde ; elle aimait les gens modestes, se mêlait chaleureusement à eux et assistait même parfois à leurs fêtes.
+5. Un jour, les deux princesses décidèrent de monter à cheval pour faire une promenade dans un jardin près du palais. Elles y passaient un moment agréable lorsque la pluie se mit à tomber et devint vite battante. Les éclairs zébrèrent le ciel et le tonnerre gronda bruyamment. Tout cela effraya les deux chevaux, qui s'emballèrent dans des directions inconnues. Les chevaux continuèrent de galoper jusqu'à ce que le tonnerre, les éclairs et la pluie finissent par se calmer.
+6. Le cheval qui portait Bahira s'arrêta dans un champ entouré de quelques chaumières de paysans. Bahira descendit de cheval et frappa à la porte de l'une des maisons. Une femme ouvrit et lui demanda :
+7. « Qui es-tu ? »
+8. Bahira répondit :
+9. « Mon cheval s'est égaré pendant l'orage. J'ai froid et je ne connais pas le chemin pour rentrer chez moi. »
+10. La femme lui dit avec bonté :
+11. « Entre, ma fille. »
+12. Bahira entra dans la maison, ses vêtements dégoulinants d'eau. La femme lui donna une longue tunique pour se changer. Bahira la remercia, se changea dans l'une des pièces, puis la femme lui servit un bol de soupe de lentilles bien chaude. Bahira dit avec gratitude :
+13. « Merci beaucoup — cela me réchauffe tellement ! »
+14. Puis la femme posa un vieux châle usé sur les épaules de Bahira, qui la remercia encore. À ce moment-là, les enfants de la femme entrèrent dans la pièce où était assise Bahira. Le plus jeune garçon demanda :
+15. « Qui est cette jeune fille ? »
+16. La fille cadette dit :
+17. « J'ai l'impression de la connaître. »
+18. Puis la fille aînée s'écria :
+19. « C'est la princesse Bahira ! Je l'ai vue à la dernière fête du village ! »
+20. La femme s'exclama avec stupeur :
+21. « Vraiment ?! »
+22. Bahira sourit simplement et dit :
+23. « Oui, je suis Bahira. »
+24. Tout embarrassée, la femme dit :
+25. « Votre Altesse, pardonnez-moi pour le vieux châle, pour notre modeste maison qui n'est pas digne de vous, et pour... »
+26. Bahira l'interrompit doucement :
+27. « Ne vous excusez pas ! Vous m'avez offert tout ce que vous pouviez pour m'aider. »
+28. Les enfants coururent vers Bahira, qui ouvrit grand ses bras, les serra tendrement contre elle et passa un moment à plaisanter et à rire avec eux. Pendant ce temps, dans un autre champ, le cheval de Munira s'arrêta brusquement, la projetant au sol et couvrant ses vêtements de boue. Elle marcha un peu à la recherche de quelqu'un pour l'aider, jusqu'à ce qu'un vieux paysan la voie, prenne pitié d'elle et lui demande :
+29. « Pourquoi es-tu sortie de chez toi par ce temps pluvieux, ma fille ? »
+30. Munira répliqua sèchement :
+31. « Ne m'appelle pas “ma fille” ! Je suis Munira, la fille du roi — pas la fille d'un pauvre homme comme toi ! »
+32. Le vieil homme fut déconcerté. Il supposa qu'elle avait une déficience intellectuelle et que c'était pour cela qu'elle s'imaginait être la fille du roi. Il pensa en lui-même :
+33. « Pauvre fille, je dois l'aider. »
+34. Il rentra chez lui et revint avec sa femme, qui invita Munira à entrer dans leur maison. Munira entra à contrecœur dans la maison du couple parce qu'elle était si modeste. Elle s'assit sur un vieux canapé en soupirant de dégoût. Quand la femme lui apporta des vêtements secs à elle pour qu'elle se change, Munira pensa en elle-même :
+35. « Si je ne grelottais pas de froid, je ne mettrais jamais ces vêtements bon marché ! »
+36. La femme du paysan lui apporta ensuite un bol de soupe de lentilles chaude. Munira le regarda avec mécontentement et demanda :
+37. « Qu'est-ce que cette chose jaune dans le bol ? »
+38. La femme du paysan répondit :
+39. « C'est une délicieuse soupe de lentilles. »
+40. Munira fit la moue :
+41. « Des lentilles ! Vous n'avez pas de soupe à la viande ? »
+42. La femme du paysan répondit :
+43. « Nous n'avons pas de viande pour faire de la soupe. »
+44. Munira but la soupe à contrecœur, uniquement parce qu'elle avait terriblement besoin de se réchauffer. Lorsque le paysan lui demanda où se trouvait sa maison pour pouvoir l'y reconduire, Munira dit :
+45. « Tout le monde sait où se trouve le palais du roi, mais je ne sais pas comment y aller d'ici. »
+46. Le paysan chuchota à sa femme :
+47. « Pauvre petite — elle s'imagine vraiment qu'elle est la fille du roi. »
+48. À cet instant, les deux petites-filles du paysan entrèrent et s'approchèrent de Munira pour la saluer. Munira regarda les deux fillettes avec dédain et refusa de leur tendre la main pour les saluer. Les deux fillettes s'assirent tout près, contrariées. L'une d'elles lui demanda :
+49. « Qui es-tu ? »
+50. Munira répondit avec hauteur :
+51. « Je suis la princesse Munira. »
+52. L'une des fillettes se pencha et murmura à l'oreille de sa sœur :
+53. « Est-ce vraiment la princesse Munira, la sœur de la princesse Bahira ? »
+54. Sa sœur lui murmura en retour :
+55. « Elle lui ressemble un peu, mais la princesse Bahira est gentille — tandis que cette fille est méchante ! »
+56. Munira surprit ces mots et se sentit choquée et profondément attristée, répétant en elle-même :
+57. « Je suis méchante ? »
+58. Pendant ce temps, Bahira avait dit à la femme qu'elle voulait chercher sa sœur Munira. Quand le mari de la femme rentra à la maison, elle lui expliqua que Bahira cherchait sa sœur. Le mari proposa de raccompagner Bahira au palais. En sortant, ils rencontrèrent le vieux paysan, qui se trouvait être son ami. Le paysan lui parla de la jeune fille qu'il avait trouvée et qui prétendait être la fille du roi, et Bahira s'écria aussitôt :
+59. « Ce doit être ma sœur Munira ! »
+60. Ils se précipitèrent tous chez le paysan et, quand Bahira vit sa sœur, elle la serra dans ses bras en disant :
+61. « J'étais si inquiète pour toi ! »
+62. Le vieux paysan et son ami décidèrent d'escorter les deux princesses jusqu'au palais du roi. Après avoir marché un peu, ils rencontrèrent les soldats du roi à cheval qui cherchaient les princesses. Les deux sœurs montèrent sur l'un des chevaux pour rentrer au palais avec les soldats. Bahira remercia chaleureusement tout le monde de les avoir aidées, elle et sa sœur. Munira, quant à elle, resta silencieuse et abattue, un seul mot résonnant dans son esprit :
+63. « Méchante. »
+64. J'ai demandé à ma grand-mère : « Munira ne se rendait-elle pas compte que les gens la trouvaient méchante après toute cette arrogance ? » Grand-mère a répondu :
+65. « Munira ne réalisait pas que les gens n'aiment pas une personne arrogante, parce que l'arrogance fait sentir aux autres qu'ils sont rabaissés et traités sans bonté. »
+66. J'ai demandé à ma grand-mère : « Munira a-t-elle le droit d'être arrogante simplement parce qu'elle est princesse ? » Grand-mère a dit :
+67. « Non ! Qu'une personne soit fière de son rang, de sa richesse ou de sa beauté, c'est Dieu Tout-Puissant qui lui a accordé tous ces bienfaits. Les bienfaits qu'elle possède viennent de la grâce de Dieu — pas parce qu'elle est meilleure que les autres. »
+68. J'ai demandé à Grand-mère : « Et qu'est-il arrivé à Munira après cela ? » Grand-mère a répondu :
+69. « Quand Munira est rentrée au palais, elle a raconté à Bahira ce que la petite fille avait dit d'elle. Sa sœur lui a conseillé d'être humble avec tout le monde et de se souvenir que tous les humains sont des serviteurs de Dieu, et que seule la foi peut donner à une personne un mérite au-dessus d'une autre. Bahira lui a aussi rappelé que Dieu n'aime pas les arrogants ni les vantards. À partir de ce jour, Munira a commencé à changer et à traiter les gens avec humilité. »
