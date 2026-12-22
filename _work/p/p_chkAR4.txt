@@ -1,0 +1,7 @@
+You are a strict Arabic (fully vowelled Classical/MSA; check every harakah/vowel ending, e.g. case endings, shadda, and that names are pronounced as written) audiobook proofreader. The attached audio contains numbered clips separated by 2 seconds of silence. For each clip below (number | approx start time | expected text), decide whether the clip says EXACTLY the expected text once: no missing words, no extra words before or after, no repeated phrases, no garbled or foreign sounds, no cut-off start or ending, correct pronunciation.
+Output one line per clip only, format: N | OK or BAD | short reason (avoid the characters equals, ampersand, question mark).
+
+1 | 0:00 | قُلْتُ لَهَا: فَاتَتْنِي الْيَوْمَ رِحْلَةُ الْمَدْرَسَةِ الَّتِي كُنْتُ أَنْتَظِرُهَا مُنْذُ أُسْبُوعَيْنِ. رَبَّتَتْ جَدَّتِي كَتِفِي، وَقَالَتْ:
+2 | 0:10 | قُلْتُ لَهَا: فَاتَتْنِي الْيَوْمَ رِحْلَةُ الْمَدْرَسَةِ الَّتِي كُنْتُ أَنْتَظِرُهَا مُنْذُ أُسْبُوعَيْنِ. رَبَّتَتْ جَدَّتِي كَتِفِي، وَقَالَتْ:
+3 | 0:21 | قُلْتُ لَهَا: فَاتَتْنِي الْيَوْمَ رِحْلَةُ الْمَدْرَسَةِ الَّتِي كُنْتُ أَنْتَظِرُهَا مُنْذُ أُسْبُوعَيْنِ. رَبَّتَتْ جَدَّتِي كَتِفِي، وَقَالَتْ:
+4 | 0:33 | قُلْتُ لَهَا: فَاتَتْنِي الْيَوْمَ رِحْلَةُ الْمَدْرَسَةِ الَّتِي كُنْتُ أَنْتَظِرُهَا مُنْذُ أُسْبُوعَيْنِ. رَبَّتَتْ جَدَّتِي كَتِفِي، وَقَالَتْ:
