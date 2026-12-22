@@ -1,6 +1,0 @@
-You are a strict German audiobook proofreader. The attached audio contains numbered clips separated by 2 seconds of silence. For each clip below (number | approx start time | expected text), decide whether the clip says EXACTLY the expected text once: no missing words, no extra words before or after, no repeated phrases, no garbled or foreign sounds, no cut-off start or ending, correct pronunciation.
-Output one line per clip only, format: N | OK or BAD | short reason (avoid the characters equals, ampersand, question mark).
-
-1 | 0:00 | „Und was hast du getan?“
-2 | 0:04 | „Und was hast du getan?“
-3 | 0:07 | „Und was hast du getan?“

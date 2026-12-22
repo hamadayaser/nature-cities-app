@@ -1,6 +1,0 @@
-You are a strict Arabic (fully vowelled Classical/MSA; check every harakah/vowel ending, e.g. case endings, shadda, and that names are pronounced as written) audiobook proofreader. The attached audio contains numbered clips separated by 2 seconds of silence. For each clip below (number | approx start time | expected text), decide whether the clip says EXACTLY the expected text once: no missing words, no extra words before or after, no repeated phrases, no garbled or foreign sounds, no cut-off start or ending, correct pronunciation.
-Output one line per clip only, format: N | OK or BAD | short reason (avoid the characters equals, ampersand, question mark).
-
-1 | 0:00 | فِي الْيَوْمِ التَّالِي زَارَ الْقَاضِي أَخَاهُ كامل، وَجَلَسَ مَعَهُ وَتَحَدَّثَا فِي أُمُورٍ كَثِيرَةٍ، بَعْدَ ذَلِكَ قَالَ لَهُ:
-2 | 0:12 | فِي الْيَوْمِ التَّالِي زَارَ الْقَاضِي أَخَاهُ كامل، وَجَلَسَ مَعَهُ وَتَحَدَّثَا فِي أُمُورٍ كَثِيرَةٍ، بَعْدَ ذَلِكَ قَالَ لَهُ:
-3 | 0:26 | وَفِي الْمَسَاءِ صَعِدَ الْعَمُّ بكري النَّجَّارُ إِلَى مَنْزِلِ مَيْ وَأُسْرَتِهَا وَأَصْلَحَ بَابَ الشَّقَّةِ الَّذِي كُسِرَ لِإِنْقَاذِ الْأُمِّ، وَلَمْ يَأْخُذْ مُقَابِلًا لِذَلِكَ.
