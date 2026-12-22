@@ -1,0 +1,48 @@
+You are a strict German audiobook proofreader. The attached audio contains numbered clips separated by 2 seconds of silence. For each clip below (number | approx start time | expected text), decide whether the clip says EXACTLY the expected text once: no missing words, no extra words before or after, no repeated phrases, no garbled or foreign sounds, no cut-off start or ending, correct pronunciation.
+Output one line per clip only, format: N | OK or BAD | short reason (avoid the characters equals, ampersand, question mark).
+
+1 | 0:00 | Yasser sagte:
+2 | 0:03 | Yasser sagte:
+3 | 0:06 | Yasser sagte:
+4 | 0:09 | Yasser sagte:
+5 | 0:12 | „Das erinnert mich an Hala und ihre beiden Schwestern.“
+6 | 0:18 | „Das erinnert mich an Hala und ihre beiden Schwestern.“
+7 | 0:26 | „Das erinnert mich an Hala und ihre beiden Schwestern.“
+8 | 0:32 | Walaa sagte:
+9 | 0:35 | Walaa sagte:
+10 | 0:38 | Walaa sagte:
+11 | 0:41 | Walaa sagte:
+12 | 0:44 | „Sie gehört Walaa.“
+13 | 0:48 | „Sie gehört Walaa.“
+14 | 0:51 | „Sie gehört Walaa.“
+15 | 0:55 | „Sie gehört Walaa.“
+16 | 0:59 | Hala sagte:
+17 | 1:02 | Hala sagte:
+18 | 1:06 | Hala sagte:
+19 | 1:09 | Hala sagte:
+20 | 1:12 | Walaa fragte:
+21 | 1:15 | Walaa fragte:
+22 | 1:18 | Walaa fragte:
+23 | 1:21 | Walaa fragte:
+24 | 1:25 | Hala erklärte:
+25 | 1:28 | Hala erklärte:
+26 | 1:32 | Hala erklärte:
+27 | 1:35 | Walaa erwiderte:
+28 | 1:39 | Walaa erwiderte:
+29 | 1:42 | Walaa erwiderte:
+30 | 1:45 | Walaa erwiderte:
+31 | 1:49 | „Wann hat dieser Diebstahl stattgefunden?“
+32 | 1:53 | „Wann hat dieser Diebstahl stattgefunden?“
+33 | 1:57 | „Wann hat dieser Diebstahl stattgefunden?“
+34 | 2:02 | „Gestern.“
+35 | 2:04 | „Gestern.“
+36 | 2:08 | „Gestern.“
+37 | 2:11 | „Gestern.“
+38 | 2:14 | „Verdächtigst du eine bestimmte Person, das Kästchen gestohlen zu haben?“
+39 | 2:23 | „Verdächtigst du eine bestimmte Person, das Kästchen gestohlen zu haben?“
+40 | 2:29 | „Verdächtigst du eine bestimmte Person, das Kästchen gestohlen zu haben?“
+41 | 2:38 | „Verdächtigst du eine bestimmte Person, das Kästchen gestohlen zu haben?“
+42 | 2:44 | Gaber sagte:
+43 | 2:47 | Gaber sagte:
+44 | 2:50 | Gaber sagte:
+45 | 2:53 | Gaber sagte:
