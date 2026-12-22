@@ -1,0 +1,62 @@
+You are a strict French audiobook proofreader. The attached audio contains numbered clips separated by 2 seconds of silence. For each clip below (number | approx start time | expected text), decide whether the clip says EXACTLY the expected text once: no missing words, no extra words before or after, no repeated phrases, no garbled or foreign sounds, no cut-off start or ending, correct pronunciation.
+Output one line per clip only, format: N | OK or BAD | short reason (avoid the characters equals, ampersand, question mark).
+
+1 | 0:00 | Hala sourit et dit :
+2 | 0:04 | Hala sourit et dit :
+3 | 0:07 | Hala sourit et dit :
+4 | 0:11 | Et elle a commencé à la raconter :
+5 | 0:15 | Et elle a commencé à la raconter :
+6 | 0:19 | Et elle a commencé à la raconter :
+7 | 0:23 | « J'avais un coffret contenant quelques dinars d'or et un bracelet en or ayant appartenu à ma défunte épouse, que Dieu lui fasse miséricorde, et le coffret a été volé avec tout ce qu'il contenait. »
+8 | 0:38 | « J'avais un coffret contenant quelques dinars d'or et un bracelet en or ayant appartenu à ma défunte épouse, que Dieu lui fasse miséricorde, et le coffret a été volé avec tout ce qu'il contenait. »
+9 | 0:52 | « J'avais un coffret contenant quelques dinars d'or et un bracelet en or ayant appartenu à ma défunte épouse, que Dieu lui fasse miséricorde, et le coffret a été volé avec tout ce qu'il contenait. »
+10 | 1:05 | « Quand ce vol a-t-il eu lieu ? »
+11 | 1:09 | « Quand ce vol a-t-il eu lieu ? »
+12 | 1:13 | « Quand ce vol a-t-il eu lieu ? »
+13 | 1:18 | Gaber répondit :
+14 | 1:22 | Gaber répondit :
+15 | 1:25 | Gaber répondit :
+16 | 1:28 | « Hier. »
+17 | 1:32 | « Hier. »
+18 | 1:35 | Le juge dit :
+19 | 1:38 | Le juge dit :
+20 | 1:41 | Le juge dit :
+21 | 1:44 | « C'est un petit coffret en bois, de couleur bleue, orné de motifs de couleur dorée. »
+22 | 1:52 | « C'est un petit coffret en bois, de couleur bleue, orné de motifs de couleur dorée. »
+23 | 2:00 | « C'est un petit coffret en bois, de couleur bleue, orné de motifs de couleur dorée. »
+24 | 2:11 | Le juge demanda :
+25 | 2:15 | Le juge demanda :
+26 | 2:18 | Le juge demanda :
+27 | 2:21 | « Soupçonnes-tu quelqu'un en particulier d'avoir volé le coffret ? »
+28 | 2:31 | « Soupçonnes-tu quelqu'un en particulier d'avoir volé le coffret ? »
+29 | 2:37 | « Soupçonnes-tu quelqu'un en particulier d'avoir volé le coffret ? »
+30 | 2:46 | « Oui, je soupçonne deux personnes : l'une est mon voisin Rashid ibn Farid, et l'autre est... »
+31 | 2:54 | « Oui, je soupçonne deux personnes : l'une est mon voisin Rashid ibn Farid, et l'autre est... »
+32 | 3:03 | « Oui, je soupçonne deux personnes : l'une est mon voisin Rashid ibn Farid, et l'autre est... »
+33 | 3:11 | « Qui est-ce ? Parle et n'aie pas peur. »
+34 | 3:17 | « Qui est-ce ? Parle et n'aie pas peur. »
+35 | 3:22 | « Qui est-ce ? Parle et n'aie pas peur. »
+36 | 3:26 | « L'autre personne est Kamel ibn Ma'moun. »
+37 | 3:31 | « L'autre personne est Kamel ibn Ma'moun. »
+38 | 3:37 | « L'autre personne est Kamel ibn Ma'moun. »
+39 | 3:41 | « Comment oses-tu accuser Maître Kamel ibn Ma'moun ?! Ne sais-tu pas qu'il est le propre frère du juge ?! »
+40 | 3:54 | « Comment oses-tu accuser Maître Kamel ibn Ma'moun ?! Ne sais-tu pas qu'il est le propre frère du juge ?! »
+41 | 4:03 | « Comment oses-tu accuser Maître Kamel ibn Ma'moun ?! Ne sais-tu pas qu'il est le propre frère du juge ?! »
+42 | 4:11 | « Laisse-le dire ce qu'il veut. Il a tout à fait le droit de soupçonner mon frère — en vérité, il a même le droit de me soupçonner moi, tant qu'il existe une raison à ce soupçon. »
+43 | 4:24 | « Laisse-le dire ce qu'il veut. Il a tout à fait le droit de soupçonner mon frère — en vérité, il a même le droit de me soupçonner moi, tant qu'il existe une raison à ce soupçon. »
+44 | 4:38 | « Laisse-le dire ce qu'il veut. Il a tout à fait le droit de soupçonner mon frère — en vérité, il a même le droit de me soupçonner moi, tant qu'il existe une raison à ce soupçon. »
+45 | 4:49 | « Et pourquoi soupçonnes-tu ces deux hommes en particulier ? »
+46 | 4:56 | « Et pourquoi soupçonnes-tu ces deux hommes en particulier ? »
+47 | 5:01 | « Et pourquoi soupçonnes-tu ces deux hommes en particulier ? »
+48 | 5:09 | Gaber répondit :
+49 | 5:13 | Gaber répondit :
+50 | 5:16 | Gaber répondit :
+51 | 5:20 | « Très bien, j'ai pris note de ta plainte. Tu peux partir maintenant, et je te convoquerai plus tard, si Dieu le veut. »
+52 | 5:29 | « Très bien, j'ai pris note de ta plainte. Tu peux partir maintenant, et je te convoquerai plus tard, si Dieu le veut. »
+53 | 5:38 | « Très bien, j'ai pris note de ta plainte. Tu peux partir maintenant, et je te convoquerai plus tard, si Dieu le veut. »
+54 | 5:46 | « J'aimerais beaucoup acheter un joli coffret pour que ma femme y range ses bijoux. Je voudrais qu'il soit élégant et beau — disons jaune ou bleu — et idéalement décoré de quelques gravures. »
+55 | 6:02 | « J'aimerais beaucoup acheter un joli coffret pour que ma femme y range ses bijoux. Je voudrais qu'il soit élégant et beau — disons jaune ou bleu — et idéalement décoré de quelques gravures. »
+56 | 6:18 | « J'aimerais beaucoup acheter un joli coffret pour que ma femme y range ses bijoux. Je voudrais qu'il soit élégant et beau — disons jaune ou bleu — et idéalement décoré de quelques gravures. »
+57 | 6:31 | « Si je trouvais un coffret pareil, cela ne me dérangerait pas de payer dix dinars d'or pour l'acheter à son propriétaire. »
+58 | 6:45 | « Si je trouvais un coffret pareil, cela ne me dérangerait pas de payer dix dinars d'or pour l'acheter à son propriétaire. »
+59 | 6:56 | « Si je trouvais un coffret pareil, cela ne me dérangerait pas de payer dix dinars d'or pour l'acheter à son propriétaire. »
