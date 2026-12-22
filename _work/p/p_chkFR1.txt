@@ -1,0 +1,48 @@
+You are a strict French audiobook proofreader. The attached audio contains numbered clips separated by 2 seconds of silence. For each clip below (number | approx start time | expected text), decide whether the clip says EXACTLY the expected text once: no missing words, no extra words before or after, no repeated phrases, no garbled or foreign sounds, no cut-off start or ending, correct pronunciation.
+Output one line per clip only, format: N | OK or BAD | short reason (avoid the characters equals, ampersand, question mark).
+
+1 | 0:00 | « Qu'est-ce que tu nous demandes là ?! Tu veux que nous trahissions Hadj Mahfouz ? Nous ne sommes ni des traîtres ni des vauriens, quel que soit notre besoin d'argent ! »
+2 | 0:11 | « Qu'est-ce que tu nous demandes là ?! Tu veux que nous trahissions Hadj Mahfouz ? Nous ne sommes ni des traîtres ni des vauriens, quel que soit notre besoin d'argent ! »
+3 | 0:22 | « Qu'est-ce que tu nous demandes là ?! Tu veux que nous trahissions Hadj Mahfouz ? Nous ne sommes ni des traîtres ni des vauriens, quel que soit notre besoin d'argent ! »
+4 | 0:31 | « Pourquoi m'as-tu trahi, Bahaa ? Je te faisais confiance et je te considérais comme mon propre fils. »
+5 | 0:40 | « Pourquoi m'as-tu trahi, Bahaa ? Je te faisais confiance et je te considérais comme mon propre fils. »
+6 | 0:48 | « Pourquoi m'as-tu trahi, Bahaa ? Je te faisais confiance et je te considérais comme mon propre fils. »
+7 | 0:58 | Bahaa répondit :
+8 | 1:01 | Bahaa répondit :
+9 | 1:04 | Bahaa répondit :
+10 | 1:08 | « Aucune excuse ne justifie la trahison. Tu aurais pu me demander l'argent dont ta mère avait besoin, ou l'emprunter à quelqu'un d'autre. Au lieu de cela, tu as pris la trahison à la légère et obtenu de l'argent par une voie interdite. »
+11 | 1:25 | « Aucune excuse ne justifie la trahison. Tu aurais pu me demander l'argent dont ta mère avait besoin, ou l'emprunter à quelqu'un d'autre. Au lieu de cela, tu as pris la trahison à la légère et obtenu de l'argent par une voie interdite. »
+12 | 1:43 | « Aucune excuse ne justifie la trahison. Tu aurais pu me demander l'argent dont ta mère avait besoin, ou l'emprunter à quelqu'un d'autre. Au lieu de cela, tu as pris la trahison à la légère et obtenu de l'argent par une voie interdite. »
+13 | 1:57 | Bahaa resta dans sa cellule, rongé par un amer remords pour la trahison qui l'avait mené derrière les barreaux.
+14 | 2:07 | Bahaa resta dans sa cellule, rongé par un amer remords pour la trahison qui l'avait mené derrière les barreaux.
+15 | 2:16 | Bahaa resta dans sa cellule, rongé par un amer remords pour la trahison qui l'avait mené derrière les barreaux.
+16 | 2:23 | Histoire 8 : Samir et la grande conférence.
+17 | 2:29 | Histoire 8 : Samir et la grande conférence.
+18 | 2:35 | Histoire 8 : Samir et la grande conférence.
+19 | 2:39 | « Veux-tu entendre l'histoire de Samir ? »
+20 | 2:44 | « Veux-tu entendre l'histoire de Samir ? »
+21 | 2:48 | « Veux-tu entendre l'histoire de Samir ? »
+22 | 2:53 | Et elle a commencé :
+23 | 2:56 | Et elle a commencé :
+24 | 2:59 | Et elle a commencé :
+25 | 3:03 | « Je ne comprends pas pourquoi le réveil est tombé en panne aujourd'hui précisément ! »
+26 | 3:13 | « Je ne comprends pas pourquoi le réveil est tombé en panne aujourd'hui précisément ! »
+27 | 3:23 | « Je ne comprends pas pourquoi le réveil est tombé en panne aujourd'hui précisément ! »
+28 | 3:30 | « Ne te mets pas en colère — dis simplement Alhamdulillah. »
+29 | 3:36 | « Ne te mets pas en colère — dis simplement Alhamdulillah. »
+30 | 3:42 | « Ne te mets pas en colère — dis simplement Alhamdulillah. »
+31 | 3:47 | « Comment vais-je assister à la conférence avec ces vêtements sales ?! »
+32 | 3:57 | « Comment vais-je assister à la conférence avec ces vêtements sales ?! »
+33 | 4:02 | « Comment vais-je assister à la conférence avec ces vêtements sales ?! »
+34 | 4:08 | « Le cheval respire encore, mais il a l'air complètement épuisé. »
+35 | 4:14 | « Le cheval respire encore, mais il a l'air complètement épuisé. »
+36 | 4:21 | « Le cheval respire encore, mais il a l'air complètement épuisé. »
+37 | 4:27 | « Le plus important est de sauver cette pauvre bête qui était sur le point de mourir. »
+38 | 4:36 | « Le plus important est de sauver cette pauvre bête qui était sur le point de mourir. »
+39 | 4:44 | « Le plus important est de sauver cette pauvre bête qui était sur le point de mourir. »
+40 | 4:55 | « Combien vaut ce cheval, Papa ? »
+41 | 5:00 | « Combien vaut ce cheval, Papa ? »
+42 | 5:03 | « Combien vaut ce cheval, Papa ? »
+43 | 5:07 | Son père répondit :
+44 | 5:11 | Son père répondit :
+45 | 5:14 | Son père répondit :
