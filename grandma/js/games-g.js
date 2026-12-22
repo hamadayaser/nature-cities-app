@@ -43,7 +43,7 @@
   A.GAMES.whosaid = {
     rounds: 8, init() { wSet = A.pick(G.WHO, 8); }, dispose: stopSnd,
     round(r, api) {
-      const w = wSet[r]; const seg = A.lang === 'ar' ? w.ar : A.lang === 'de' ? w.de : null;
+      const w = wSet[r]; const seg = A.lang === 'ar' ? w.ar : A.lang === 'de' ? w.de : A.lang === 'en' ? w.en : null;
       const sc = scene(api, mid(w.n));
       const same = [...new Set(G.WHO.filter((x) => x.n === w.n && x.s !== w.s).map((x) => x.s))];
       const other = [...new Set(G.WHO.filter((x) => x.n !== w.n).map((x) => x.s))];

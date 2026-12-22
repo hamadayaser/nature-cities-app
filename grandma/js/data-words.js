@@ -34,7 +34,7 @@ window.WORDS = [
   ["swimming", 6, "c05_21", "السِّبَاحَة", "swimming", "la natation", "das Schwimmen"],
   ["running", 6, "c05_22", "الجَرْي", "running", "la course", "das Laufen"],
   ["toys", 7, "c06_10", "الأَلْعَاب", "the toys", "les jouets", "die Spielsachen"],
-  ["teddy", 7, "c06_40", "الدُّبُّ", "the teddy bear", "l’ours en peluche", "der Teddybär"],
+  ["teddy", 7, "c06_40", "الدُّبّ", "the teddy bear", "l’ours en peluche", "der Teddybär"],
   ["toothbrush", 7, "c06_34", "فُرْشَاةُ الأَسْنَان", "the toothbrush", "la brosse à dents", "die Zahnbürste"],
   ["socks", 7, "c06_32", "الجَوَارِب", "the socks", "les chaussettes", "die Socken"],
   ["schoolbag", 7, "c06_43", "الحَقِيبَةُ المَدْرَسِيَّة", "the school bag", "le cartable", "der Schulranzen"],
