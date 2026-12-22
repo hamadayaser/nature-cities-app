@@ -1,0 +1,66 @@
+You are a strict English (native American accent) audio proofreader for a children's audiobook. Listen to the attached audio VERY carefully from start to end. Below is the exact reference text, numbered by line. The audio should read each line exactly, in order, with natural native pronunciation. Different lines are voiced by different characters.
+
+Report EVERY problem you hear, including:
+1. Any word, phrase or line that is repeated by mistake (very important: short lines sometimes get repeated 2-3 times).
+2. Skipped, swallowed or extra words; words not in the text.
+3. Mispronounced words, wrong names, foreign/Arabic accent on a word, gibberish syllables.
+4. Stuttering, false starts, glitches, strange noises.
+5. A line that is clearly voiced in the wrong mood (e.g. laughing on a sad line).
+
+Output ONLY a list, one problem per row, in this exact format, sorted by time:
+mm:ss | line number | severity (HIGH or LOW) | what was heard | what is wrong (short, in English)
+If you hear no problems at all, write exactly: NO PROBLEMS
+Do not invent problems; only report what you actually hear. Timestamps must be accurate to the second.
+
+Reference text:
+0. Story 1: The Sea and the River.
+1. I went upstairs to my grandmother's apartment with my textbook and notebook to do my homework beside her, so that we could keep each other company. When Grandma saw me writing a comparison between rivers and seas for my geography assignment, she said after I finished,
+2. "What you wrote reminded me of the story of the sea and the river."
+3. I looked at her and asked, "Grandma, will you tell me this story?" She replied,
+4. "Of course, Aya,"
+5. and began to tell it:
+6. The river's waters flowed gently and calmly, while the waves of the sea leaped and crashed rapidly until they struck the shore, then receded with the ebbing tide, only to rush back onto the shore with force once more. The river looked at the sea and said arrogantly,
+7. "I am better than you, O Sea."
+8. Surprised, the sea asked,
+9. "Why?"
+10. The river replied,
+11. "Look at my calm waters that allow boats and ships to sail safely across my surface without worrying that they might sink. As for you, your towering waves frighten ships—and sometimes even sink them."
+12. The sea felt deeply upset, yet it could not find a reply. The river went on,
+13. "I am also better than you because my water is fresh; animals and humans drink from it, and crops are irrigated by it. As for you, your salty water is neither fit for drinking nor for watering crops."
+14. The sea's distress grew even deeper, but it still did not know what to say. When the sun rose above the sea, she found it looking sad and asked,
+15. "What makes you so sad, O beautiful sea?"
+16. The sea answered,
+17. "I am not beautiful. I wish I were not a sea at all."
+18. The sun asked,
+19. "How can you say such a thing?"
+20. The sea replied,
+21. "I wish I could become a river so that my water would be fresh for everyone to drink, and my waves would be calm and never sink ships."
+22. Then it added in deep sorrow,
+23. "The river is far better than I am."
+24. The sun objected,
+25. "The river is not better than you at all, and I will prove it to you."
+26. The sun called over a starfish, along with some sharks, octopuses, and dolphins, and asked them all,
+27. "Which do you prefer: living in salty water like the sea, or in the fresh water of the river?"
+28. The starfish said,
+29. "I can only live in salty water."
+30. The shark said,
+31. "I love living in salt water. I'm one of more than 450 kinds of sharks. Most of us can't live in river water for long."
+32. The octopuses and dolphins likewise preferred salty water. Hearing their words, the sea began to feel a little happier and more self-confident. The sun said,
+33. "Do you see, O Sea, how much these creatures love you? And many other creatures prefer your beautiful salty waters to life in the river."
+34. The sea smiled and kept listening as the sun continued,
+35. "Do you know that humans love your salty water too?"
+36. The sea asked in surprise,
+37. "Why? They don't even drink it!"
+38. The sun answered,
+39. "They extract something wonderful from it: salt. They cannot enjoy their food without adding salt to it."
+40. The sea's smile grew wider and its confidence increased, but then a shadow of worry returned as it remembered that its waves sometimes sank ships. It told the sun about this, and the sun said,
+41. "Your waves are very often calm and carry ships safely to shore. If your waves rise high at certain times, that is not in your hands—God alone controls the strength of your waves and the speed of the winds blowing against the ships. Before humans set sail, they must watch the strength and height of your waves so they do not sail during dangerous weather."
+42. The sea seemed convinced by the sun's words, and then asked,
+43. "But do the river's waters stay calm all the time?"
+44. The sun replied,
+45. "No! Sometimes its waters rise and cause floods that submerge the houses and buildings around it. That is why people build dams to protect themselves from the river's floods."
+46. Days passed and summer arrived. The sea opened its arms wide to welcome vacationers who came to enjoy swimming in it. It watched children swimming near its shore and playing joyfully among its waves. The sea's heart filled with happiness, feeling that it was a source of joy for those lovely little ones. It remembered that children could not swim in the deep waters of the river, and recalled everything the sun had told it. It no longer wished to be a river; instead, it became proud of being a sea.
+47. I asked my grandmother, "Why did the sea become proud of itself?" Grandma replied,
+48. "Because it understood that each of us has qualities that differ from others, and our differences can be beneficial. The sea's saltiness has great importance, just as the river's freshness is important. Likewise, each of us has strengths and flaws. If a person's flaws are caused by their own actions, they should try to correct them to become better. But if they have no control over those traits—or what they think are flaws—they should never feel ashamed of them;
+49. rather, they should love themselves and have full confidence in who they are."
+50. I said to my grandmother, "That's true! And not every difference between a person and others is a flaw, so no one should ever feel inferior to anyone else."
