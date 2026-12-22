@@ -1,0 +1,49 @@
+You are a strict French audiobook proofreader. The attached audio contains numbered clips separated by 2 seconds of silence. For each clip below (number | approx start time | expected text), decide whether the clip says EXACTLY the expected text once: no missing words, no extra words before or after, no repeated phrases, no garbled or foreign sounds, no cut-off start or ending, correct pronunciation.
+Output one line per clip only, format: N | OK or BAD | short reason (avoid the characters equals, ampersand, question mark).
+
+1 | 0:00 | « Comme tu m'as rendu heureux par ta visite, mon fils ! Tu as renoué un lien familial qui était rompu depuis des années. »
+2 | 0:13 | « Comme tu m'as rendu heureux par ta visite, mon fils ! Tu as renoué un lien familial qui était rompu depuis des années. »
+3 | 0:22 | « Comme tu m'as rendu heureux par ta visite, mon fils ! Tu as renoué un lien familial qui était rompu depuis des années. »
+4 | 0:35 | « Ce sont quelques graines ; prends-les et plante-les. »
+5 | 0:42 | « Ce sont quelques graines ; prends-les et plante-les. »
+6 | 0:47 | « Ce sont quelques graines ; prends-les et plante-les. »
+7 | 0:54 | « Non. »
+8 | 0:56 | « Non. »
+9 | 1:00 | « C'est plutôt toi qui as arrosé la plante en restant proche de ta famille, en rendant visite à tes proches et en les traitant avec bonté. Que Dieu bénisse ton or et t'accorde la récompense de ceux qui entretiennent les liens de parenté — une récompense bien plus précieuse que l'or. »
+10 | 1:23 | « C'est plutôt toi qui as arrosé la plante en restant proche de ta famille, en rendant visite à tes proches et en les traitant avec bonté. Que Dieu bénisse ton or et t'accorde la récompense de ceux qui entretiennent les liens de parenté — une récompense bien plus précieuse que l'or. »
+11 | 1:46 | « C'est plutôt toi qui as arrosé la plante en restant proche de ta famille, en rendant visite à tes proches et en les traitant avec bonté. Que Dieu bénisse ton or et t'accorde la récompense de ceux qui entretiennent les liens de parenté — une récompense bien plus précieuse que l'or. »
+12 | 2:05 | « Oui. »
+13 | 2:09 | « Oui. »
+14 | 2:12 | « Allons, emmenons-le chez le dirigeant ! »
+15 | 2:18 | « Allons, emmenons-le chez le dirigeant ! »
+16 | 2:22 | « Allons, emmenons-le chez le dirigeant ! »
+17 | 2:27 | « Cet homme vient de la planète Uranus — arrêtez-le ! »
+18 | 2:34 | « Cet homme vient de la planète Uranus — arrêtez-le ! »
+19 | 2:39 | « Cet homme vient de la planète Uranus — arrêtez-le ! »
+20 | 2:45 | Farid demanda :
+21 | 2:49 | Farid demanda :
+22 | 2:53 | Farid demanda :
+23 | 2:57 | « Qui es-tu ? »
+24 | 3:01 | « Qui es-tu ? »
+25 | 3:05 | « Entre, ma fille. »
+26 | 3:08 | « Entre, ma fille. »
+27 | 3:13 | « Qui est cette jeune fille ? »
+28 | 3:18 | « Pauvre fille, je dois l'aider. »
+29 | 3:22 | « Pauvre fille, je dois l'aider. »
+30 | 3:27 | « Pauvre fille, je dois l'aider. »
+31 | 3:31 | « Pauvre petite — elle s'imagine vraiment qu'elle est la fille du roi. »
+32 | 3:39 | « Pauvre petite — elle s'imagine vraiment qu'elle est la fille du roi. »
+33 | 3:46 | « Pauvre petite — elle s'imagine vraiment qu'elle est la fille du roi. »
+34 | 3:55 | « Ta maman est-elle avec lui ? »
+35 | 3:59 | « Ta maman est-elle avec lui ? »
+36 | 4:03 | « Ta maman est-elle avec lui ? »
+37 | 4:07 | « Où est mon frère ? »
+38 | 4:11 | « Où est mon frère ? »
+39 | 4:15 | « Où est mon frère ? »
+40 | 4:19 | « Que s'est-il passé ? »
+41 | 4:23 | « Que s'est-il passé ? »
+42 | 4:28 | « Que s'est-il passé ? »
+43 | 4:33 | « Alors qu'as-tu fait ? »
+44 | 4:38 | « Alors qu'as-tu fait ? »
+45 | 4:44 | « Et que s'est-il passé ensuite ? »
+46 | 4:48 | « Et que s'est-il passé ensuite ? »
