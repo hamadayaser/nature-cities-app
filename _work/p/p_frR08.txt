@@ -1,0 +1,45 @@
+You are a strict French (native Parisian accent) audio proofreader for a children's audiobook. Listen to the attached audio VERY carefully from start to end. Below is the exact reference text, numbered by line. The audio should read each line exactly, in order, with natural native pronunciation. Different lines are voiced by different characters.
+
+Report EVERY problem you hear, including:
+1. Any word, phrase or line that is repeated by mistake (very important: short lines sometimes get repeated 2-3 times).
+2. Skipped, swallowed or extra words; words not in the text.
+3. Mispronounced words, wrong names, foreign/Arabic accent on a word, gibberish syllables.
+4. Stuttering, false starts, glitches, strange noises.
+5. A line that is clearly voiced in the wrong mood (e.g. laughing on a sad line).
+
+Output ONLY a list, one problem per row, in this exact format, sorted by time:
+mm:ss | line number | severity (HIGH or LOW) | what was heard | what is wrong (short, in English)
+If you hear no problems at all, write exactly: NO PROBLEMS
+Do not invent problems; only report what you actually hear. Timestamps must be accurate to the second.
+
+Reference text:
+0. Histoire 8 : Samir et la grande conférence.
+1. J'ai attrapé froid et j'ai eu une forte fièvre. Je suis restée malade pendant deux jours, manquant l'école — et c'est juste à ce moment-là qu'est arrivé le jour de la sortie scolaire à laquelle je m'étais inscrite. Bien sûr, je n'ai pas pu y aller. J'étais terriblement triste et je pleurais assise sur mon lit. Puis Grand-mère est entrée dans ma chambre pour prendre de mes nouvelles et m'a demandé :
+2. « Pourquoi pleures-tu ? »
+3. Je lui ai dit : « J'ai raté la sortie scolaire aujourd'hui — celle que j'attendais depuis deux semaines ! » Grand-mère m'a tapoté l'épaule et a dit :
+4. « Ne sois pas triste. Dieu en a décidé ainsi, et ce qu'Il veut s'accomplit. Tu viens de me rappeler Samir. »
+5. J'ai commencé à essuyer mes larmes et j'ai regardé Grand-mère attentivement. Elle a demandé :
+6. « Veux-tu entendre l'histoire de Samir ? »
+7. J'ai hoché la tête, et Grand-mère a dit :
+8. « Écoute donc, Aya »
+9. Et elle a commencé :
+10. Samir travaillait dans une société d'investissement. Son entreprise l'avait chargé d'assister à une conférence importante dans un autre gouvernorat que celui où il habitait. Samir attendait avec impatience le jour de la conférence, car il devait recevoir une généreuse prime pour sa participation. La veille de la conférence, Samir se coucha tôt et régla son réveil sur cinq heures du matin afin de ne pas manquer le train dans lequel il avait réservé une place — le train à destination du gouvernorat où devait se tenir la conférence.
+11. Samir s'endormit. Le matin, il ouvrit les yeux et regarda son réveil, pour découvrir que celui-ci s'était arrêté à deux heures — raison pour laquelle il n'avait pas sonné à l'heure prévue. Samir bondit hors du lit et vérifia une autre horloge : il était déjà cinq heures et demie du matin ! Réalisant qu'il avait une demi-heure de retard, il fit sa prière et s'habilla en toute hâte. Lorsque sa femme se réveilla, il lui raconta ce qui s'était passé et se plaignit :
+12. « Je ne comprends pas pourquoi le réveil est tombé en panne aujourd'hui précisément ! »
+13. Sa femme lui dit :
+14. « Ne te fâche pas — dis simplement Alhamdulillah (louange à Dieu). »
+15. Samir sortit de chez lui en courant et attendit le bus qui devait l'emmener à la gare. Soudain, il se mit à pleuvoir, et un épais brouillard s'installa, réduisant la visibilité et ralentissant toute la circulation. Après une longue attente, le bus finit par arriver. Samir monta à bord, et tandis que le bus avançait péniblement, sa colère grandissait à chaque instant ; en jetant un œil à sa montre, il comprit qu'il avait beaucoup de retard pour son train.
+16. Sa femme l'appela pour prendre de ses nouvelles. Il lui parla de la pluie et du retard qu'elle avait causé, et elle lui dit :
+17. « Ne te mets pas en colère — dis simplement Alhamdulillah. »
+18. Samir fut surpris par son calme, mais il répondit :
+19. « Alhamdulillah, quoi qu'il arrive. »
+20. Finalement, le bus arriva près de la gare. En descendant, Samir glissa sur le sol mouillé ; il tomba et ses vêtements furent éclaboussés de boue. Il se releva, bouillant presque de colère, en marmonnant :
+21. « Comment vais-je assister à la conférence avec ces vêtements sales ?! »
+22. Il se précipita dans la gare et se renseigna sur son train, pour apprendre qu'il était parti dix minutes plus tôt. Il se renseigna sur un autre train pour le même gouvernorat, mais on lui dit que le suivant ne partirait que le soir — alors que la conférence serait déjà terminée. Samir se sentit anéanti. Il avait raté son train, raté la conférence et raté sa prime. Il rentra chez lui rempli de frustration et de regret. Quand sa femme le vit dans cet état, elle lui dit doucement :
+23. « Ne sois pas triste. Dieu en a décidé ainsi, et ce qu'Il veut s'accomplit. Dis Alhamdulillah. »
+24. Une heure plus tard, alors que Samir était assis devant la télévision, il vit un flash d'information annonçant la collision de deux trains qui avait fait un grand nombre de blessés parmi les passagers. D'après les détails du reportage, il apprit que l'un des deux trains accidentés était précisément celui qu'il avait raté ! Aussitôt, il remercia Dieu du fond du cœur : il avait raté le train et Dieu l'avait sauvé de ce terrible accident.
+25. J'ai dit à ma grand-mère : « C'est comme si tout ce qui était arrivé à Samir avait eu pour but de le sauver ! » Grand-mère a répondu :
+26. « Le réveil est tombé en panne — et c'était par décret de Dieu. Il a plu et cela a retardé le bus — et c'était par décret de Dieu. Puis Samir a raté le train — et c'était aussi par décret de Dieu. Samir s'est mis en colère parce qu'il ne savait pas ce qui se serait passé s'il avait pris ce train, alors que Dieu sait tout. Rater ce train était en réalité ce qu'il y avait de meilleur pour lui, même s'il ne le savait pas. »
+27. J'ai dit à ma grand-mère : « Vraiment, tout ce que Dieu décrète pour nous est un bien, même si nous ne nous en rendons pas compte sur le moment. Nous devons toujours accepter le décret de Dieu et Le louer. Alors je remercie Dieu de ne pas être allée à la sortie scolaire. » Juste à ce moment-là, ma mère a frappé à la porte et annoncé :
+28. « Bonne nouvelle ! La sortie scolaire a été reportée parce que le chauffeur du bus a dû s'absenter pour des raisons personnelles. »
+29. J'ai regardé ma grand-mère, nous avons échangé un sourire, et j'ai été envahie par la joie.
