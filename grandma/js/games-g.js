@@ -14,8 +14,8 @@
     { id: 'fix', ic: '🤭', img: 'c00_02', t: L4('صحّح للجدة', 'Correct Grandma', 'Corrige Grand-mère', 'Verbessere Oma'), d: L4('الجدة نسيت حاجة… قولها الصح', 'Grandma mixed something up — fix it', 'Grand-mère s’est trompée… corrige-la', 'Oma hat sich vertan – verbessere sie') },
     { id: 'order', ic: '🔢', img: 'c13_57', t: L4('رتّب الحكاية', 'Order the tale', 'Remets le conte en ordre', 'Ordne die Geschichte'), d: L4('رتّب الصور زي ما حصلت', 'Put the pictures in order', 'Remets les images dans l’ordre', 'Bring die Bilder in die richtige Reihenfolge') },
     { id: 'room', ic: '🧸', img: 'c06_54', t: L4('أوضة حسام', 'Hossam’s room', 'La chambre de Hossam', 'Hossams Zimmer'), d: L4('رجّع كل حاجة مكانها', 'Put everything in its place', 'Range chaque chose à sa place', 'Räum alles an seinen Platz') },
-    { id: 'detective', ic: '🔍', img: 'c20_20', t: L4('محقق المشهد', 'Scene detective', 'Détective des images', 'Bild-Detektiv'), d: L4('الجزء ده من أنهي صورة؟', 'Which picture is this piece from?', 'De quelle image vient ce morceau ?', 'Zu welchem Bild gehört dieser Teil?') },
-    { id: 'judge', ic: '⚖️', img: 'c20_25', t: L4('صناديق القاضي فاضل', 'Judge Fadel’s boxes', 'Les coffres du juge Fadel', 'Richter Fadels Kästchen'), d: L4('اقرا الأدلة ولاقي الذهب', 'Read the clues and find the gold', 'Lis les indices et trouve l’or', 'Lies die Hinweise und finde das Gold') },
+    { id: 'detective', ic: '🔍', img: 'c20_20', t: L4('محقق المشهد', 'Scene detective', 'Détective des images', 'Bild-Detektiv'), d: L4('التفصيلة دي من أنهي صورة؟', 'Which picture is this detail from?', 'De quelle image vient ce détail ?', 'Zu welchem Bild gehört dieses Detail?') },
+    { id: 'judge', ic: '⚖️', img: 'c20_22', t: L4('مين سرق الصندوق؟', 'Who stole the box?', 'Qui a volé le coffre ?', 'Wer stahl das Kästchen?'), d: L4('اسمع الشهود واكشف الحرامي', 'Hear the witnesses, find the thief', 'Écoute les témoins et trouve le voleur', 'Hör die Zeugen an und finde den Dieb') },
     { id: 'act', ic: '🤔', img: 'c19_06', t: L4('إنت هتعمل إيه؟', 'What would you do?', 'Que ferais-tu ?', 'Was würdest du tun?'), d: L4('اختار التصرف الصح', 'Choose the right thing to do', 'Choisis la bonne action', 'Wähle das Richtige') },
     { id: 'diff', ic: '👀', img: 'c06_10', t: L4('الفروق', 'Spot the difference', 'Les différences', 'Finde die Unterschiede'), d: L4('لاقي الفروق بين الصورتين', 'Find the differences', 'Trouve les différences', 'Finde die Unterschiede') },
     { id: 'big', ic: '🏆', img: 'c00_05', t: L4('التحدي الكبير', 'The big challenge', 'Le grand défi', 'Die große Herausforderung'), d: L4('أسئلة من كل الحكايات', 'Questions from all the tales', 'Des questions sur tous les contes', 'Fragen zu allen Geschichten') },
@@ -139,18 +139,19 @@
   };
 
   /* 6) محقق المشهد */
+  let dSet;
   A.GAMES.detective = {
-    rounds: 8,
+    rounds: 8, init() { dSet = draw('det', G.DET, 8); },
     round(r, api) {
-      const n = 1 + Math.floor(Math.random() * 20), L = IM(n).map((x) => x[0]);
-      const pool = A.pick(L.slice(2, -3), 3); const ans = pool[0];
-      const px = 15 + Math.random() * 70, py = 20 + Math.random() * 60;
-      api.body.append(A.qbox(`🔍 ${say(L4('الجزء ده من أنهي صورة؟', 'Which picture is this piece from?', 'De quelle image vient ce morceau ?', 'Zu welchem Bild gehört dieser Teil?'))}`));
-      const lens = document.createElement('div');
-      lens.style.cssText = `width:clamp(130px,26vh,210px);aspect-ratio:1;border-radius:50%;border:8px solid #8a5426;box-shadow:0 0 0 4px var(--gold),var(--sh);background:url(${A.img(ans)}) ${px}% ${py}%/560% auto no-repeat;flex:none`;
-      const row = document.createElement('div'); row.style.cssText = 'display:flex;gap:18px;align-items:center;width:100%;max-width:1150px;justify-content:center;flex-wrap:wrap';
-      const grid = document.createElement('div'); grid.style.cssText = 'display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;flex:1;min-width:280px';
-      const ord = A.shuffle([0, 1, 2]);
+      const q = dSet[r], pool = q.slice(0, 4), ans = pool[0];
+      const z = 9.5 + r * .35, zy = z * 9 / 16; // التفصيلة بتصغر شوية كل سؤال
+      const pc = (c, k) => Math.max(0, Math.min(100, (c * k - .5) / (k - 1) * 100));
+      api.body.append(A.qbox(`🔍 ${say(L4('التفصيلة دي من أنهي صورة؟ دقّق كويس!', 'Which picture is this tiny detail from? Look closely!', 'De quelle image vient ce petit détail ? Regarde bien !', 'Zu welchem Bild gehört dieses kleine Detail? Schau genau!'))}`));
+      const lens = document.createElement('div'); lens.className = 'dlens';
+      lens.style.cssText = `width:clamp(110px,24vh,190px);aspect-ratio:1;border-radius:50%;box-sizing:border-box;border:8px solid #8a5426;box-shadow:0 0 0 4px var(--gold),var(--sh);background:url(${A.img(ans)}) ${pc(q[4], z)}% ${pc(q[5], zy)}%/${z * 100}% auto no-repeat;flex:none`;
+      const row = document.createElement('div'); row.style.cssText = 'display:flex;gap:22px;align-items:center;width:100%;max-width:1150px;justify-content:center';
+      const grid = document.createElement('div'); grid.style.cssText = 'display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;flex:0 1 min(780px,calc((100vh - 205px)*1.7));min-width:0';
+      const ord = A.shuffle([0, 1, 2, 3]);
       grid.innerHTML = ord.map((i) => `<button class="hcard" data-i="${i}" style="padding:0;overflow:hidden"><div class="im" style="aspect-ratio:16/9;background:url(${A.img(pool[i])}) center/cover"></div></button>`).join('');
       let locked = false;
       A.$$('.hcard', grid).forEach((b) => b.addEventListener('click', () => {
@@ -161,34 +162,95 @@
     },
   };
 
-  /* 7) صناديق القاضي فاضل — لغز منطق */
-  const COL = [
-    { k: 'red', c: '#d9473a', t: L4('الأحمر', 'red', 'rouge', 'rote') },
-    { k: 'blue', c: '#2f5fc4', t: L4('الأزرق', 'blue', 'bleu', 'blaue') },
-    { k: 'green', c: '#2f9b5b', t: L4('الأخضر', 'green', 'vert', 'grüne') },
+  /* 7) مين سرق الصندوق؟ — تحقيق القاضي فاضل: الشهود بيتكلموا، والطفل يستبعد الأبرياء ويتهم الحرامي */
+  const TUR = [
+    { c: '#c8402f', d: '#8f2417', y: L4('عِمّته حمرا', 'He wears a red turban', 'Il porte un turban rouge', 'Er trägt einen roten Turban'), n: L4('عِمّته مش حمرا', 'His turban is not red', 'Son turban n’est pas rouge', 'Sein Turban ist nicht rot') },
+    { c: '#2f6fc4', d: '#1c437d', y: L4('عِمّته زرقا', 'He wears a blue turban', 'Il porte un turban bleu', 'Er trägt einen blauen Turban'), n: L4('عِمّته مش زرقا', 'His turban is not blue', 'Son turban n’est pas bleu', 'Sein Turban ist nicht blau') },
+    { c: '#f4ead2', d: '#c3b48f', y: L4('عِمّته بيضا', 'He wears a white turban', 'Il porte un turban blanc', 'Er trägt einen weißen Turban'), n: L4('عِمّته مش بيضا', 'His turban is not white', 'Son turban n’est pas blanc', 'Sein Turban ist nicht weiß') },
   ];
-  const POS = [L4('اللي على الشمال', 'on the left', 'de gauche', 'links'), L4('اللي في النص', 'in the middle', 'du milieu', 'in der Mitte'), L4('اللي على اليمين', 'on the right', 'de droite', 'rechts')];
-  function clue(box, byPos) {
-    if (byPos) return T(L4(`الذهب مش في الصندوق ${T(POS[box.p])}`, `The gold is not in the box ${T(POS[box.p])}`, `L’or n’est pas dans le coffre ${T(POS[box.p])}`, `Das Gold ist nicht im Kästchen ${T(POS[box.p])}`));
-    return T(L4(`الذهب مش في الصندوق ${T(box.col.t)}`, `The gold is not in the ${T(box.col.t)} box`, `L’or n’est pas dans le coffre ${T(box.col.t)}`, `Das Gold ist nicht im ${T(box.col.t).replace(/e$/, 'en')} Kästchen`));
+  const ROB = [
+    { c: '#2f8a5f', d: '#1e5f41', y: L4('لابس جلابية خضرا', 'His robe is green', 'Sa robe est verte', 'Sein Gewand ist grün'), n: L4('جلابيته مش خضرا', 'His robe is not green', 'Sa robe n’est pas verte', 'Sein Gewand ist nicht grün') },
+    { c: '#7d4fa8', d: '#553274', y: L4('لابس جلابية بنفسجي', 'His robe is purple', 'Sa robe est violette', 'Sein Gewand ist lila'), n: L4('جلابيته مش بنفسجي', 'His robe is not purple', 'Sa robe n’est pas violette', 'Sein Gewand ist nicht lila') },
+    { c: '#e2a02f', d: '#a86f14', y: L4('لابس جلابية صفرا', 'His robe is yellow', 'Sa robe est jaune', 'Sein Gewand ist gelb'), n: L4('جلابيته مش صفرا', 'His robe is not yellow', 'Sa robe n’est pas jaune', 'Sein Gewand ist nicht gelb') },
+  ];
+  const BRD = [
+    { y: L4('مالوش دقن', 'He has no beard', 'Il n’a pas de barbe', 'Er hat keinen Bart') },
+    { y: L4('له دقن', 'He has a beard', 'Il a une barbe', 'Er hat einen Bart') },
+  ];
+  const ITM = [
+    { y: L4('كان شايل فانوس', 'He was carrying a lantern', 'Il portait une lanterne', 'Er trug eine Laterne'), n: L4('ماكانش شايل فانوس', 'He was not carrying a lantern', 'Il ne portait pas de lanterne', 'Er trug keine Laterne'), b: L4('كان واقف جنب واحد شايل فانوس', 'He stood right next to someone with a lantern', 'Il était juste à côté de quelqu’un avec une lanterne', 'Er stand direkt neben jemandem mit einer Laterne') },
+    { y: L4('كان شايل سَبَت', 'He was carrying a basket', 'Il portait un panier', 'Er trug einen Korb'), n: L4('ماكانش شايل سَبَت', 'He was not carrying a basket', 'Il ne portait pas de panier', 'Er trug keinen Korb'), b: L4('كان واقف جنب واحد شايل سَبَت', 'He stood right next to someone with a basket', 'Il était juste à côté de quelqu’un avec un panier', 'Er stand direkt neben jemandem mit einem Korb') },
+    { y: L4('كان شايل قُلّة', 'He was carrying a jug', 'Il portait une cruche', 'Er trug einen Krug'), n: L4('ماكانش شايل قُلّة', 'He was not carrying a jug', 'Il ne portait pas de cruche', 'Er trug keinen Krug'), b: L4('كان واقف جنب واحد شايل قُلّة', 'He stood right next to someone with a jug', 'Il était juste à côté de quelqu’un avec une cruche', 'Er stand direkt neben jemandem mit einem Krug') },
+  ];
+  const WIT = ['👳🏽‍♂️', '👵🏽', '👦🏽', '🧕🏽', '👴🏽'];
+  function man(s) {
+    const t = TUR[s.t], r = ROB[s.r], sk = ['#c98d5f', '#b5774a', '#d9a276'][s.k];
+    const it = [
+      '<path d="M78 82v-6" stroke="#6b4a1c" stroke-width="2.5"/><path d="M70 84h16l-2 5h-12z" fill="#b8862b"/><rect x="71" y="89" width="14" height="17" rx="2" fill="#ffe58a" stroke="#8a5f16" stroke-width="2.2"/><path d="M78 89v17M71 97h14" stroke="#8a5f16" stroke-width="1.6"/><path d="M69 106h18v4H69z" fill="#b8862b"/>',
+      '<path d="M67 92q11-20 22 0" fill="none" stroke="#7a4b1d" stroke-width="3"/><circle cx="73" cy="91" r="4" fill="#d9473a"/><circle cx="80" cy="89.5" r="4.4" fill="#e9a13b"/><circle cx="86" cy="92" r="3.6" fill="#5b9b3b"/><path d="M65 93h26l-4 17H69z" fill="#c98d45" stroke="#7a4b1d" stroke-width="2"/><path d="M67 99h22M68 105h20" stroke="#7a4b1d" stroke-width="1.4"/>',
+      '<path d="M74 78h8v7q9 5 7 15-2 10-11 10t-11-10q-2-10 7-15z" fill="#b5613a" stroke="#74371b" stroke-width="2.2"/><path d="M69 96q9 4 18 0" fill="none" stroke="#f0c39a" stroke-width="2"/><path d="M72 78h12" stroke="#74371b" stroke-width="3.5" stroke-linecap="round"/>',
+    ][s.i];
+    const look = s.e ? 1.6 : -1.2;
+    return `<svg viewBox="0 0 100 126" style="width:100%;height:100%;display:block"><ellipse cx="50" cy="120" rx="34" ry="5" fill="rgba(60,30,10,.22)"/>
+      <path d="M50 58q-20 0-25 17l-7 43q32 6 64 0l-7-43q-5-17-25-17z" fill="${r.c}" stroke="${r.d}" stroke-width="2.4"/><path d="M50 60v58M43 60l7 12 7-12" fill="none" stroke="${r.d}" stroke-width="2"/><path d="M27 78q-8 14-4 24" fill="none" stroke="${r.d}" stroke-width="2"/>
+      <path d="M70 72q10 4 9 13" fill="none" stroke="${r.d}" stroke-width="11" stroke-linecap="round"/><path d="M70 72q10 4 9 13" fill="none" stroke="${r.c}" stroke-width="7.5" stroke-linecap="round"/>${it}<circle cx="78" cy="${s.i === 0 ? 77 : s.i === 1 ? 83 : 78}" r="5" fill="${sk}" stroke="#7b4626" stroke-width="1.4"/>
+      <circle cx="31" cy="43" r="4.5" fill="${sk}"/><circle cx="69" cy="43" r="4.5" fill="${sk}"/><ellipse cx="50" cy="43" rx="19" ry="20" fill="${sk}" stroke="#7b4626" stroke-width="1.6"/>
+      ${s.b ? '<path d="M31 45q1 25 19 27 18-2 19-27-4 8-11 7-8-4-16 0-7 1-11-7z" fill="#43291a"/><path d="M45 57q5 3.5 10 0" fill="none" stroke="#e7a98a" stroke-width="2.4" stroke-linecap="round"/>' : '<path d="M43 54q7 6 14 0" fill="none" stroke="#7b2f1e" stroke-width="2.4" stroke-linecap="round"/><path d="M40 50q5-4 10-.5 5-3.5 10 .5" fill="none" stroke="#43291a" stroke-width="2.6" stroke-linecap="round"/>'}
+      <circle cx="42" cy="40" r="4.3" fill="#fff"/><circle cx="58" cy="40" r="4.3" fill="#fff"/><circle cx="${42 + look}" cy="40.5" r="2.3" fill="#2b170c"/><circle cx="${58 + look}" cy="40.5" r="2.3" fill="#2b170c"/><path d="M37 34q5-3 9 0M54 34q4-3 9 0" fill="none" stroke="#43291a" stroke-width="2.4" stroke-linecap="round"/><path d="M50 42q3 5-1 6" fill="none" stroke="#8a5230" stroke-width="1.6"/>
+      <path d="M28 33q-5-22 22-24 27 2 22 24-22-9-44 0z" fill="${t.c}" stroke="${t.d}" stroke-width="2.2"/><path d="M29 29q22-15 42-3M33 19q18-6 37 8M44 10q14 4 24 14" fill="none" stroke="${t.d}" stroke-width="1.8"/><circle cx="50" cy="24" r="3.2" fill="#e9b949" stroke="${t.d}" stroke-width="1"/></svg>`;
+  }
+  /* قضية جديدة: مشتبه فيهم مختلفين + شهادات توصل لواحد بس، وكل شهادة بتبرّئ حد */
+  function newCase(N, K, hard) {
+    const all = []; TUR.forEach((_, t) => ROB.forEach((_, r) => BRD.forEach((_, b) => ITM.forEach((_, i) => all.push({ t, r, b, i })))));
+    for (let tr = 0; tr < 4000; tr++) {
+      const S = A.pick(all, N).map((s, p) => ({ ...s, p, k: Math.floor(Math.random() * 3), e: Math.random() < .5 }));
+      const X = S[Math.floor(Math.random() * N)], C = [];
+      TUR.forEach((d, v) => C.push({ g: 't', y: v === X.t, x: v === X.t ? d.y : d.n, f: (s) => (s.t === v) === (X.t === v) }));
+      ROB.forEach((d, v) => C.push({ g: 'r', y: v === X.r, x: v === X.r ? d.y : d.n, f: (s) => (s.r === v) === (X.r === v) }));
+      ITM.forEach((d, v) => C.push({ g: 'i', y: v === X.i, x: v === X.i ? d.y : d.n, f: (s) => (s.i === v) === (X.i === v) }));
+      C.push({ g: 'b', y: 1, x: BRD[X.b].y, f: (s) => s.b === X.b });
+      if (hard) {
+        const near = (s, v) => S.some((o) => Math.abs(o.p - s.p) === 1 && o.i === v);
+        ITM.forEach((d, v) => { if (near(X, v)) C.push({ g: 'n', x: d.b, f: (s) => near(s, v) }); });
+      }
+      const cs = A.shuffle(C).filter((c, j, a) => a.findIndex((o) => o.g === c.g) === j).slice(0, K);
+      if (cs.length < K || (hard && !cs.some((c) => c.g === 'n')) || cs.filter((c) => c.y).length > (hard ? 1 : 2)) continue;
+      let L = S, ok = true;
+      cs.forEach((c, j) => { const M = L.filter(c.f); if (M.length === L.length || (j < K - 1 && M.length < 2)) ok = false; L = M; });
+      if (ok && L.length === 1) return { S, X, cs };
+    }
+    return newCase(N, K, false);
   }
   A.GAMES.judge = {
-    rounds: 6,
+    rounds: 5, newCase, man,
     round(r, api) {
-      const cols = A.shuffle(COL.slice()); const boxes = cols.map((col, p) => ({ col, p }));
-      const target = boxes[Math.floor(Math.random() * 3)]; const others = A.shuffle(boxes.filter((b) => b !== target));
-      const mode = r < 2 ? [false, false] : r < 4 ? [false, true] : [true, true];
-      api.body.append(A.qbox(`⚖️ ${say(L4('القاضي فاضل بيدوّر على الذهب المسروق. اقرا الأدلة واختار الصندوق الصح:', 'Judge Fadel is looking for the stolen gold. Read the clues and pick the right box:', 'Le juge Fadel cherche l’or volé. Lis les indices et choisis le bon coffre :', 'Richter Fadel sucht das gestohlene Gold. Lies die Hinweise und wähle das richtige Kästchen:'))}
-        <ul style="text-align:start;margin:8px 0 0;padding-inline-start:22px;font-weight:800">${others.map((b, i) => `<li>${A.esc(clue(b, mode[i]))}</li>`).join('')}</ul>`));
-      const row = document.createElement('div'); row.style.cssText = 'display:flex;gap:clamp(14px,4vw,48px);justify-content:center;direction:ltr;margin-top:8px';
-      row.innerHTML = boxes.map((b, i) => `<button class="jbox" data-i="${i}" style="width:clamp(90px,18vh,150px);aspect-ratio:1.25;border-radius:14px;background:linear-gradient(${b.col.c},${b.col.c}cc);border:4px solid #e9b949;box-shadow:0 8px 0 rgba(0,0,0,.25);position:relative;font-size:clamp(28px,6vh,44px);color:#fff">🔒</button>`).join('');
-      let locked = false;
-      A.$$('.jbox', row).forEach((b) => b.addEventListener('click', () => {
-        if (locked) return;
-        if (boxes[+b.dataset.i] === target) { locked = true; b.textContent = '💰'; api.ok(); api.next(1300); }
-        else { b.textContent = '❌'; api.bad(); setTimeout(() => { b.textContent = '🔒'; }, 700); }
+      const [N, K, hard] = [[5, 3, false], [6, 3, false], [6, 4, false], [7, 4, true], [8, 4, true]][r];
+      const { S, X, cs } = newCase(N, K, hard); const out = new Set(); let heard = 1, locked = false;
+      const box = document.createElement('div'); box.className = 'jd' + (r ? ' later' : '');
+      box.innerHTML = `<div class="jd-top"><div class="jd-judge" style="background-image:url(${A.img('c20_22')})"></div>
+        <div class="jd-say"><p>${say(L4('الصندوق الأزرق اتسرق! اسمع الشهود، ودوس على كل بريء عشان يخرج، لحد ما يفضل الحرامي.', 'The blue box was stolen! Listen to the witnesses and tap every innocent man to send him out, until only the thief is left.', 'Le coffre bleu a été volé ! Écoute les témoins et touche chaque innocent pour le faire sortir, jusqu’à ce qu’il ne reste que le voleur.', 'Das blaue Kästchen wurde gestohlen! Hör die Zeugen an und tippe jeden Unschuldigen an, bis nur der Dieb übrig bleibt.'))}</p><div class="jd-cl"></div></div></div>
+        <div class="jd-row" style="--n:${N}">${S.map((s, i) => `<button class="jd-m" data-i="${i}">${man(s)}<i>✓</i></button>`).join('')}</div>
+        <div class="jd-act"><button class="btn teal jd-more"></button><button class="btn jd-acc">⚖️ ${say(L4('هو ده الحرامي!', 'He is the thief!', 'C’est lui le voleur !', 'Er ist der Dieb!'))}</button></div>`;
+      api.body.append(box);
+      const cl = A.$('.jd-cl', box), more = A.$('.jd-more', box), acc = A.$('.jd-acc', box), ms = A.$$('.jd-m', box);
+      const draw2 = () => {
+        cl.innerHTML = cs.slice(0, heard).map((c, i) => `<span class="${i === heard - 1 ? 'new' : ''}">${WIT[i]} ${say(c.x)}</span>`).join('');
+        more.innerHTML = `📣 ${say(L4('الشاهد اللي بعده', 'Next witness', 'Témoin suivant', 'Nächster Zeuge'))} (${heard}/${K})`; more.disabled = heard >= K;
+        ms.forEach((m, i) => m.classList.toggle('out', out.has(i)));
+        acc.disabled = out.size !== N - 1;
+      };
+      more.addEventListener('click', () => { if (locked || heard >= K) return; heard++; SFX.click(); draw2(); });
+      ms.forEach((m, i) => m.addEventListener('click', () => {
+        if (locked) return; if (out.has(i)) out.delete(i); else if (out.size < N - 1) out.add(i); SFX.click(); draw2();
       }));
-      api.body.append(row);
+      acc.addEventListener('click', () => {
+        if (locked || out.size !== N - 1) return; const i = S.findIndex((_, j) => !out.has(j));
+        if (S[i] === X) { locked = true; ms[i].classList.add('thief'); api.ok(T(L4('برافو! رجّعت الصندوق لجابر', 'Well done! Gaber has his box back', 'Bravo ! Jaber a retrouvé son coffre', 'Bravo! Jaber hat sein Kästchen zurück'))); api.next(2000); } else {
+          ms[i].classList.add('no'); setTimeout(() => ms[i].classList.remove('no'), 700);
+          api.bad(T(L4('ده بريء! القاضي العادل ما يظلمش حد. راجع الشهادات', 'He is innocent! A fair judge wrongs no one. Check the clues again', 'Il est innocent ! Un juge juste ne lèse personne. Relis les témoignages', 'Er ist unschuldig! Ein gerechter Richter tut niemandem Unrecht. Prüfe die Aussagen'))); heard = K; out.clear(); setTimeout(draw2, 750);
+        }
+      });
+      draw2();
     },
   };
 

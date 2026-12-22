@@ -84,6 +84,7 @@
       return d;
     }
     function size() {
+      if (!view.contains(st)) return;
       yarn.setAttribute('viewBox', `0 0 ${innerWidth} ${innerHeight}`);
       if (done) { const d = garland(); g1.setAttribute('d', d); g2.setAttribute('d', d); pull.setAttribute('d', ''); } else if (!pulled) idle();
     }
