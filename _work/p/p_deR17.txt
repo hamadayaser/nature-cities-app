@@ -1,0 +1,67 @@
+You are a strict German (native standard Hochdeutsch) audio proofreader for a children's audiobook. Listen to the attached audio VERY carefully from start to end. Below is the exact reference text, numbered by line. The audio should read each line exactly, in order, with natural native pronunciation. Different lines are voiced by different characters.
+
+Report EVERY problem you hear, including:
+1. Any word, phrase or line that is repeated by mistake (very important: short lines sometimes get repeated 2-3 times).
+2. Skipped, swallowed or extra words; words not in the text.
+3. Mispronounced words, wrong names, foreign/Arabic accent on a word, gibberish syllables.
+4. Stuttering, false starts, glitches, strange noises.
+5. A line that is clearly voiced in the wrong mood (e.g. laughing on a sad line).
+
+Output ONLY a list, one problem per row, in this exact format, sorted by time:
+mm:ss | line number | severity (HIGH or LOW) | what was heard | what is wrong (short, in English)
+If you hear no problems at all, write exactly: NO PROBLEMS
+Do not invent problems; only report what you actually hear. Timestamps must be accurate to the second.
+
+Reference text:
+0. Geschichte 17: Mai und die Bewohner des Viertels.
+1. Ich malte bei Oma, als ich zu ihr sagte: „Ich wünschte, die Lehrerin hätte mich für dieses Bild nicht mit meinen Klassenkameradinnen in eine Gruppe gesteckt.“ Oma fragte:
+2. „Warum? Zusammenarbeit führt zu besseren Ergebnissen als Einzelarbeit.“
+3. Ich sagte: „Unsere Mitschülerin Laila ist in unserer Malgruppe, aber sie hat bei der Gruppenarbeit nicht mitgemacht und ihren Teil nicht fertiggemalt.“ Oma sagte:
+4. „Sie hat sich genau wie Mai verhalten.“
+5. Ich fragte meine Großmutter: „Wer ist denn Mai? Ich möchte ihre Geschichte hören!“ Oma antwortete:
+6. „Natürlich, Aya“
+7. , und begann:
+8. Mai war eine Schülerin der neunten Klasse, klug und fleißig, doch sie weigerte sich, ihr Wissen einzusetzen oder sich für irgendjemanden anzustrengen – sie war überhaupt nicht hilfsbereit. Immer wenn eine Mitschülerin sie fragte, wie man eine Aufgabe löst, die sie nicht verstand, dachte Mai bei sich:
+9. „Warum sollte ich meine Zeit und Mühe damit verschwenden, es ihr zu erklären? Soll sie es doch selbst herausfinden!“
+10. Immer wenn die Naturwissenschaftslehrerin sie bat, mit ihren Mitschülerinnen an einem Projekt zusammenzuarbeiten, dachte Mai:
+11. „Ich kann dieses Projekt ganz allein schaffen; ich brauche die Hilfe der Gruppe nicht.“
+12. Selbst wenn ihr jüngerer Bruder sie bei etwas um Hilfe bat, weigerte sie sich, ihm zu helfen. So blieb Mai, bis sie eines Tages von der Schule nach Hause ging und in ihre Straße einbog. Sie bemerkte eine große Menschenmenge vor ihrem Haus und sah dunklen Rauch aus einem der Fenster ihrer Wohnung quellen! Sofort begriff Mai, dass es in ihrer Wohnung brannte. Eine furchtbare Frage schoss ihr durch den Kopf: Ist jemand aus meiner Familie drinnen? Sie sagte sich:
+13. „Papa ist noch nicht von der Arbeit zurück, aber Mama ist vielleicht unterwegs, um meinen Bruder von der Schule abzuholen – oder sie hat ihn schon nach Hause gebracht, und beide sind drinnen eingeschlossen!“
+14. Mai drängte sich durch die Menge der Nachbarn vor ihrem Haus und schrie:
+15. „Mama! Wo ist mein Bruder?“
+16. Sie rannte die Treppe hinauf, und als sie ihr Stockwerk erreichte, rief die Nachbarin aus der Wohnung gegenüber ihr zu:
+17. „Komm her, Mai – deine Mutter ist hier!“
+18. Mai atmete tief auf, eilte in die Wohnung der Nachbarin, warf sich in die Arme ihrer Mutter und dankte Gott, dass Er ihre Mutter bewahrt hatte. Dann fragte sie:
+19. „Wo ist mein Bruder?“
+20. Die Nachbarin antwortete:
+21. „Meine älteste Tochter ist losgegangen, um ihn von der Schule abzuholen.“
+22. Mai fragte ihre Mutter:
+23. „Was ist passiert?“
+24. Ihre Mutter erklärte:
+25. „Es gab ein Problem mit den Stromleitungen – einen Kurzschluss – und ein Feuer brach aus. Ich habe kein Wasser darauf geschüttet, weil man elektrische Brände nicht mit Wasser löschen darf. Einen Feuerlöscher hatten wir nicht. Bevor ich überhaupt reagieren konnte, breiteten sich die Flammen schon im Zimmer aus. Die Wohnungstür war von innen abgeschlossen, und das Feuer versperrte mir den Weg zum Schlüssel.“
+26. Mai fragte:
+27. „Und was hast du getan?“
+28. Ihre Mutter sagte:
+29. „Ich habe das Fenster geöffnet und laut gerufen: ‚Feuer! Helft mir!‘“
+30. Mai fragte:
+31. „Und was geschah dann?“
+32. Ihre Mutter erzählte weiter:
+33. „Alle eilten herbei, um mir zu helfen! Drei unserer Nachbarn brachen die Wohnungstür auf, damit ich hinauskonnte, bevor mir etwas geschah, und unsere Nachbarin Umm Hanaa nahm mich mit in ihre Wohnung, gab mir Wasser und beruhigte mich.“
+34. Mai fragte:
+35. „Und was war mit dem Feuer?“
+36. Ihre Mutter antwortete:
+37. „Onkel Bakry rannte mit einem Feuerlöscher aus seiner Tischlerei neben unserem Haus herbei und tat alles, was er konnte, um die Flammen zu löschen.“
+38. Genau da ertönte draußen die Sirene eines Feuerwehrwagens, und ihre Mutter sagte:
+39. „Da kommt die Feuerwehr – einer der Nachbarn muss sie gerufen haben!“
+40. Die Feuerwehrleute verrichteten tapfer ihre Arbeit, bis der Brand vollständig gelöscht war. Als Mais Vater von der Arbeit nach Hause kam und sah, was geschehen war, dankte er allen dafür, dass sie seine Frau gerettet hatten. Am selben Abend kam Onkel Bakry, der Tischler, hinauf in die Wohnung von Mais Familie und reparierte die Eingangstür, die zur Rettung ihrer Mutter aufgebrochen worden war – und weigerte sich, dafür Geld anzunehmen.
+41. Am nächsten Tag bot ein Maler, der im selben Viertel wohnte, freiwillig an, die vom Feuer beschädigten Wände in der Wohnung von Mais Familie neu zu streichen. Drei Tage später besuchten zwei angesehene Männer aus dem Viertel die Familie und überreichten Mais Vater eine Geldsumme mit den Worten:
+42. „Die Bewohner des Viertels haben dieses Geld für euch gesammelt, damit ihr die Brandschäden in eurer Wohnung beseitigen und neue Möbel für die verbrannten kaufen könnt.“
+43. Zuerst wollte Mais Vater das Geld nicht annehmen, doch einer der beiden Männer sagte zu ihm:
+44. „Wir sind alle wie Brüder und Schwestern und helfen einander in Freud und Leid. Weise niemals die ausgestreckte Hand deines Bruders zurück – denn wenn er dich eines Tages braucht, wird er auch deine helfende Hand ausgestreckt finden, nicht wahr?“
+45. Ihr Vater antwortete:
+46. „Ja, natürlich – und ich hoffe, dass ich mich bei allen einmal mit meiner Hilfe revanchieren kann, wenn sie etwas Schönes zu feiern haben.“
+47. Ich fragte meine Großmutter: „Und was hat Mai danach getan?“ Oma antwortete:
+48. „Mai sah, wie alle um sie herum zusammengearbeitet hatten, um ihre Familie zu retten und zu unterstützen: Die drei Männer hatten gemeinsam die Tür aufgebrochen und ihre Mutter gerettet; Onkel Bakry hatte mit seinem Feuerlöscher beim Löschen geholfen und danach als Tischler die Tür repariert; der Maler hatte mit seinem Können die Wände gestrichen; und jeder im Viertel hatte so viel Geld beigesteuert, wie er konnte, um Mais Familie zu helfen.
+49. Nachdem Mai das alles erlebt hatte, erkannte sie den wahren Wert der Zusammenarbeit – und dass die Menschen ohne sie einfach nicht leben können.“
+50. Ich sagte zu meiner Großmutter: „Ja! Hier hat die Zusammenarbeit nicht nur ein Projekt vollendet, ein großes Gebäude errichtet oder jemandes Problem gelöst – sie hat tatsächlich Menschenleben aus tödlicher Gefahr gerettet!“ Oma sagte:
+51. „Und genau deshalb nahm sich Mai Zeit für andere und half ihnen, wo sie konnte – besonders nachdem sie erfahren hatte, dass Gott der Allmächtige uns gebietet, im Guten und in der Rechtschaffenheit zusammenzuarbeiten, und uns verbietet, gemeinsam Böses zu tun und anderen zu schaden.“

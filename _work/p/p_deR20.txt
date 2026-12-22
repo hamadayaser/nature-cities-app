@@ -1,0 +1,76 @@
+You are a strict German (native standard Hochdeutsch) audio proofreader for a children's audiobook. Listen to the attached audio VERY carefully from start to end. Below is the exact reference text, numbered by line. The audio should read each line exactly, in order, with natural native pronunciation. Different lines are voiced by different characters.
+
+Report EVERY problem you hear, including:
+1. Any word, phrase or line that is repeated by mistake (very important: short lines sometimes get repeated 2-3 times).
+2. Skipped, swallowed or extra words; words not in the text.
+3. Mispronounced words, wrong names, foreign/Arabic accent on a word, gibberish syllables.
+4. Stuttering, false starts, glitches, strange noises.
+5. A line that is clearly voiced in the wrong mood (e.g. laughing on a sad line).
+
+Output ONLY a list, one problem per row, in this exact format, sorted by time:
+mm:ss | line number | severity (HIGH or LOW) | what was heard | what is wrong (short, in English)
+If you hear no problems at all, write exactly: NO PROBLEMS
+Do not invent problems; only report what you actually hear. Timestamps must be accurate to the second.
+
+Reference text:
+0. Geschichte 20: Das gestohlene Kästchen.
+1. Ich ging hinauf zu meiner Großmutter und plauderte eine Weile mit ihr. Plötzlich sagte sie:
+2. „Ach, mir fällt gerade ein – hier, Aya, ein paar ägyptische Pfund für dich. Kauf dir davon ein paar Süßigkeiten.“
+3. Oma gab mir zehn ägyptische Pfund, und ich sagte: „Danke, Oma!“ Oma erwiderte:
+4. „Gott sei Dank. Ich habe deinem Bruder vorhin zehn Pfund gegeben, als er hier war, und es wäre nicht gerecht, ihm etwas zu geben und dir nicht.“
+5. Ich neckte Oma: „Du bist so gerecht wie ein Richter!“ Oma fragte:
+6. „Meinst du Richter Fadel? Kennst du ihn?“
+7. Neugierig antwortete ich: „Nein, ich kenne ihn nicht – und ich würde ihn sehr gern kennenlernen, wenn es eine Geschichte über ihn gibt!“ Oma sagte:
+8. „Natürlich, Aya“
+9. , und begann zu erzählen:
+10. Vor langer Zeit lebte in dieser Stadt ein Richter namens Scheich Fadel. Alle kannten ihn als gerechten Mann: Niemals ließ er zu, dass ein Unschuldiger bestraft wurde, wie arm oder schwach er auch war, und niemals zeigte er Nachsicht mit einem Übeltäter, wie reich oder mächtig er auch sein mochte. Eines Tages betrat der Richter seinen Gerichtssaal, in dem die Menschen ihre Beschwerden vorbrachten. Unter denen, die erschienen, war ein Mann namens Gaber, der einen Diebstahl meldete. Er sagte:
+11. „Ich hatte ein Kästchen mit einigen Golddinaren und einem goldenen Armreif, der meiner verstorbenen Frau gehörte, Gott habe sie selig, und das Kästchen wurde samt allem Inhalt gestohlen.“
+12. Der Richter fragte ihn:
+13. „Wann hat dieser Diebstahl stattgefunden?“
+14. Gaber antwortete:
+15. „Gestern.“
+16. Der Richter sagte:
+17. „Beschreibe mir das Kästchen genau.“
+18. Gaber antwortete:
+19. „Es ist ein kleines Holzkästchen, blau gefärbt und mit goldfarbenen Mustern verziert.“
+20. Der Richter fragte:
+21. „Verdächtigst du eine bestimmte Person, das Kästchen gestohlen zu haben?“
+22. Gaber sagte:
+23. „Ja, ich verdächtige zwei Personen: Die eine ist mein Nachbar Rashid ibn Farid, und die andere ist …“
+24. Gaber verstummte und zögerte, den zweiten Namen zu nennen. Der Richter ermutigte ihn:
+25. „Wer ist es? Sprich offen und hab keine Angst.“
+26. Gaber antwortete:
+27. „Die andere Person ist Kamel ibn Ma’moun.“
+28. Sofort fiel ihm der Gerichtsdiener ins Wort:
+29. „Wie kannst du es wagen, Herrn Kamel ibn Ma’moun zu beschuldigen?! Weißt du nicht, dass er der eigene Bruder des Richters ist?!“
+30. Der Richter sagte zum Gerichtsdiener:
+31. „Lass ihn sagen, was er möchte. Er hat jedes Recht, meinen Bruder zu verdächtigen – ja, er hat sogar jedes Recht, mich selbst zu verdächtigen, solange es einen Grund für diesen Verdacht gibt.“
+32. Dann fragte der Richter Gaber:
+33. „Und warum verdächtigst du ausgerechnet diese beiden Männer?“
+34. Gaber antwortete:
+35. „Weil gestern außer diesen beiden niemand mein Haus betreten hat, Euer Ehren.“
+36. Der Richter sagte zu Gaber:
+37. „Sehr gut, ich habe deine Anzeige aufgenommen. Du kannst jetzt gehen, und ich werde dich später wieder vorladen, so Gott will.“
+38. Nach Abschluss seiner Tagesarbeit kehrte der Richter schweren Herzens nach Hause zurück und dachte: Könnte mein Bruder Kamel wirklich der Dieb sein? Ich hoffe, dass er unschuldig ist, doch ich muss alles in meiner Macht Stehende tun, um die Wahrheit herauszufinden, wie sie auch aussehen mag. Am nächsten Tag besuchte der Richter seinen Bruder Kamel. Sie saßen zusammen und unterhielten sich über vielerlei Dinge, und danach bemerkte der Richter beiläufig:
+39. „Ich würde gern ein hübsches Kästchen für meine Frau kaufen, in dem sie ihren Schmuck aufbewahren kann. Ich wünsche mir, dass es elegant und ansprechend ist – sagen wir gelb oder blau – und am besten mit einigen Verzierungen geschmückt.“
+40. Dann fügte der Richter hinzu:
+41. „Wenn ich so ein Kästchen fände, würde es mir nichts ausmachen, dem Besitzer zehn Golddinare dafür zu zahlen.“
+42. Als Kamel erfuhr, wie viel sein Bruder zahlen wollte, war er ganz versessen auf das Geld. Er ging in sein Zimmer und kam mit einem blauen Holzkästchen zurück, das mit goldfarbenen Mustern verziert war, und bot es seinem Bruder, dem Richter, an:
+43. „Hier ist ein Kästchen mit genau den Merkmalen, die du suchst! Du kannst es mir abkaufen.“
+44. Eine Welle von Trauer und Bedauern erfasste den Richter, als er das Kästchen im Besitz seines Bruders sah, doch er bewahrte Haltung und sagte:
+45. „Dieses Kästchen ist wunderbar, Bruder, allerdings habe ich das Geld im Moment nicht dabei. Ich komme später wieder, um es zu kaufen.“
+46. Am folgenden Tag hörte Kamel ein Klopfen an seiner Haustür. Als er öffnete, standen Beamte davor, die ihm sagten:
+47. „Richter Fadel wünscht, dass Sie zu seinem Gericht kommen – und bringen Sie das Kästchen mit, über das er mit Ihnen gesprochen hat.“
+48. Kamel nahm das Kästchen und ging mit den Beamten zum Richter. Sobald er den Gerichtssaal betrat und Gaber, den Besitzer des gestohlenen Kästchens, erblickte, wurde er nervös. Der Richter nahm das Kästchen von Kamel entgegen, zeigte es Gaber und fragte:
+49. „Ist dies das Kästchen, das dir gestohlen wurde?“
+50. Gaber antwortete:
+51. „Ja, ohne jeden Zweifel!“
+52. Als Kamel begriff, dass sein Bruder, der Richter, ihm eine Falle gestellt hatte, um seinen Diebstahl aufzudecken, begann er nervös zu stammeln und versuchte, den Vorwurf mit weit hergeholten Ausreden abzuwehren. Zuerst behauptete er, Gaber habe das Kästchen zur Aufbewahrung bei ihm gelassen, und dann behauptete er, er habe es sich von Gaber ausgeliehen. Sein Bruder, der Richter, erklärte bestimmt:
+53. „Es ist erwiesen, dass du das Kästchen gestohlen hast, und du musst deine Strafe auf dich nehmen.“
+54. Daraufhin verurteilte Richter Fadel Kamel zu der Strafe, die jeder verdient, der ein solches Verbrechen begeht.
+55. Erstaunt rief ich meiner Großmutter zu: „Der Richter hat tatsächlich seinen eigenen Bruder verurteilt?!“ Oma erwiderte:
+56. „Ja! Ein Richter muss jeden bestrafen, der schuldig ist, selbst jemanden, den er innig liebt. Ein Unschuldiger hingegen darf niemals bestraft oder seiner Rechte beraubt werden, selbst wenn der Richter ihn nicht mag.“
+57. Ich sagte zu meiner Großmutter: „Der Beruf eines Richters ist so schwer!“ Oma antwortete:
+58. „Ja, er muss in jedem Fall für Gerechtigkeit sorgen. Doch nicht nur Richter müssen gerecht sein – jeder einzelne Mensch muss anderen gegenüber fair sein und darf niemandem Unrecht tun, denn Gott bestraft Menschen, die anderen Unrecht tun, streng, und Er liebt sie nicht.“
+59. Dann schloss Oma:
+60. „Ein Elternteil muss alle seine Kinder gerecht behandeln; ein Vorgesetzter muss Belohnungen gerecht verteilen und den Mitarbeiter auszeichnen, der bei der Arbeit am meisten leistet, nicht den, der ihm am nächsten steht. Wenn so jeder in seinem eigenen Bereich gerecht handelt, schreiten Völker durch Gerechtigkeit voran – niemals durch Ungerechtigkeit.“

@@ -1,0 +1,52 @@
+You are a strict German (native standard Hochdeutsch) audio proofreader for a children's audiobook. Listen to the attached audio VERY carefully from start to end. Below is the exact reference text, numbered by line. The audio should read each line exactly, in order, with natural native pronunciation. Different lines are voiced by different characters.
+
+Report EVERY problem you hear, including:
+1. Any word, phrase or line that is repeated by mistake (very important: short lines sometimes get repeated 2-3 times).
+2. Skipped, swallowed or extra words; words not in the text.
+3. Mispronounced words, wrong names, foreign/Arabic accent on a word, gibberish syllables.
+4. Stuttering, false starts, glitches, strange noises.
+5. A line that is clearly voiced in the wrong mood (e.g. laughing on a sad line).
+
+Output ONLY a list, one problem per row, in this exact format, sorted by time:
+mm:ss | line number | severity (HIGH or LOW) | what was heard | what is wrong (short, in English)
+If you hear no problems at all, write exactly: NO PROBLEMS
+Do not invent problems; only report what you actually hear. Timestamps must be accurate to the second.
+
+Reference text:
+0. Geschichte 4: Die wundersame Tasche.
+1. Eines Tages besuchte ich meine Großmutter und fand sie dabei vor, einige Sachen in ihrem Zimmer aufzuräumen, also beschloss ich, mich zu ihr zu setzen und ihr beim Ordnen zu helfen. Oma öffnete eine große Holztruhe in ihrem Zimmer, von der sie mir früher erzählt hatte, dass sie in alten Zeiten wie ein Kleiderschrank benutzt wurde. Es war eine mit Messing verzierte Holztruhe, die ein schönes traditionelles Aussehen hatte.
+2. In der Truhe sah ich einige Kleider und Bettdecken, und dann fiel mein Blick auf eine Handtasche, die recht alt aussah. Ich fragte meine Großmutter: „Warum hebst du diese Tasche auf, Oma? Sie passt doch viel besser zu einem kleinen Mädchen als zu einer erwachsenen Frau!“ Sie sagte zu mir:
+3. „Das ist nicht irgendeine Tasche; es ist eine wundersame Tasche.“
+4. Ich sah sie an und fragte: „Oma, erzählst du mir ihre Geschichte?“ Sie antwortete:
+5. „Natürlich, Aya“
+6. , und begann zu erzählen:
+7. Meine Mutter schenkte mir diese Tasche, als ich zehn Jahre alt war, kurz vor dem Eid-Fest. Ich war überglücklich über diese Tasche. Am Morgen des Festes trug ich sie zu meinen neuen Kleidern, und meine Mutter sagte:
+8. „Mach sie auf und schau, was darin ist.“
+9. Als ich sie öffnete, fand ich 25 Piaster, ein Viertel eines ägyptischen Pfunds.
+10. Ich lachte und sagte zu meiner Großmutter: „Du hast 25 Piaster zum Eid-Fest bekommen? Dafür könnte man heute ja gar nichts kaufen!“ Oma antwortete:
+11. „Damals, als ich ein Kind war, war das ziemlich viel wert! Ein Kind konnte sich dafür jede Menge Süßigkeiten und Säfte kaufen und vielleicht sogar ein kleines Spielzeug dazu.“
+12. Ich nickte, um zu zeigen, dass ich verstand. Oma fuhr fort:
+13. „Nach dem Festgebet ging ich hinunter auf die Straße, um mit meinen Freundinnen zu spielen und ein paar Süßigkeiten zu kaufen, während meine Mutter mich vom Balkon aus beobachtete, um sicherzugehen, dass es mir gut ging. Vor dem Süßigkeitenladen sah ich den kleinen Sohn unserer Nachbarin traurig dastehen und ein kleines Spielzeug anstarren. Ich dachte mir, dass er wohl kein Geld hatte, weil sein Vater arm war, also fragte ich ihn: ‚Möchtest du dieses Spielzeug, Ali?‘ Er sagte: ‚Ja.‘ Da kaufte ich es und gab es ihm mit den Worten:
+14. ‚Hier, bitte – es gehört dir zum Eid-Fest.‘“
+15. Überwältigende Freude erhellte sein Gesicht. Er nahm das Spielzeug und hüpfte glücklich davon. Mir blieb gerade noch genug Geld übrig, um zwei Kaugummis zu kaufen. Ich kaufte sie, steckte einen in den Mund und den anderen in meine Tasche und ging weiter.
+16. Am zweiten Tag des Festes spielte ich mit meiner Freundin draußen vor unserem Haus. Nachdem wir eine Weile gespielt hatten, beschloss meine Freundin, Süßigkeiten zu kaufen. Als sie ihre Tasche öffnete, brach sie in Tränen aus, weil ihr Geld nicht da war – es war irgendwo herausgefallen, ohne dass sie es bemerkt hatte. Wir suchten gemeinsam die Umgebung ab, doch vergeblich. Ich versuchte, meine Freundin zu trösten, und erinnerte mich daran, dass ich noch einen Kaugummi in meiner Tasche hatte, also wollte ich ihn ihr geben.
+17. Ich öffnete meine Tasche, und noch bevor ich den Kaugummi herausholen konnte, fand ich 25 Piaster darin! Ich verstand nicht, woher diese Piaster gekommen waren, denn ich hatte am ersten Festtag alles ausgegeben, was ich hatte. Trotzdem sagte ich zu meiner Freundin, dass ich Geld hätte und wir es teilen würden. Ich gab ihr die Hälfte und behielt die andere Hälfte, und jede von uns kaufte die Süßigkeiten, die sie wollte.
+18. Am dritten Tag des Festes war ich draußen unterwegs. Ich öffnete meine Tasche, um ein Taschentuch herauszuholen, und zu meinem großen Erstaunen lagen noch mehr Piaster darin! Einige Sekunden lang stand ich wie erstarrt da, und dann kam ich zu dem Schluss, dass diese Tasche magisch sein musste – jedes Mal, wenn ich das Geld darin ausgab, brachte sie neues Geld hervor! Ich rannte direkt zu meiner Mutter und rief:
+19. „Mama! Mama! Wusstest du, dass meine Tasche magisch ist?“
+20. Meine Mutter lächelte und fragte:
+21. „Wie kommst du darauf?“
+22. Ich sagte:
+23. „Jedes Mal, wenn ich das Geld darin ausgebe, zaubert sie mir neues Geld hinein!“
+24. Meine Mutter lachte herzlich und sagte:
+25. „Das ist unmöglich. Lass mich dir erklären, was geschehen ist.“
+26. Meine Mutter fragte mich:
+27. „Was hast du am ersten und zweiten Tag des Festes mit deinem Geld gemacht?“
+28. Ich erzählte ihr alles, was ich getan hatte. Meine Mutter sagte:
+29. „Nun, du hast dein Geld ausgegeben, um Gutes zu tun – du hast einem armen Kind mit einem Spielzeug eine Freude gemacht und deiner Freundin in der Not geholfen, als sie ihr Geld verloren hatte. Und wenn man sein Geld für gute Taten ausgibt, legt Gott Segen (Baraka) hinein – das bedeutet, er lässt es wachsen. Wer sein Geld ausgibt, um anderen zu helfen, erlebt, dass sein Besitz wächst und nicht schrumpft.“
+30. An dieser Stelle fragte ich meine Großmutter: „Wenn wir einen Teil unseres Geldes weggeben, wie können wir dann trotzdem noch genauso viel haben wie vorher?“ Oma antwortete:
+31. „Mit dem Segen und der Vermehrung des Besitzes ist gemeint, dass Gott dir danach genauso viel schenkt, wie du gegeben hast – oder sogar noch mehr; oder dass Gott das Geld, das dir bleibt, für all deine Bedürfnisse und sogar für mehr ausreichen lässt, als du erwartet hast; oder dass Gott Krankheiten und Unglücke von dir fernhält, sodass du nicht viel für Arztkosten oder die Bewältigung einer Krise ausgeben musst.“
+32. Ich sagte zu meiner Großmutter: „Trotzdem verstehe ich immer noch nicht, wie das Geld in deine Tasche kam, nachdem du am Tag zuvor alles ausgegeben hattest!“ Oma lachte und sagte:
+33. „Meine Mutter erklärte mir, dass sie mich immer vom Balkon aus beobachtet hatte, wenn ich auf die Straße ging, um auf mich aufzupassen. Sie hatte gesehen, wie ich anderen half, war beeindruckt von dem, was ich getan hatte, und wollte mir beibringen, dass es wunderbare Ergebnisse und eine große Belohnung bringt, wenn man sein Geld für Gutes ausgibt und Menschen hilft.
+34. Also steckte sie mir das Geld heimlich in die Tasche, während ich schlief – ohne mir etwas zu sagen –, damit ich staunen, nachdenken, verstehen, was sie mir damit zeigen wollte, und es nie vergessen würde.“
+35. Dann fügte Oma hinzu:
+36. „Und wirklich, meine Kleine, die Art meiner Mutter, mich zu lehren, hatte Erfolg! Ich habe diese Geschichte seitdem nie vergessen, und ich bewahre diese Tasche noch heute auf und halte sie in Ehren, weil sie mich an meine Mutter und die großartige Lehre erinnert, die sie mir mitgegeben hat.“
