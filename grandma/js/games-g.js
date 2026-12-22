@@ -31,6 +31,10 @@
   }
   const mid = (n) => { const L = IM(n); return L[Math.floor(L.length * (.3 + Math.random() * .4))][0]; };
 
+  /* كيس سحب: ما يكررش حاجة قبل ما الباقي كله يطلع (حتى بين مرة لعب والتانية) */
+  const bags = {};
+  const draw = (id, all, n) => { const out = []; while (out.length < n) { if (!bags[id] || !bags[id].length) bags[id] = A.shuffle(all).filter((x) => !out.includes(x)); out.push(bags[id].pop()); } return out; };
+
   /* 1) مين قالها؟ — بصوت الشخصية من الحكاية */
   let wSet, snd = null;
   const stopSnd = () => { if (snd) { snd.pause(); snd.src = ''; snd = null; } };
@@ -41,10 +45,10 @@
     a.addEventListener('timeupdate', () => { if (a.currentTime >= seg[1] + .15) a.pause(); });
   }
   A.GAMES.whosaid = {
-    rounds: 8, init() { wSet = A.pick(G.WHO, 8); }, dispose: stopSnd,
+    rounds: 8, init() { wSet = draw('who', G.WHO, 8); }, dispose: stopSnd,
     round(r, api) {
       const w = wSet[r]; const seg = A.lang === 'ar' ? w.ar : A.lang === 'de' ? w.de : A.lang === 'en' ? w.en : null;
-      const sc = scene(api, mid(w.n));
+      const sc = scene(api, w.img);
       const same = [...new Set(G.WHO.filter((x) => x.n === w.n && x.s !== w.s).map((x) => x.s))];
       const other = [...new Set(G.WHO.filter((x) => x.n !== w.n).map((x) => x.s))];
       const wrong = A.pick(same, 2).concat(A.pick(other, 2 - Math.min(2, same.length)));
@@ -59,19 +63,19 @@
   /* 2) حكمة الجدة */
   let lSet;
   A.GAMES.lesson = {
-    rounds: 8, init() { lSet = A.pick(Object.keys(G.LESSONS).map(Number), 8); },
+    rounds: 8, init() { lSet = draw('less', Object.keys(G.LESSONS).map(Number), 8); },
     round(r, api) {
-      const n = lSet[r]; const sc = scene(api, mid(n));
-      const wrong = A.pick(Object.keys(G.LESSONS).map(Number).filter((k) => k !== n), 2);
+      const n = lSet[r]; const sc = scene(api, (G.BIG.find((x) => x[0] === n) || [0, mid(n)])[1]);
+      const wrong = draw('xless', G.XLESS, 2);
       sc.side.append(A.qbox(`📖 <b>${A.esc(title(n))}</b><br>${say(L4('الحكاية دي بتعلّمنا إيه؟', 'What does this tale teach us?', 'Qu’est-ce que ce conte nous apprend ?', 'Was lehrt uns diese Geschichte?'))}`));
-      sc.side.append(A.textOpts(api, [T(G.LESSONS[n]), ...wrong.map((k) => T(G.LESSONS[k]))], 0));
+      sc.side.append(A.textOpts(api, [T(G.LESSONS[n]), ...wrong.map(T)], 0));
     },
   };
 
   /* 3) صحّح للجدة */
   let fSet;
   A.GAMES.fix = {
-    rounds: 8, init() { fSet = A.pick(G.FIX, 8); },
+    rounds: 8, init() { fSet = draw('fix', G.FIX, 8); },
     round(r, api) {
       const [n, img, st, opts] = fSet[r]; const sc = scene(api, img);
       sc.side.append(A.qbox(`👵 ${say(L4('الجدة قالت:', 'Grandma said:', 'Grand-mère a dit :', 'Oma sagte:'))}<br><b>«${A.esc(T(st))}»</b><br><span style="font-size:.9em">${say(L4('بس ده مش صح! إيه الصح؟', 'But that’s not right! What is correct?', 'Mais ce n’est pas ça ! Qu’est-ce qui est juste ?', 'Aber das stimmt nicht! Was ist richtig?'))}</span>`));
