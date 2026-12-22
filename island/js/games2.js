@@ -6,35 +6,6 @@
   const L4 = (ar, en, fr, de) => [ar, en, fr, de];
   const say = (arr) => A.esc(T(arr));
 
-  /* 8) جدة ولا ذئب؟ — اكتشف الفروق */
-  let dSet;
-  A.GAMES.diff = {
-    rounds: 5, init() { dSet = A.pick(window.DIFFS, 5); },
-    round(r, api) {
-      const d = dSet[r]; const need = d.d.length; let found = 0;
-      api.body.append(A.qbox(`${say(L4('اكتشف', 'Find', 'Trouve', 'Finde'))} ${need} ${say(L4('فروق في الصورة اللي على اليسار 👈', 'differences in the second picture', 'différences dans la 2ᵉ image', 'Unterschiede im zweiten Bild'))} <span class="pill" id="dcnt">0 / ${need}</span>`));
-      const row = document.createElement('div');
-      row.style.cssText = 'display:flex;gap:12px;width:100%;max-width:1200px;direction:ltr';
-      const mk = (src, click) => `<div class="dpic" style="flex:1;position:relative;border-radius:16px;overflow:hidden;box-shadow:var(--sh);aspect-ratio:16/9;${click ? 'cursor:crosshair' : ''}"><img src="${src}" style="width:100%;height:100%;display:block" alt=""><svg viewBox="0 0 1000 562" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></svg></div>`;
-      // الصورة الأصلية يمين في العربي، والمعدّلة اللي بيدوس عليها
-      row.innerHTML = A.lang === 'ar' ? mk(`img/diff/${d.id}_b.webp`, 1) + mk(`img/diff/${d.id}_a.webp`, 0) : mk(`img/diff/${d.id}_a.webp`, 0) + mk(`img/diff/${d.id}_b.webp`, 1);
-      const pics = A.$$('.dpic', row); const hit = new Set();
-      const mark = (x, y, rad, ok) => pics.forEach((p) => {
-        const s = A.$('svg', p); const c = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
-        c.setAttribute('cx', x * 1000); c.setAttribute('cy', y * 562); c.setAttribute('rx', rad * 1000 * 1.25); c.setAttribute('ry', rad * 1000 * 1.25);
-        c.setAttribute('fill', 'none'); c.setAttribute('stroke', ok ? '#22b864' : '#ff5252'); c.setAttribute('stroke-width', ok ? 7 : 5);
-        s.appendChild(c); if (!ok) setTimeout(() => c.remove(), 600);
-      });
-      pics.forEach((p) => p.addEventListener('click', (e) => {
-        const rc = p.getBoundingClientRect(); const x = (e.clientX - rc.left) / rc.width, y = (e.clientY - rc.top) / rc.height;
-        let k = -1; d.d.forEach(([dx, dy, dr], i) => { const ddx = (x - dx), ddy = (y - dy) * 562 / 1000; if (Math.hypot(ddx, ddy) < dr * 1.6 + .02 && !hit.has(i)) k = i; });
-        if (k >= 0) { hit.add(k); found++; mark(d.d[k][0], d.d[k][1], d.d[k][2], true); SFX.ok(); A.$('#dcnt', api.body).textContent = `${found} / ${need}`; if (found === need) { api.ok(A.tr(L4('برافو! لقيت كل الفروق 🎉', 'Well done! You found all the differences 🎉', 'Bravo ! Tu as trouvé toutes les différences 🎉', 'Super! Du hast alle Unterschiede gefunden 🎉'))); api.next(1500); } }
-        else { mark(x, y, .03, false); api.bad(); }
-      }));
-      api.body.append(row);
-    },
-  };
-
   /* 9) سهم روبن هود */
   let aSet;
   A.GAMES.arrow = {

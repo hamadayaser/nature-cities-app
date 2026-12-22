@@ -47,6 +47,7 @@
   };
   const SV = Object.assign({ lang: 'ar', read: {}, games: {}, learned: {}, colored: {}, sfx: true, intro: 0 }, store.get());
   if (!LANGS.includes(SV.lang)) SV.lang = 'ar';
+  delete SV.games.diff; // لعبة اتشالت: نجومها القديمة ما تتحسبش في الإنجازات
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
