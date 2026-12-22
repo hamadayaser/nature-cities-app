@@ -1,0 +1,21 @@
+You are a strict German audiobook proofreader. The attached audio contains numbered clips separated by 2 seconds of silence. For each clip below (number | approx start time | expected text), decide whether the clip says EXACTLY the expected text once: no missing words, no extra words before or after, no repeated phrases, no garbled or foreign sounds, no cut-off start or ending, correct pronunciation.
+Output one line per clip only, format: N | OK or BAD | short reason (avoid the characters equals, ampersand, question mark).
+
+1 | 0:00 | ‚Hier, bitte – es gehört dir zum Eid-Fest.‘“
+2 | 0:06 | ‚Hier, bitte – es gehört dir zum Eid-Fest.‘“
+3 | 0:11 | ‚Hier, bitte – es gehört dir zum Eid-Fest.‘“
+4 | 0:18 | ‚Hier, bitte – es gehört dir zum Eid-Fest.‘“
+5 | 0:23 | „Ja, immer wenn Mama mir sagte, ich solle mir die Zähne putzen, habe ich dich gesucht und nicht gefunden.“
+6 | 0:35 | „Ja, immer wenn Mama mir sagte, ich solle mir die Zähne putzen, habe ich dich gesucht und nicht gefunden.“
+7 | 0:47 | „Ja, immer wenn Mama mir sagte, ich solle mir die Zähne putzen, habe ich dich gesucht und nicht gefunden.“
+8 | 0:56 | „Ja, immer wenn Mama mir sagte, ich solle mir die Zähne putzen, habe ich dich gesucht und nicht gefunden.“
+9 | 1:07 | Sofort rief der Soldat seinen Kameraden zu:
+10 | 1:11 | Sofort rief der Soldat seinen Kameraden zu:
+11 | 1:16 | Sofort rief der Soldat seinen Kameraden zu:
+12 | 1:21 | Sofort rief der Soldat seinen Kameraden zu:
+13 | 1:26 | Damit fügte Iman ihrer Nachbarin Schaden zu – ein respektloses Verhalten, das Gott der Allmächtige missbilligt und das kein höflicher Mensch je an den Tag legen würde.
+14 | 1:40 | Damit fügte Iman ihrer Nachbarin Schaden zu – ein respektloses Verhalten, das Gott der Allmächtige missbilligt und das kein höflicher Mensch je an den Tag legen würde.
+15 | 1:54 | Damit fügte Iman ihrer Nachbarin Schaden zu – ein respektloses Verhalten, das Gott der Allmächtige missbilligt und das kein höflicher Mensch je an den Tag legen würde.
+16 | 2:04 | „Ja, immer wenn Mama mir sagte, ich solle mir die Zähne putzen, habe ich dich gesucht und nicht gefunden.“
+17 | 2:14 | „Ja, immer wenn Mama mir sagte, ich solle mir die Zähne putzen, habe ich dich gesucht und nicht gefunden.“
+18 | 2:23 | „Ja, immer wenn Mama mir sagte, ich solle mir die Zähne putzen, habe ich dich gesucht und nicht gefunden.“

@@ -1,0 +1,48 @@
+You are a strict French audiobook proofreader. The attached audio contains numbered clips separated by 2 seconds of silence. For each clip below (number | approx start time | expected text), decide whether the clip says EXACTLY the expected text once: no missing words, no extra words before or after, no repeated phrases, no garbled or foreign sounds, no cut-off start or ending, correct pronunciation.
+Output one line per clip only, format: N | OK or BAD | short reason (avoid the characters equals, ampersand, question mark).
+
+1 | 0:00 | « Venez-vous de la planète Terre ? »
+2 | 0:03 | « Venez-vous de la planète Terre ? »
+3 | 0:07 | « Venez-vous de la planète Terre ? »
+4 | 0:11 | « Venez-vous de la planète Terre ? »
+5 | 0:15 | « Il vient de la planète Terre ! »
+6 | 0:20 | « Il vient de la planète Terre ! »
+7 | 0:23 | « Il vient de la planète Terre ! »
+8 | 0:28 | « Allons, emmenons-le chez le dirigeant ! »
+9 | 0:33 | « Allons, emmenons-le chez le dirigeant ! »
+10 | 0:39 | « Allons, emmenons-le chez le dirigeant ! »
+11 | 0:44 | « Cet homme vient de la planète Uranus — arrêtez-le ! »
+12 | 0:50 | « Cet homme vient de la planète Uranus — arrêtez-le ! »
+13 | 0:55 | « Cet homme vient de la planète Uranus — arrêtez-le ! »
+14 | 1:03 | Farid dit :
+15 | 1:07 | Farid dit :
+16 | 1:10 | Farid dit :
+17 | 1:12 | Le dirigeant poursuivit :
+18 | 1:16 | Le dirigeant poursuivit :
+19 | 1:20 | Le dirigeant poursuivit :
+20 | 1:24 | Farid demanda :
+21 | 1:28 | Farid demanda :
+22 | 1:30 | Le dirigeant répondit :
+23 | 1:34 | Le dirigeant répondit :
+24 | 1:38 | Le dirigeant répondit :
+25 | 1:42 | Histoire 15 : La princesse Bahira.
+26 | 1:47 | Histoire 15 : La princesse Bahira.
+27 | 1:52 | Histoire 15 : La princesse Bahira.
+28 | 1:57 | Puis elle a commencé :
+29 | 2:00 | Puis elle a commencé :
+30 | 2:03 | Puis elle a commencé :
+31 | 2:07 | « Qui es-tu ? »
+32 | 2:11 | « Qui es-tu ? »
+33 | 2:15 | « Qui es-tu ? »
+34 | 2:19 | Bahira répondit :
+35 | 2:23 | Bahira répondit :
+36 | 2:26 | Bahira répondit :
+37 | 2:30 | « Entre, ma fille. »
+38 | 2:34 | « Entre, ma fille. »
+39 | 2:39 | « Entre, ma fille. »
+40 | 2:42 | Bahira entra dans la maison, ses vêtements dégoulinants d'eau. La femme lui donna une longue tunique pour se changer. Bahira la remercia, se changea dans l'une des pièces, puis la femme lui servit un bol de soupe de lentilles bien chaude. Bahira dit avec gratitude :
+41 | 3:04 | Bahira entra dans la maison, ses vêtements dégoulinants d'eau. La femme lui donna une longue tunique pour se changer. Bahira la remercia, se changea dans l'une des pièces, puis la femme lui servit un bol de soupe de lentilles bien chaude. Bahira dit avec gratitude :
+42 | 3:26 | Bahira entra dans la maison, ses vêtements dégoulinants d'eau. La femme lui donna une longue tunique pour se changer. Bahira la remercia, se changea dans l'une des pièces, puis la femme lui servit un bol de soupe de lentilles bien chaude. Bahira dit avec gratitude :
+43 | 3:45 | « Qui est cette jeune fille ? »
+44 | 3:50 | « Qui est cette jeune fille ? »
+45 | 3:55 | « J'ai l'impression de la connaître. »

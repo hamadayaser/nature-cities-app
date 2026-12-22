@@ -1,0 +1,48 @@
+You are a strict French audiobook proofreader. The attached audio contains numbered clips separated by 2 seconds of silence. For each clip below (number | approx start time | expected text), decide whether the clip says EXACTLY the expected text once: no missing words, no extra words before or after, no repeated phrases, no garbled or foreign sounds, no cut-off start or ending, correct pronunciation.
+Output one line per clip only, format: N | OK or BAD | short reason (avoid the characters equals, ampersand, question mark).
+
+1 | 0:00 | « Fais comme Monsieur Saleh avec son élève Alaa. »
+2 | 0:05 | « Fais comme Monsieur Saleh avec son élève Alaa. »
+3 | 0:10 | « Fais comme Monsieur Saleh avec son élève Alaa. »
+4 | 0:15 | Alaa se mit à pleurer après ces paroles. Le professeur ajouta :
+5 | 0:23 | Alaa se mit à pleurer après ces paroles. Le professeur ajouta :
+6 | 0:29 | Alaa se mit à pleurer après ces paroles. Le professeur ajouta :
+7 | 0:36 | « Je veux que tu prennes tes études au sérieux afin de réussir et d'exceller ; sinon, tu échoueras et tu ne pourras pas trouver un bon métier quand tu seras grand. »
+8 | 0:51 | « Je veux que tu prennes tes études au sérieux afin de réussir et d'exceller ; sinon, tu échoueras et tu ne pourras pas trouver un bon métier quand tu seras grand. »
+9 | 1:06 | « Je veux que tu prennes tes études au sérieux afin de réussir et d'exceller ; sinon, tu échoueras et tu ne pourras pas trouver un bon métier quand tu seras grand. »
+10 | 1:17 | « Le professeur veut que j'étudie ? Non — je n'étudierai pas après tout ce qu'il m'a dit devant mes camarades ! »
+11 | 1:28 | « Le professeur veut que j'étudie ? Non — je n'étudierai pas après tout ce qu'il m'a dit devant mes camarades ! »
+12 | 1:39 | « Le professeur veut que j'étudie ? Non — je n'étudierai pas après tout ce qu'il m'a dit devant mes camarades ! »
+13 | 1:47 | Puis Grand-mère a poursuivi son histoire :
+14 | 1:51 | Puis Grand-mère a poursuivi son histoire :
+15 | 1:55 | Puis Grand-mère a poursuivi son histoire :
+16 | 2:00 | « Je suis très content de toi, Alaa, parce que tu es intelligent et vif. »
+17 | 2:07 | « Je suis très content de toi, Alaa, parce que tu es intelligent et vif. »
+18 | 2:15 | « Je suis très content de toi, Alaa, parce que tu es intelligent et vif. »
+19 | 2:23 | « Je ne sais pas. »
+20 | 2:27 | « Je ne sais pas. »
+21 | 2:32 | « Aimerais-tu devenir astronaute ? »
+22 | 2:36 | « Aimerais-tu devenir astronaute ? »
+23 | 2:40 | « Aimerais-tu devenir astronaute ? »
+24 | 2:44 | « Ce serait génial ! »
+25 | 2:48 | « Ce serait génial ! »
+26 | 2:52 | « Ou aimerais-tu devenir inventeur ou scientifique ? »
+27 | 2:57 | « Ou aimerais-tu devenir inventeur ou scientifique ? »
+28 | 3:02 | « Ou aimerais-tu devenir inventeur ou scientifique ? »
+29 | 3:07 | « Non. »
+30 | 3:09 | « Marché conclu ! »
+31 | 3:12 | « Marché conclu ! »
+32 | 3:17 | Puis elle a commencé :
+33 | 3:20 | Puis elle a commencé :
+34 | 3:23 | Puis elle a commencé :
+35 | 3:28 | Puis elle a continué :
+36 | 3:31 | Puis elle a continué :
+37 | 3:34 | Puis elle a continué :
+38 | 3:37 | « J'ai entendu dans le sermon aujourd'hui que celui qui entretient ses liens de parenté verra Dieu bénir sa subsistance et prolonger sa vie, et que celui qui rompt les liens de parenté n'entrera pas au Paradis. »
+39 | 3:58 | « J'ai entendu dans le sermon aujourd'hui que celui qui entretient ses liens de parenté verra Dieu bénir sa subsistance et prolonger sa vie, et que celui qui rompt les liens de parenté n'entrera pas au Paradis. »
+40 | 4:15 | « J'ai entendu dans le sermon aujourd'hui que celui qui entretient ses liens de parenté verra Dieu bénir sa subsistance et prolonger sa vie, et que celui qui rompt les liens de parenté n'entrera pas au Paradis. »
+41 | 4:32 | Hisham dit à son père :
+42 | 4:36 | Hisham dit à son père :
+43 | 4:39 | Hisham dit à son père :
+44 | 4:43 | « Alors dis-moi où il habite, et j'irai lui rendre visite ! »
+45 | 4:49 | « Alors dis-moi où il habite, et j'irai lui rendre visite ! »
