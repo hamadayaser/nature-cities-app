@@ -340,7 +340,7 @@ h2.sec{font-family:var(--fh);font-size:clamp(22px,4.4vh,34px);color:var(--ink);f
 .yi-tip{position:absolute;z-index:12;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;touch-action:none;display:grid;place-items:center;background:none;border:0}
 .yi-tip i{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe9a8,#e9b949 50%,#9a6a14);box-shadow:0 0 0 4px rgba(233,185,73,.25),0 0 18px rgba(255,210,120,.9);animation:yiBeat 1.3s infinite}
 @keyframes yiBeat{50%{transform:scale(1.3)}}
-.yi.pulled .yi-tip,.yi.pulled .yi-hint{display:none}
+.yi.pulled .yi-tip,.yi.pulled .yi-hint,.yi.home .yi-tip,.yi.home .yi-hint{display:none}
 .yi-hint{position:absolute;left:0;right:0;bottom:23vh;text-align:center;font:800 clamp(16px,3.4vh,22px) Baloo,sans-serif;color:#fbe6c2;z-index:9;animation:yiPulse 1.8s infinite;pointer-events:none}
 @keyframes yiPulse{50%{opacity:.45}}
 .yi-skip,.yi-replay{position:absolute;z-index:30;top:2vh;inset-inline-start:2vw;min-height:40px;padding:0 16px;border-radius:999px;background:rgba(30,12,6,.55);border:1px solid rgba(255,230,190,.35);color:#f8e6c8;font:800 15px Baloo,sans-serif}

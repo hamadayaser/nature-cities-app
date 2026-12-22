@@ -69,7 +69,7 @@
     route(name, fn) { this.routes[name] = fn; },
     go(name, arg, push = true) {
       if (this.cleanup) { try { this.cleanup(); } catch (e) { console.error(e); } this.cleanup = null; }
-      if (push && this.cur) this.stack.push(this.cur);
+      if (push && this.cur) this.stack.push(this.cur.name === 'intro' ? { name: 'home', arg: null } : this.cur);
       this.cur = { name, arg };
       const view = $('#view'); view.innerHTML = '';
       document.getElementById('app').classList.toggle('paperbg', !['intro', 'home'].includes(name));

@@ -105,7 +105,7 @@
       await sleep(1500, id); finish();
     }
     function stitch() { tt.animate([{ strokeDashoffset: 1400, fillOpacity: 0 }, { strokeDashoffset: 0, fillOpacity: 0, offset: .75 }, { strokeDashoffset: 0, fillOpacity: 1 }], { duration: 1500, easing: 'ease-in-out', fill: 'forwards' }); for (let j = 0; j < 7; j++) click2(j * .17, .7); }
-    function finish() { run++; done = true; pulled = true; chs.forEach((c) => c.classList.add('on')); st.classList.add('pulled', 'home', 'done'); st.classList.remove('spin'); g1.getAnimations().forEach((a) => a.cancel()); g1.style.strokeDasharray = ''; size(); A.SV.intro = 1; A.save(); }
+    function finish() { run++; done = true; pulled = true; chs.forEach((c) => c.classList.add('on')); st.classList.add('pulled', 'home', 'done'); st.classList.remove('spin'); g1.getAnimations().forEach((a) => a.cancel()); g1.style.strokeDasharray = ''; size(); A.SV.intro = 1; A.save(); if (A.cur && A.cur.name === 'intro') A.cur = { name: 'home', arg: null }; }
 
     tip.addEventListener('pointerdown', (e) => { if (pulled) return; SFX.unlock(); au(); dragging = true; start = [e.clientX, e.clientY]; tip.setPointerCapture(e.pointerId); e.preventDefault(); });
     tip.addEventListener('pointermove', (e) => {
