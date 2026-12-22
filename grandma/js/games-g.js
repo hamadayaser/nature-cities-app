@@ -47,7 +47,7 @@
   A.GAMES.whosaid = {
     rounds: 8, init() { wSet = draw('who', G.WHO, 8); }, dispose: stopSnd,
     round(r, api) {
-      const w = wSet[r]; const seg = A.lang === 'ar' ? w.ar : A.lang === 'de' ? w.de : A.lang === 'en' ? w.en : null;
+      const w = wSet[r]; const seg = w[A.lang] || null;
       const sc = scene(api, w.img);
       const same = [...new Set(G.WHO.filter((x) => x.n === w.n && x.s !== w.s).map((x) => x.s))];
       const other = [...new Set(G.WHO.filter((x) => x.n !== w.n).map((x) => x.s))];
