@@ -1,0 +1,33 @@
+You are a strict English (native American accent) audio proofreader for a children's audiobook. Listen to the attached audio VERY carefully from start to end. Below is the exact reference text, numbered by line. The audio should read each line exactly, in order, with natural native pronunciation. Different lines are voiced by different characters.
+
+Report EVERY problem you hear, including:
+1. Any word, phrase or line that is repeated by mistake (very important: short lines sometimes get repeated 2-3 times).
+2. Skipped, swallowed or extra words; words not in the text.
+3. Mispronounced words, wrong names, foreign/Arabic accent on a word, gibberish syllables.
+4. Stuttering, false starts, glitches, strange noises.
+5. A line that is clearly voiced in the wrong mood (e.g. laughing on a sad line).
+
+Output ONLY a list, one problem per row, in this exact format, sorted by time:
+mm:ss | line number | severity (HIGH or LOW) | what was heard | what is wrong (short, in English)
+If you hear no problems at all, write exactly: NO PROBLEMS
+Do not invent problems; only report what you actually hear. Timestamps must be accurate to the second.
+
+Reference text:
+0. Story 5: Hilal at the Festival.
+1. My mother, my brother, and I returned home from a toy store. I went upstairs to my grandmother to show her my new toy—a plush cat with soft white fur and a red ribbon around its neck with a little bell. I asked Grandma, "Is my toy pretty?" She said,
+2. "Yes."
+3. With a hint of annoyance in my voice, I said, "I wanted to get more than one toy along with this cat, but Mom said the money she had was only enough to buy one toy for me and one for my brother." Grandma asked,
+4. "Would you be happy if you bought two or three toys and your brother came home sad with none?"
+5. I replied, "Of course not." Grandma said,
+6. "Then you should be happy with your toy and be content that one toy is enough for you—and not be like Hilal."
+7. I asked curiously, "And what is Hilal's story?" Grandma replied:
+8. It is a fictional story about a boy named Hilal who lived in a city called the City of Champions. This city was famous for its love of sports. Every year, its people held a series of athletic competitions in which large numbers of athletes competed in various sports. At the end of these competitions, the city held a grand festival attended by adults and children alike, where prizes were awarded to the winning athletes and they showcased their athletic skills.
+9. The festival grounds were decorated with banners, illuminated with bright lights, and adorned with countless brightly colored balloons. At the end of the festival, every child was allowed to take one balloon to play with.
+10. One year, young Hilal went with his older brother to attend the festival and enjoy the sports displays. He watched swimmers gliding skillfully through the water, runners sprinting at top speed, gymnasts leaping with lightness and grace, and skilled archers aiming their arrows accurately at the target.
+11. At the end of the festival, when children were permitted to take the balloons, each child stepped forward to take one balloon. Hilal, however, was not satisfied with just one. He had prepared a plan to grab as many balloons as possible: he stood right next to the balloons throughout the entire festival so he would be the closest child to them when it ended, and he had even brought a pair of scissors from home to quickly cut the ribbons tying the balloons.
+12. He began running here and there, gathering balloons without paying any attention to the other children who had none. Even when a little boy asked him for just one of the balloons he was holding, Hilal refused.
+13. He kept collecting balloons until he held a huge bunch in his hand—and suddenly, he felt his feet lifting off the ground! He realized the balloons were pulling him upward and carrying him into the air, taking him higher and higher away from the ground. Panic seized him, yet even then he clung tightly to the balloons he had gathered, unwilling to let go and lose them. As the balloons lifted him higher and higher, he began screaming in terror of falling from a great height or crashing into a tall building.
+14. Everyone at the festival noticed what was happening to him. His older brother and a group of people quickly grabbed the thick gymnastics mats and ran to place them directly beneath where Hilal was floating. Meanwhile, the archers began aiming their arrows carefully at the balloons carrying Hilal. The balloons started popping one after another, and with each pop, Hilal descended a little closer to the ground—until all the balloons had popped and he landed safely on the gymnastics mats.
+15. Hilal burst into tears from the fright of what he had been through, and he was also upset because he had lost every single balloon he had gathered—not even one was left for him.
+16. I said to my grandmother, "He could have let go of the balloons as soon as they started lifting him up, to save himself from rising so high!" Grandma replied,
+17. "Yes—but it was greed. He still wanted to keep every balloon he had grabbed, just as he had wanted to take them all for himself from the very beginning without caring about the other children. Yet his greed caused him to lose everything he had gathered. He should have been content with just one balloon, for contentment is an inexhaustible treasure."
