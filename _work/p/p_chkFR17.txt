@@ -1,0 +1,59 @@
+You are a strict French audiobook proofreader. The attached audio contains numbered clips separated by 2 seconds of silence. For each clip below (number | approx start time | expected text), decide whether the clip says EXACTLY the expected text once: no missing words, no extra words before or after, no repeated phrases, no garbled or foreign sounds, no cut-off start or ending, correct pronunciation.
+Output one line per clip only, format: N | OK or BAD | short reason (avoid the characters equals, ampersand, question mark).
+
+1 | 0:00 | « Que s'est-il passé ? »
+2 | 0:03 | « Que s'est-il passé ? »
+3 | 0:07 | « Que s'est-il passé ? »
+4 | 0:12 | « Que s'est-il passé ? »
+5 | 0:17 | Walaa dit :
+6 | 0:20 | Walaa dit :
+7 | 0:23 | Walaa dit :
+8 | 0:27 | Ravie, Hala demanda :
+9 | 0:31 | Ravie, Hala demanda :
+10 | 0:35 | Ravie, Hala demanda :
+11 | 0:38 | Ravie, Hala demanda :
+12 | 0:42 | Walaa sourit et dit :
+13 | 0:46 | Walaa sourit et dit :
+14 | 0:50 | Walaa sourit et dit :
+15 | 0:55 | Walaa sourit et dit :
+16 | 0:59 | Hala dit :
+17 | 1:02 | Hala dit :
+18 | 1:05 | Hala dit :
+19 | 1:08 | Hala dit :
+20 | 1:11 | Walaa demanda :
+21 | 1:14 | Walaa demanda :
+22 | 1:17 | Walaa demanda :
+23 | 1:20 | Walaa demanda :
+24 | 1:24 | Hala expliqua :
+25 | 1:27 | Hala expliqua :
+26 | 1:30 | Hala expliqua :
+27 | 1:33 | Hala expliqua :
+28 | 1:36 | « Quand ce vol a-t-il eu lieu ? »
+29 | 1:41 | « Quand ce vol a-t-il eu lieu ? »
+30 | 1:46 | « Quand ce vol a-t-il eu lieu ? »
+31 | 1:50 | « Quand ce vol a-t-il eu lieu ? »
+32 | 1:54 | « Hier. »
+33 | 1:57 | « Hier. »
+34 | 2:00 | « Oui, je soupçonne deux personnes : l'une est mon voisin Rashid ibn Farid, et l'autre est... »
+35 | 2:09 | « Oui, je soupçonne deux personnes : l'une est mon voisin Rashid ibn Farid, et l'autre est... »
+36 | 2:17 | « Oui, je soupçonne deux personnes : l'une est mon voisin Rashid ibn Farid, et l'autre est... »
+37 | 2:26 | « Oui, je soupçonne deux personnes : l'une est mon voisin Rashid ibn Farid, et l'autre est... »
+38 | 2:35 | « Qui est-ce ? Parle et n'aie pas peur. »
+39 | 2:40 | « Qui est-ce ? Parle et n'aie pas peur. »
+40 | 2:46 | « Qui est-ce ? Parle et n'aie pas peur. »
+41 | 2:51 | « Qui est-ce ? Parle et n'aie pas peur. »
+42 | 2:56 | « Que s'est-il passé ? »
+43 | 3:00 | « Que s'est-il passé ? »
+44 | 3:02 | « Que s'est-il passé ? »
+45 | 3:07 | « Quand ce vol a-t-il eu lieu ? »
+46 | 3:15 | « Quand ce vol a-t-il eu lieu ? »
+47 | 3:22 | « Quand ce vol a-t-il eu lieu ? »
+48 | 3:40 | « Hier. »
+49 | 3:43 | « Hier. »
+50 | 4:01 | « Qui est-ce ? Parle et n'aie pas peur. »
+51 | 4:06 | « Qui est-ce ? Parle et n'aie pas peur. »
+52 | 4:11 | « Qui est-ce ? Parle et n'aie pas peur. »
+53 | 4:17 | « Qui est-ce ? Parle et n'aie pas peur. »
+54 | 4:22 | « Oui, je soupçonne deux personnes : l'une est mon voisin Rashid ibn Farid, et l'autre est... »
+55 | 4:34 | « Oui, je soupçonne deux personnes : l'une est mon voisin Rashid ibn Farid, et l'autre est... »
+56 | 4:44 | « Oui, je soupçonne deux personnes : l'une est mon voisin Rashid ibn Farid, et l'autre est... »
