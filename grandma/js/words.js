@@ -15,7 +15,7 @@
   const pool = () => W().filter((w) => !filter || w[1] === filter);
 
   const ACTS = [
-    { id: 'cards', ic: '🃏', img: 'c00_10', t: ['بطاقات الكلمات', 'Word cards', 'Cartes de mots', 'Wortkarten'], d: ['شوف واسمع بالأربع لغات', 'See and hear in 4 languages', 'Vois et écoute en 4 langues', 'Sehen und hören in 4 Sprachen'] },
+    { id: 'cards', ic: '📖', img: 'c00_10', t: ['الكلمة في الحكاية', 'Words in the tale', 'Le mot dans le conte', 'Wörter im Märchen'], d: ['كمّل الجملة واسمعها من الحكاية', 'Complete the sentence, then hear it', 'Complète la phrase et écoute-la', 'Ergänze den Satz und hör ihn dir an'] },
     { id: 'pic', ic: '🖼️', img: 'c03_35', t: ['الصورة والكلمة', 'Picture & word', 'Image et mot', 'Bild & Wort'], d: ['اختار الكلمة الصح للصورة', 'Pick the right word', 'Choisis le bon mot', 'Wähle das richtige Wort'] },
     { id: 'listen', ic: '👂', img: 'c00_12', t: ['اسمع واختار', 'Listen & pick', 'Écoute et choisis', 'Hör zu & wähle'], d: ['اسمع الكلمة واختار صورتها', 'Hear the word, pick its picture', 'Écoute et choisis l’image', 'Hör das Wort und wähle das Bild'] },
     { id: 'spell', ic: '🔤', img: 'c12_56', t: ['ركّب الكلمة', 'Build the word', 'Construis le mot', 'Bau das Wort'], d: ['رتّب الحروف', 'Put the letters in order', 'Remets les lettres', 'Ordne die Buchstaben'] },
@@ -65,19 +65,46 @@
   const pickSet = (n) => { const p = pool(); return A.pick(p.length >= n ? p : W(), n); };
   const pic = (w, extra = '') => `<div style="height:min(46vh,330px);aspect-ratio:16/9;max-width:90vw;border-radius:22px;background:url(${A.img(w[2])}) center/cover;box-shadow:var(--sh);${extra}"></div>`;
 
+  /* الكلمة في الحكاية: جملة حقيقية من القصة ناقصها كلمة — يكمّلها، وبعدين يسمعها بصوت الحكاية */
+  let sAud = null; const lastW = [];
+  const stopS = () => { if (sAud) { sAud.pause(); sAud.src = ''; sAud = null; } SFX.stopSpeak(); };
+  const bare = (w) => (A.lang === 'ar' ? wl(w).replace(/^ال/, '').replace(/^(.)([\u064b-\u0652]*)/, (m, c, d) => c + d.replace('\u0651', '')) : wl(w).replace(/^(the |le |la |les |l’|der |die |das )/i, ''));
   A.GAMES.w_cards = {
-    rounds: 8, init() { set = pickSet(8); },
+    rounds: 8, dispose: stopS,
+    init() {
+      const S = window.WSENT[A.lang]; const has = (w) => S[w[0]]; const mine = pool().filter(has), all = W().filter(has);
+      const fresh = (L) => A.shuffle(L.filter((w) => !lastW.includes(w[0]))).concat(A.shuffle(L.filter((w) => lastW.includes(w[0]))));
+      set = [...new Set(fresh(mine).concat(fresh(all)))].slice(0, 8); lastW.push(...set.map((w) => w[0])); lastW.splice(0, Math.max(0, lastW.length - 32));
+    },
     round(r, api) {
-      const w = set[r];
-      const box = document.createElement('div'); box.className = 'flash';
-      box.innerHTML = `<div class="im" style="background-image:url(${A.img(w[2])})"></div><div class="info"><div class="w" lang="${A.lang}">${A.esc(wl(w))}</div>
-        <button class="btn alt" id="spk">🔊 ${A.esc(L4('اسمع', 'Listen', 'Écouter', 'Hören'))}</button>
-        <div class="tr">${A.LANGS.filter((L) => L !== A.lang).map((L) => `<span class="trs" role="button" data-l="${L}" lang="${L}"><em>${L.toUpperCase()}</em>🔊 ${A.esc(wl(w, L))}</span>`).join('')}</div>
-        <button class="btn teal" id="know">✓ ${A.esc(L4('عرفتها', 'I know it', 'Je le sais', 'Kann ich'))}</button></div>`;
-      api.body.append(box); setTimeout(() => say(w), 350);
-      A.$('#spk', box).addEventListener('click', () => say(w));
-      A.$$('.trs', box).forEach((t) => t.addEventListener('click', () => SFX.speak(wl(w, t.dataset.l), t.dataset.l)));
-      A.$('#know', box).addEventListener('click', () => { learn(w); api.ok(); api.next(500); });
+      stopS();
+      const L = A.lang; let w = set[r]; if (!window.WSENT[L][w[0]]) w = W().find((x) => window.WSENT[L][x[0]] && !set.includes(x));
+      const [c, si, st, en] = window.WSENT[L][w[0]]; const ch = window.STORY.langs[L][c], sen = ch.s[si];
+      let k = 0; ch.a.forEach((a, i) => { if (a[0] <= si) k = i; }); const im = window.STORY.imgs[c + 1][k][0];
+      const val = w[1] === 99; const wrong = A.pick(W().filter((x) => x !== w && (x[1] === 99) === val && (val || (x[1] !== w[1] && x[1] !== c + 1)) && !sen.includes(bare(x))), 2);
+      const box = document.createElement('div'); box.className = 'ws';
+      const line = (mid) => `${A.esc(sen.slice(0, st))}${mid}${A.esc(sen.slice(en))}`;
+      box.innerHTML = `<div class="ws-im" style="background-image:url(${A.img(im)})"></div><div class="ws-in"><span class="ws-t">📖 ${A.esc(ch.title)}</span>
+        <p class="ws-s" lang="${L}">${line('<i class="ws-b">؟</i>'.replace('؟', L === 'ar' ? '؟' : '?'))}</p><div class="ws-o"></div></div>`;
+      api.body.append(box);
+      const play = () => {
+        stopS(); const a = ch.t && ch.t[si] !== undefined;
+        if (!a) { SFX.speak(sen, L); return; }
+        const end = ch.t[si + 1] || ch.d; const au = new Audio(`audio/${L}/${String(c).padStart(2, '0')}.mp3`); sAud = au;
+        au.addEventListener('loadedmetadata', () => { au.currentTime = Math.max(0, ch.t[si] - .05); au.play().catch(() => {}); }, { once: true });
+        au.addEventListener('timeupdate', () => { if (au.currentTime >= end - .03) au.pause(); });
+      };
+      const o = A.$('.ws-o', box); let locked = false;
+      o.innerHTML = A.shuffle([w, ...wrong]).map((x) => `<button class="ws-c" data-w="${x[0]}"><b lang="${L}">${A.esc(bare(x))}</b></button>`).join('');
+      A.$$('.ws-c', o).forEach((b) => b.addEventListener('click', () => {
+        if (locked) return;
+        if (b.dataset.w !== w[0]) { b.classList.add('no'); b.disabled = true; api.bad(); return; }
+        locked = true; learn(w); api.ok(); A.$('.ws-s', box).innerHTML = line(`<mark>${A.esc(sen.slice(st, en))}</mark>`);
+        o.innerHTML = `<div class="ws-ok"><button class="btn alt" id="wsa">🔊 ${A.esc(L4('اسمعها تاني', 'Hear it again', 'Réécouter', 'Nochmal hören'))}</button><button class="btn teal" id="wsn">${A.esc(L4('اللي بعدها', 'Next', 'Suivant', 'Weiter'))} ➜</button></div>`;
+        A.$('#wsa', o).addEventListener('click', play); let went = false;
+        A.$('#wsn', o).addEventListener('click', () => { if (went) return; went = true; stopS(); api.next(150); });
+        setTimeout(play, 650);
+      }));
     },
   };
   A.GAMES.w_pic = {

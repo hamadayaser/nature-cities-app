@@ -376,3 +376,18 @@ h2.sec{font-family:var(--fh);font-size:clamp(22px,4.4vh,34px);color:var(--ink);f
 @media(max-height:480px){.jd.later .jd-say p{display:none}}
 .hintc{animation:hintP .8s infinite alternate}@keyframes hintP{from{opacity:.35}}
 .wcard{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;padding:0}.wcard .im{flex:none}
+
+/* الكلمة في الحكاية */
+.ws{display:flex;gap:18px;align-items:center;width:100%;max-width:1120px;flex:1;min-height:0}
+.ws-im{flex:1.1;aspect-ratio:16/9;max-height:62vh;border-radius:22px;background-size:cover;background-position:center;box-shadow:var(--sh)}
+.ws-in{flex:1;min-width:0;display:flex;flex-direction:column;gap:clamp(6px,1.8vh,14px)}
+.ws-t{align-self:flex-start;background:var(--paper2);border-radius:12px;padding:3px 12px;font-weight:800;font-size:clamp(12px,2.2vh,16px)}
+.ws-s{margin:0;background:#fff;border-radius:20px;box-shadow:var(--sh);padding:clamp(8px,2vh,18px) 18px;font-weight:700;font-size:clamp(16px,3.4vh,25px);line-height:1.75}
+.ws-b{font-style:normal;display:inline-block;min-width:3.6em;text-align:center;border-bottom:4px dashed #e9a13b;color:#e9a13b;line-height:1.2;margin:0 3px}
+.ws-s mark{background:#ffe08a;color:inherit;border-radius:8px;padding:0 3px}
+.ws-o{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ws-c{background:#fff;border:3px solid transparent;border-radius:16px;box-shadow:var(--sh);padding:0;overflow:hidden;display:flex;flex-direction:column}
+.ws-c span{aspect-ratio:16/9;background-size:cover;background-position:center}
+.ws-c b{padding:clamp(8px,2.2vh,16px) 6px;font-size:clamp(16px,3.4vh,25px);font-weight:800;overflow-wrap:anywhere}
+.ws-c.no{opacity:.4;border-color:#ff5252}
+.ws-ok{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap}

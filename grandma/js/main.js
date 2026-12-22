@@ -15,5 +15,11 @@
   // ما ينطقش أي كلمة لما اللغة تتغير — بس يعيد رسم الشاشة
   A.onLang = () => { SFX.stopSpeak(); A.refresh(); };
   A.go('intro', null, false);
-  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    // نسخة جديدة نزلت: لو الطفل لسه على الشاشة الرئيسية نحدّث على طول، ولو جوه حاجة نستنى لحد ما يرجع
+    const had = !!navigator.serviceWorker.controller; let pend = false;
+    const idle = () => A.cur && ['intro', 'home'].includes(A.cur.name);
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had || pend) return; pend = true; const t = setInterval(() => { if (idle()) { clearInterval(t); location.reload(); } }, 700); });
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((r) => r.update()).catch(() => {});
+  }
 })();
