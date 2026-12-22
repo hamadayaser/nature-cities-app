@@ -1,0 +1,58 @@
+You are a strict French (native Parisian accent) audio proofreader for a children's audiobook. Listen to the attached audio VERY carefully from start to end. Below is the exact reference text, numbered by line. The audio should read each line exactly, in order, with natural native pronunciation. Different lines are voiced by different characters.
+
+Report EVERY problem you hear, including:
+1. Any word, phrase or line that is repeated by mistake (very important: short lines sometimes get repeated 2-3 times).
+2. Skipped, swallowed or extra words; words not in the text.
+3. Mispronounced words, wrong names, foreign/Arabic accent on a word, gibberish syllables.
+4. Stuttering, false starts, glitches, strange noises.
+5. A line that is clearly voiced in the wrong mood (e.g. laughing on a sad line).
+
+Output ONLY a list, one problem per row, in this exact format, sorted by time:
+mm:ss | line number | severity (HIGH or LOW) | what was heard | what is wrong (short, in English)
+If you hear no problems at all, write exactly: NO PROBLEMS
+Do not invent problems; only report what you actually hear. Timestamps must be accurate to the second.
+
+Reference text:
+0. Histoire 19 : Le collier d'argent.
+1. J'étais chez ma grand-mère et je lui racontais ma sortie de la veille avec mon père pour rendre visite à des proches qui habitent dans un quartier éloigné. Je lui ai dit : « Papa et moi sommes montés dans le métro et nous nous sommes assis. Un peu plus tard, une dame âgée est montée, alors Papa s'est levé de son siège et l'a laissée s'asseoir à sa place. » Grand-mère a dit :
+2. « Ton père a fait une chose merveilleuse ! Il a cédé sa place à cette dame âgée par respect pour son âge et par souci pour elle, car on peut devenir fragile en vieillissant. »
+3. J'ai dit à Grand-mère : « Et quand j'ai dit à Papa : “Assieds-toi à ma place et je reste debout”, Papa a répondu : “Non, tu dois être fatiguée par ce long trajet.” » Grand-mère a dit :
+4. « Bravo à toi, et encore bravo à ton père ! Il a fait preuve de tendresse envers toi, conscient qu'à ton jeune âge on se fatigue vite lors des longs trajets. »
+5. Puis Grand-mère a ajouté :
+6. « Cela me rappelle Hala et ses deux sœurs. »
+7. J'ai dit à ma grand-mère : « Si elles ont une histoire, j'aimerais beaucoup l'entendre ! » Grand-mère a répondu :
+8. « Bien sûr, Aya »
+9. Et elle a commencé :
+10. Le jour du mariage de Hala approchait. Hala était la deuxième de trois sœurs. Heba, la plus jeune, avait dix ans, et Walaa, l'aînée, s'était mariée un an plus tôt. Tandis que Hala préparait son mariage et s'apprêtait à quitter la maison de ses parents pour la maison qu'elle allait partager avec son mari, elle commença à passer en revue ses affaires pour rassembler ce qu'elle devait emporter.
+11. Ce faisant, Hala ouvrit un tiroir de bureau qu'elle n'avait pas ouvert depuis un moment et en sortit les affaires qu'elle y avait rangées. Parmi eux se trouvait un joli collier d'argent. Elle dit à Walaa, qui se trouvait dans la chambre avec elle :
+12. « Je n'ai plus besoin de ce collier d'argent, puisque j'ai maintenant un collier en or. »
+13. Walaa dit :
+14. « Il est toujours aussi joli ! Si cela ne te dérange pas, je pourrais le prendre. »
+15. Hala répondit :
+16. « Bien sûr, il est à toi ! »
+17. et lui tendit le collier. Juste à ce moment-là, Walaa entendit leur mère l'appeler de l'extérieur de la chambre ; elle se hâta de sortir, laissant le collier posé sur la table. Entre-temps, Heba entra dans la chambre. En s'approchant de la table, elle aperçut le collier d'argent et s'exclama avec admiration devant Hala :
+18. « Comme il est joli ! À qui est ce collier ? »
+19. Hala hésita un instant puis répondit :
+20. « Il est à Walaa. »
+21. Hala vit la déception passer sur le visage de Heba, et elle comprit aussitôt que Heba aurait aimé que le collier soit à elle. À la fin de la journée, Walaa rentra chez elle en emportant le collier, tandis que Hala n'arrêtait pas de réfléchir : Heba veut ce collier, mais je l'ai déjà donné à Walaa — que dois-je faire ?
+22. Hala était trop gênée pour redemander le collier à Walaa après le lui avoir offert, car Walaa était sa grande sœur et respecter ses aînés est un devoir. En même temps, Hala voulait faire plaisir à Heba, car c'était sa petite sœur et montrer bonté et tendresse aux plus jeunes est aussi un devoir.
+23. Le lendemain, Walaa revint aider Hala à poursuivre les préparatifs du mariage, et Hala remarqua qu'elle portait le collier d'argent. À la fin de la journée, quand vint le moment pour Walaa de rentrer chez elle, Hala remarqua que Walaa ne portait plus le collier. Hala lui demanda :
+24. « Où est le collier, Walaa ? »
+25. Walaa répondit :
+26. « Je l'ai donné à Heba. »
+27. Ravie, Hala demanda :
+28. « Vraiment ? Pourquoi ? »
+29. Walaa sourit et dit :
+30. « J'ai vu Heba regarder le collier autour de mon cou avec tant d'admiration, alors je l'ai enlevé et je le lui ai donné. »
+31. Hala dit :
+32. « Tu as fait un si beau geste ! J'avais bien senti que Heba voulait vraiment ce collier. »
+33. Walaa demanda :
+34. « Alors pourquoi ne me l'as-tu pas dit — ou pourquoi ne me l'a-t-elle pas dit elle-même ? »
+35. Hala expliqua :
+36. « Tu sais combien Heba est polie ; elle respecte toujours ses aînés, et comme tu as plusieurs années de plus qu'elle, elle n'a pas voulu te demander quelque chose que tu voulais pour toi. »
+37. Walaa répondit :
+38. « Oui, et c'est ma petite sœur ; je l'aime et je tiens à elle — parfois j'ai l'impression qu'elle est comme ma propre fille, et je ne pourrais jamais garder pour moi quelque chose qu'elle désire. »
+39. Hala sourit et dit :
+40. « Que Dieu vous bénisse toutes les deux et vous garde pour moi comme mes sœurs bien-aimées. »
+41. J'ai dit à ma grand-mère : « J'aimerais que tous les frères et sœurs se traitent avec autant d'amour et de respect ! » Grand-mère a répondu :
+42. « Oui — et j'aimerais que tout le monde agisse ainsi : le plus jeune traitant le plus âgé avec respect et courtoisie, et le plus âgé montrant miséricorde, bonté et tendresse envers le plus jeune. Si cela arrivait, nous vivrions dans un monde rempli d'amour et de paix. »
