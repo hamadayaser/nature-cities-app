@@ -1,0 +1,64 @@
+You are a strict French (native Parisian accent) audio proofreader for a children's audiobook. Listen to the attached audio VERY carefully from start to end. Below is the exact reference text, numbered by line. The audio should read each line exactly, in order, with natural native pronunciation. Different lines are voiced by different characters.
+
+Report EVERY problem you hear, including:
+1. Any word, phrase or line that is repeated by mistake (very important: short lines sometimes get repeated 2-3 times).
+2. Skipped, swallowed or extra words; words not in the text.
+3. Mispronounced words, wrong names, foreign/Arabic accent on a word, gibberish syllables.
+4. Stuttering, false starts, glitches, strange noises.
+5. A line that is clearly voiced in the wrong mood (e.g. laughing on a sad line).
+
+Output ONLY a list, one problem per row, in this exact format, sorted by time:
+mm:ss | line number | severity (HIGH or LOW) | what was heard | what is wrong (short, in English)
+If you hear no problems at all, write exactly: NO PROBLEMS
+Do not invent problems; only report what you actually hear. Timestamps must be accurate to the second.
+
+Reference text:
+0. Histoire 9 : Adnan sauve le cheval.
+1. J'ai raconté à ma grand-mère qu'une amie à l'école m'avait donné un bonbon si délicieux que je n'avais jamais rien goûté de pareil. « J'ai été tentée de glisser la main dans son sac pour en prendre un autre, ai-je avoué, mais bien sûr je ne l'ai pas fait, parce que c'est mal — et j'étais trop timide pour en demander un deuxième à mon amie. » Grand-mère a dit :
+2. « Tu as fait ce qu'il fallait — exactement comme Adnan. »
+3. Je lui ai demandé : « Grand-mère, quelle est l'histoire d'Adnan ? » Elle a répondu :
+4. Adnan était un pauvre berger qui gardait des moutons qui ne lui appartenaient pas, ne gagnant qu'un modeste salaire de leur propriétaire et vivant avec sa famille dans une petite maison. Un jour, Adnan et son fils sortirent avec le troupeau et le chien qui le gardait. En marchant, ils aperçurent un animal étendu sur le bord de la route. Ils s'approchèrent et découvrirent que c'était un cheval. Le chien se mit à le flairer prudemment. Adnan dit :
+5. « Le cheval respire encore, mais il a l'air complètement épuisé. »
+6. Il sortit son outre pour lui donner de l'eau. Dès que l'eau toucha la bouche du cheval, celui-ci reprit vie et but avidement. Puis Adnan offrit au cheval quelques légumes et fruits frais, qu'il dévora avec appétit. Le fils d'Adnan protesta :
+7. « Mais Papa, c'est notre repas que nous allions manger ! »
+8. Son père répondit :
+9. « Le plus important est de sauver cette pauvre bête qui était sur le point de mourir. »
+10. Le fils contempla le cheval avec admiration et demanda à son père :
+11. « Combien vaut ce cheval, Papa ? »
+12. Son père répondit :
+13. « Je suppose qu'il vaut des dizaines de milliers de dirhams ; il semble être de race pure. »
+14. Le fils dit :
+15. « Prenons-le et vendons-le alors ! Nous avons désespérément besoin d'argent. »
+16. Adnan répondit :
+17. « Cela ne nous est pas permis, mon fils. Il ne nous appartient pas pour que nous puissions le vendre. »
+18. Le fils insista :
+19. « Mais c'est nous qui l'avons trouvé ! »
+20. Son père dit :
+21. « Même ainsi, nous pouvons chercher son propriétaire ou l'amener à la police afin qu'elle retrouve son propriétaire. »
+22. Le fils montra la selle posée sur le dos du cheval et dit :
+23. « Regarde cette selle luxueuse incrustée d'or et de pierres précieuses, Papa ! De toute évidence, ce cheval appartient à un homme riche. Cela ne fera aucun mal à un homme riche si nous gardons la selle et lui rendons le cheval ; les joyaux de la selle nous rapporteront beaucoup d'argent si nous les vendons. »
+24. Adnan dit fermement :
+25. « Demande pardon à Dieu, mon enfant ! Le cheval comme sa selle appartiennent à leur propriétaire, et nous ne prenons pas ce qu'il ne nous est pas permis de prendre. »
+26. Le garçon remarqua alors deux lettres gravées sur la selle du cheval et dit :
+27. « Regarde, Papa — la lettre Qaf (ق) est gravée sur la selle à côté de la lettre Mim (م). Que peuvent bien signifier ces deux lettres ? »
+28. Adnan réfléchit un instant et dit :
+29. « Peut-être que Qaf est l'initiale de “Qadri” et Mim celle de “Murad” — c'est-à-dire Qadri ibn Murad, le chef des marchands du royaume. Si c'est le cas, ce cheval lui appartient et nous devons le lui rendre. »
+30. Le fils demanda :
+31. « Attends — ce cheval est-il venu ici tout seul ? Où est la personne qui le montait ? »
+32. Adnan et son fils regardèrent autour d'eux et repérèrent des traces de sabots menant vers la forêt voisine. Ils suivirent les empreintes dans les bois avec leur chien. Adnan chercha quelqu'un parmi les arbres en appelant :
+33. « Ô propriétaire du cheval, êtes-vous là ? »
+34. Personne ne répondit. Soudain, le chien se mit à aboyer et courut vers un arbre en particulier. Adnan et son fils le suivirent et trouvèrent un jeune homme allongé sous l'arbre, dans un état de grand épuisement. Adnan se hâta de lui donner à boire et, avec l'aide de son fils, le hissa sur le cheval, qui avait désormais repris des forces. Adnan et son fils conduisirent le cheval — avec le jeune homme sur son dos — jusqu'à la demeure de maître Qadri ibn Murad. Adnan demanda à le voir et lui demanda :
+35. « Ce jeune homme est-il un de vos proches, monsieur ? Et ce cheval vous appartient-il ? »
+36. Maître Qadri répondit :
+37. « Non, ce n'est pas mon cheval. »
+38. Puis il s'approcha de la selle, lut les deux lettres gravées et s'écria :
+39. « Qaf et Mim, ce sont les initiales de Qasr Malaki (palais royal). Ce cheval vient du palais ! »
+40. Puis il regarda attentivement le jeune homme sur le cheval et s'exclama :
+41. « Mon Dieu ! C'est le petit-fils du roi ! Les gardes du palais royal le cherchent depuis hier soir ! Il est sorti à cheval hier pour se promener et n'est jamais rentré. Il a peut-être eu un accident ou est tombé de cheval et s'est blessé. Dieu sait exactement ce qui lui est arrivé ! »
+42. Maître Qadri ordonna aussitôt à ses serviteurs de porter secours au petit-fils du roi et de courir au palais royal prévenir les gardes que le prince avait été retrouvé. Les gardes du roi arrivèrent peu après et escortèrent le prince jusqu'au palais de son grand-père.
+43. Plus tard, le roi apprit que c'était Adnan qui avait sauvé à la fois son petit-fils et le cheval ; il ordonna donc une magnifique récompense pour lui et envoya quelques soldats chez Adnan. Quand Adnan ouvrit sa porte, il vit les soldats portant un coffre ouvragé et un parchemin roulé, suivis d'un troupeau de chèvres et de moutons. L'un des soldats annonça :
+44. « Par ordre de Sa Majesté le roi, il vous est accordé dix moutons, un coffre rempli d'or et de joyaux, ainsi qu'une grande maison pour vous et votre famille. »
+45. Le soldat tendit le parchemin à Adnan et ajouta :
+46. « Voici l'acte de propriété de la maison. »
+47. Je me suis écriée devant ma grand-mère : « Gloire à Dieu ! Le fils d'Adnan avait souhaité prendre les joyaux de la selle du cheval, et Dieu leur a offert tout un coffre plein d'or et de joyaux ! » Grand-mère a souri et a dit :
+48. « Parce qu'Adnan a refusé de prendre un bien interdit — refusant de garder le cheval ou sa selle puisqu'ils ne lui appartenaient pas — Dieu l'a récompensé par une abondance de richesses et de bienfaits par une voie licite. En vérité, quiconque renonce à ce qui est interdit par crainte de Dieu, Dieu le remplace par une subsistance licite. »
