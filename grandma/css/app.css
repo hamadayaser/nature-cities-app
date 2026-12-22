@@ -375,3 +375,4 @@ h2.sec{font-family:var(--fh);font-size:clamp(22px,4.4vh,34px);color:var(--ink);f
 .jd-act .btn:disabled{opacity:.4;filter:grayscale(.6)}
 @media(max-height:480px){.jd.later .jd-say p{display:none}}
 .hintc{animation:hintP .8s infinite alternate}@keyframes hintP{from{opacity:.35}}
+.wcard{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;padding:0}.wcard .im{flex:none}
