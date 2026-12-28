@@ -239,7 +239,7 @@
         ms.forEach((m, i) => m.classList.toggle('out', out.has(i)));
         acc.disabled = out.size !== N - 1;
       };
-      more.addEventListener('click', () => { if (locked || heard >= K) return; heard++; SFX.click(); draw2(); });
+      more.addEventListener('click', () => { if (locked || heard >= K) return; heard++; box.classList.add('more'); SFX.click(); draw2(); });
       ms.forEach((m, i) => m.addEventListener('click', () => {
         if (locked) return; if (out.has(i)) out.delete(i); else if (out.size < N - 1) out.add(i); SFX.click(); draw2();
       }));

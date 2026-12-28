@@ -8,7 +8,16 @@
     if (L === 'ar') return s.replace(/[ً-ْٰ]/g, '').replace(/^ال/, '').replace(/\s/g, '');
     return s.replace(/^(the |le |la |les |l’|der |die |das )/i, '').replace(/\s/g, '');
   };
-  const say = (w) => SFX.speak(wl(w), A.lang);
+  // العربي متسجّل بصوت حقيقي بنطق مضبوط؛ لو التسجيل مش موجود نرجع لصوت الجهاز
+  let wAud = null;
+  const sayW = (w, L) => {
+    SFX.stopSpeak(); if (wAud) { wAud.pause(); wAud = null; }
+    if (L !== 'ar') { SFX.speak(wl(w, L), L); return; }
+    const a = new Audio(`audio/words/${w[0]}.mp3`); wAud = a; let fb = false;
+    const back = () => { if (!fb && wAud === a) { fb = true; SFX.speak(wl(w, 'ar'), 'ar'); } };
+    a.addEventListener('error', back); a.play().catch((e) => { if (e && e.name === 'NotSupportedError') back(); });
+  };
+  const say = (w) => sayW(w, A.lang);
   const learn = (w) => { if (!A.SV.learned[w[0]]) A.bump(() => { A.SV.learned[w[0]] = 1; }); };
   const L4 = (a, b, c, d) => A.tr([a, b, c, d]);
   let filter = 0; // 0 = الكل
@@ -30,9 +39,9 @@
       const ws = pool();
       view.innerHTML = `<div class="screen"><div class="wact">${ACTS.map((a) => `<button class="gcard" data-a="${a.id}"><div class="im" style="background-image:url(${A.img(a.img)})"><span>${a.ic}</span></div><div class="tx"><b>${A.esc(A.tr(a.t))}</b><small>${A.esc(A.tr(a.d))}</small></div></button>`).join('')}</div>
         <div class="wtabs">${tabs.map((k) => `<button class="chip ${k === filter ? 'on' : ''}" data-f="${k}">${A.esc(tabName(k))}</button>`).join('')}</div>
-        <div class="wgrid">${ws.map((w) => `<button class="wcard" data-w="${w[0]}"><div class="im" style="background-image:url(${A.img(w[2])})"></div><b lang="${A.lang}">${A.esc(wl(w))}</b><small>${A.LANGS.filter((L) => L !== A.lang).map((L) => `<span class="trs" role="button" data-l="${L}" lang="${L}">🔊 ${A.esc(wl(w, L))}</span>`).join(' ')}</small>${A.SV.learned[w[0]] ? '<span class="lv">✓</span>' : ''}</button>`).join('')}</div></div>`;
+        <div class="wgrid">${ws.map((w) => `<button class="wcard" data-w="${w[0]}"><div class="im" style="background-image:url(${A.img(w[2])})"></div><b lang="${A.lang}">${A.esc(wl(w))}</b><small>${A.LANGS.filter((L) => L !== A.lang).map((L) => `<span class="trs" role="button" data-l="${L}" lang="${L}">🔊 ${A.esc(wl(w, L))}</span>`).join(' ')}</small></button>`).join('')}</div></div>`;
       A.$$('.chip', view).forEach((b) => b.addEventListener('click', () => { filter = +b.dataset.f; SFX.click(); draw(); }));
-      A.$$('.wcard', view).forEach((b) => b.addEventListener('click', (e) => { const w = W().find((x) => x[0] === b.dataset.w); const t = e.target.closest('.trs'); if (t) { e.stopPropagation(); SFX.speak(wl(w, t.dataset.l), t.dataset.l); t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 600); return; } say(w); }));
+      A.$$('.wcard', view).forEach((b) => b.addEventListener('click', (e) => { const w = W().find((x) => x[0] === b.dataset.w); const t = e.target.closest('.trs'); if (t) { e.stopPropagation(); sayW(w, t.dataset.l); t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 600); return; } say(w); }));
       A.$$('.gcard', view).forEach((b) => b.addEventListener('click', () => { SFX.click(); A.go('wact', b.dataset.a); }));
     }
     draw();
@@ -79,9 +88,10 @@
     round(r, api) {
       stopS();
       const L = A.lang; let w = set[r]; if (!window.WSENT[L][w[0]]) w = W().find((x) => window.WSENT[L][x[0]] && !set.includes(x));
-      const [c, si, st, en] = window.WSENT[L][w[0]]; const ch = window.STORY.langs[L][c], sen = ch.s[si];
+      const [c, si, st, en, op, def] = window.WSENT[L][w[0]]; const ch = window.STORY.langs[L][c], sen = ch.s[si];
       let k = 0; ch.a.forEach((a, i) => { if (a[0] <= si) k = i; }); const im = window.STORY.imgs[c + 1][k][0];
-      const val = w[1] === 99; const wrong = A.pick(W().filter((x) => x !== w && (x[1] === 99) === val && (val || (x[1] !== w[1] && x[1] !== c + 1)) && !sen.includes(bare(x))), 2);
+      const val = w[1] === 99; const wrong = A.pick(W().filter((x) => x !== w && (x[1] === 99) === val && (val || (x[1] !== w[1] && x[1] !== c + 1)) && !sen.includes(bare(x)) && (L !== 'ar' || /^ال/.test(wl(x)))), 2);
+      const lab = (x) => (x === w && op) ? op : (L === 'ar' && def ? wl(x) : bare(x));
       const box = document.createElement('div'); box.className = 'ws';
       const line = (mid) => `${A.esc(sen.slice(0, st))}${mid}${A.esc(sen.slice(en))}`;
       box.innerHTML = `<div class="ws-im" style="background-image:url(${A.img(im)})"></div><div class="ws-in"><span class="ws-t">📖 ${A.esc(ch.title)}</span>
@@ -92,10 +102,11 @@
         if (!a) { SFX.speak(sen, L); return; }
         const end = ch.t[si + 1] || ch.d; const au = new Audio(`audio/${L}/${String(c).padStart(2, '0')}.mp3`); sAud = au;
         au.addEventListener('loadedmetadata', () => { au.currentTime = Math.max(0, ch.t[si] - .05); au.play().catch(() => {}); }, { once: true });
-        au.addEventListener('timeupdate', () => { if (au.currentTime >= end - .03) au.pause(); });
+        // نقف في السكتة بعد الجملة بالظبط، قبل ما تبدأ الجملة اللي بعدها
+        const stopAt = end - (ch.t[si + 1] ? .2 : 0); const iv = setInterval(() => { if (sAud !== au) { clearInterval(iv); return; } if (au.currentTime >= stopAt) { au.pause(); clearInterval(iv); } }, 30);
       };
       const o = A.$('.ws-o', box); let locked = false;
-      o.innerHTML = A.shuffle([w, ...wrong]).map((x) => `<button class="ws-c" data-w="${x[0]}"><b lang="${L}">${A.esc(bare(x))}</b></button>`).join('');
+      o.innerHTML = A.shuffle([w, ...wrong]).map((x) => `<button class="ws-c" data-w="${x[0]}"><b lang="${L}">${A.esc(lab(x))}</b></button>`).join('');
       A.$$('.ws-c', o).forEach((b) => b.addEventListener('click', () => {
         if (locked) return;
         if (b.dataset.w !== w[0]) { b.classList.add('no'); b.disabled = true; api.bad(); return; }
@@ -157,7 +168,7 @@
       const names = { ar: L4('العربية', 'Arabic', 'arabe', 'Arabisch'), en: L4('الإنجليزية', 'English', 'anglais', 'Englisch'), fr: L4('الفرنسية', 'French', 'français', 'Französisch'), de: L4('الألمانية', 'German', 'allemand', 'Deutsch') };
       const div = document.createElement('div'); div.innerHTML = pic(w, 'height:min(36vh,260px)'); api.body.append(div.firstChild);
       api.body.append(A.qbox(`«${A.esc(wl(w))}» ${A.esc(L4('بـ', 'in', 'en', 'auf'))} ${A.esc(names[T2])}؟`.replace('؟', A.lang === 'ar' ? '؟' : '?')));
-      const o = A.textOpts(api, [wl(w, T2), wl(wrong[0], T2), wl(wrong[1], T2)], 0, () => { learn(w); SFX.speak(wl(w, T2), T2); });
+      const o = A.textOpts(api, [wl(w, T2), wl(wrong[0], T2), wl(wrong[1], T2)], 0, () => { learn(w); sayW(w, T2); });
       o.setAttribute('lang', T2); o.style.direction = T2 === 'ar' ? 'rtl' : 'ltr'; api.body.append(o);
     },
   };

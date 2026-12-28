@@ -108,8 +108,11 @@
     return wrap;
   }
   /* أداة: اختيارات نصية */
+  const bags = {};
   function textOpts(api, opts, correctIdx, onRight) {
-    const order = A.shuffle(opts.map((o, i) => i));
+    // مكان الإجابة الصح بيلف على كل الأماكن بالتساوي (كيس أماكن بيتخلط) بدل ما يتكرر في آخر اختيار
+    const n = opts.length; bags[n] = bags[n] && bags[n].length ? bags[n] : A.shuffle([...Array(n).keys()].concat([...Array(n).keys()]));
+    const order = A.shuffle(opts.map((o, i) => i).filter((i) => i !== correctIdx)); order.splice(bags[n].pop(), 0, correctIdx);
     const wrap = document.createElement('div'); wrap.className = 'opts';
     wrap.innerHTML = order.map((i) => `<button class="opt" data-i="${i}">${A.esc(opts[i])}</button>`).join('');
     let locked = false;
