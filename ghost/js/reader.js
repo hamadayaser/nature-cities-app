@@ -113,7 +113,9 @@
       return { s, x, y };
     }
     // صور مهمة أطرافها: حركة أهدى عشان مفيش حاجة تتقص
-    const GENTLE = { s1_26: .3, s1_60: .3, s2_02: .3, s2_37: .3, s4_22: .3, s4_33: .3, s4_60: .3, s4_73: .3, s5_21: .5 };
+  // صور فيها حاجة مهمة على الجنب (زي الساعة) لازم تبان وسط القص
+  const FOCUS = { s4_12: '92% 50%', s4_01: '12% 50%' };
+    const GENTLE = { s4_12: .3, s1_26: .3, s1_60: .3, s2_02: .3, s2_37: .3, s4_22: .3, s4_33: .3, s4_60: .3, s4_73: .3, s5_21: .5 };
     const tf = (st, g = 1) => `scale(${(1 + (st.s - 1) * g).toFixed(4)}) translate(${(st.x * g).toFixed(3)}%,${(st.y * g).toFixed(3)}%)`;
     function startCamera(im, k, id) {
       const g = GENTLE[id] || 1;
@@ -136,7 +138,7 @@
       if (k === curImg || k < 0) return; curImg = k;
       const [id, tag] = imgs[k];
       layer = 1 - layer; const sc = scs[layer], im = A.$('img', sc);
-      im.src = A.img(id);
+      im.src = A.img(id); im.style.objectPosition = FOCUS[id] || '';
       // حركة كاميرا هادية ومتعمّدة: زووم بطيء مع ميل ناحية مختلفة كل مرة
       startCamera(im, k, id);
       scs.forEach((s, i) => s.classList.toggle('on', i === layer));
@@ -172,6 +174,9 @@
     }
     let curW = null;
     function setWd(si, t) { const W = ch.w[si]; let k = -1; for (let j = 0; j < W.length; j++) { if (W[j] <= t + .06) k = j; else break; } const el = sns[si] && sns[si].children[k]; if (el === curW) return; if (curW) curW.classList.remove('now'); curW = el || null; if (curW) curW.classList.add('now'); }
+    const hd = view.querySelector('.tscroll h3'); const inTitle = (t) => !!ch.h && t < ch.t[0] - .2;
+    // اسم القصة بيتقال الأول: العنوان هو اللي بيتلوّن لحد ما أول جملة تبدأ
+    function titleOn(t) { hd.classList.toggle('on', inTitle(t) && t < ch.h[1] + .25 && !!audio && !audio.paused); }
     function snForTime(t) { let k = 0; for (let i = 0; i < ch.t.length; i++) { if (ch.t[i] <= t + .12) k = i; else break; } return k; }
 
     showImg(0, false);
@@ -183,13 +188,14 @@
       const upd = () => {
         const t = audio.currentTime, d = audio.duration || ch.d;
         bar.style.width = (t / d * 100) + '%'; tm.textContent = `${A.fmt(t)} / ${A.fmt(d)}`;
+        titleOn(t); if (inTitle(t)) { setSn(-1); setWd(0, -9); showImg(0, false); if (scroller.scrollTop > 4) { lastTop = 0; scroller.scrollTo({ top: 0, behavior: 'smooth' }); } return; }
         const si = snForTime(t); setSn(si); setWd(si, t); showImg(imgForTime(t), !audio.paused);
         const s0 = ch.t[si], s1 = ch.t[si + 1] || d; follow((t - s0) / Math.max(.5, s1 - s0), false);
         if (t >= d - 1.5) markRead();
       };
       audio.addEventListener('timeupdate', upd);
       // الكلمة بتتلوّن بدقة أعلى من timeupdate
-      let wr = 0; const wloop = () => { if (!audio.paused) { const t = audio.currentTime; setWd(snForTime(t), t); showImg(imgForTime(t), true); } wr = requestAnimationFrame(wloop); }; wloop(); A._wr = () => cancelAnimationFrame(wr);
+      let wr = 0; const wloop = () => { if (!audio.paused) { const t = audio.currentTime; titleOn(t); if (!inTitle(t)) setWd(snForTime(t), t); showImg(imgForTime(t), true); } wr = requestAnimationFrame(wloop); }; wloop(); A._wr = () => cancelAnimationFrame(wr);
       audio.addEventListener('play', () => { pp.textContent = '❚❚'; A.guide(''); });
       audio.addEventListener('pause', () => { pp.textContent = '▶'; });
       audio.addEventListener('ended', () => { pp.textContent = '▶'; markRead(); A.confetti(40); SFX.win(); });
@@ -204,6 +210,7 @@
         const r = pg.getBoundingClientRect(); let f = (e.clientX - r.left) / r.width; if (getComputedStyle(pg).direction === 'rtl') f = 1 - f;
         audio.currentTime = f * (audio.duration || ch.d); upd();
       });
+      hd.addEventListener('click', () => { audio.currentTime = 0; curSn = -2; upd(); audio.play().catch(() => {}); });
       sns.forEach((s) => s.addEventListener('click', () => { const i = +s.dataset.i; audio.currentTime = ch.t[i] + .01; curSn = -1; upd(); audio.play().catch(() => {}); }));
       A.guide(A.lang === 'ar' ? 'دوس ▶ عشان القصة تبدأ، ودوس على أي جملة تسمعها من أولها.' : A.lang === 'en' ? 'Press ▶ to start. Tap any sentence to hear it from there.' : A.lang === 'fr' ? 'Appuie sur ▶. Touche une phrase pour l’écouter.' : 'Drück ▶. Tippe auf einen Satz, um ihn zu hören.', 4500);
     } else {
