@@ -88,7 +88,7 @@
     const scroller = A.$('.tscroll', view), sns = A.$$('.sn', view);
     const dots = A.$$('.pdots i', view), pvs = A.$$('.pv', view);
     let curImg = -1, layer = 0, curSn = -1, anim = null, dir = 1;
-    const audio = hasA ? new Audio(`audio/${L}/${String(c - 1).padStart(2, '0')}.mp3`) : null;
+    const audio = hasA ? new Audio(`audio/${L}/${String(c - 1).padStart(2, '0')}.m4a`) : null;
     if (audio) audio.preload = 'auto';
     A._audio = audio;
 
