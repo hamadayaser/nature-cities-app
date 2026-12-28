@@ -271,7 +271,7 @@
     rounds: 10, init() { bSet = A.pick(G.BIG, 10); },
     round(r, api) {
       const [n, img, q, opts] = bSet[r]; const sc = scene(api, img);
-      sc.side.append(A.qbox(`❓ <b>${A.esc(T(q))}</b>`));
+      sc.side.append(A.qbox(`<b>${A.esc(T(q))}</b>`));
       sc.side.append(A.textOpts(api, opts.map(T), 0));
     },
   };

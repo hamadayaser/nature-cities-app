@@ -79,12 +79,14 @@
     html += '</p>';
     const next = c < window.STORY.langs[L].length ? `<div class="nextch"><button class="btn teal" id="nextCh">${A.esc(A.t('nextCh'))}</button></div>` : '';
     view.innerHTML = `<div class="reader">
-      <div class="stage"><div class="sc"><img alt=""></div><div class="sc"><img alt=""></div><div class="tint"></div><canvas></canvas><div class="flash"></div><div class="vig"></div></div>
+      <div class="stcol"><div class="stage"><div class="sc"><img alt=""></div><div class="sc"><img alt=""></div><div class="tint"></div><canvas></canvas><div class="flash"></div><div class="vig"></div></div>
+        <div class="pics" dir="ltr"><button class="pv" data-d="-1" aria-label="previous picture">‹</button><div class="pdots">${imgs.map(() => '<i></i>').join('')}</div><button class="pv" data-d="1" aria-label="next picture">›</button></div></div>
       <div class="tpanel">${hasA ? '' : `<div class="noaudio">${A.esc(A.t('noAudio'))}</div>`}<div class="tscroll" lang="${L}">${html}${next}</div>
       ${hasA ? `<div class="ctrl"><button class="play" id="pp">▶</button><button class="sm" id="rw" aria-label="-10">⟲</button><button class="sm spd" id="spd">${(A.SV.rate || 1)}×</button><div class="prog" id="pg"><i></i></div><span class="tm" id="tm">0:00 / ${A.fmt(ch.d)}</span></div>` : ''}</div></div>`;
     const stage = A.$('.stage', view), scs = A.$$('.sc', stage), tint = A.$('.tint', stage), flash = A.$('.flash', stage);
     const fx = FX(A.$('canvas', stage));
     const scroller = A.$('.tscroll', view), sns = A.$$('.sn', view);
+    const dots = A.$$('.pdots i', view), pvs = A.$$('.pv', view);
     let curImg = -1, layer = 0, curSn = -1, anim = null, dir = 1;
     const audio = hasA ? new Audio(`audio/${L}/${String(c - 1).padStart(2, '0')}.mp3`) : null;
     if (audio) audio.preload = 'auto';
@@ -134,6 +136,8 @@
     }
     function showImg(k, playing) {
       if (k === curImg || k < 0) return; curImg = k;
+      dots.forEach((d, i) => { d.classList.toggle('on', i === k); d.classList.toggle('past', i < k); });
+      pvs[0].disabled = k === 0; pvs[1].disabled = k === imgs.length - 1;
       const [id, tag] = imgs[k];
       layer = 1 - layer; const sc = scs[layer], im = A.$('img', sc);
       im.src = A.img(id);
@@ -141,7 +145,7 @@
       startCamera(im, k, id);
       scs.forEach((s, i) => s.classList.toggle('on', i === layer));
       // المؤثرات
-      fx.set(PART[tag] || '');
+      fx.set(c === 6 || tag === 'festival' ? '' : PART[tag] || '');
       tint.style.background = TINT[tag] || 'transparent'; tint.style.opacity = TINT[tag] ? 1 : 0;
       if (['quake', 'cave', 'boom'].includes(tag)) { stage.classList.remove('shake'); void stage.offsetWidth; stage.classList.add('shake'); }
       if (['storm', 'glass', 'genie', 'door'].includes(tag)) { flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go'); }
@@ -172,6 +176,19 @@
     }
     function snForTime(t) { let k = 0; for (let i = 0; i < ch.t.length; i++) { if (ch.t[i] <= t + .12) k = i; else break; } return k; }
 
+    /* شريط الصور: كل نقطة صورة. التقليب بالصور بيودّي الصوت والنص لنفس المكان */
+    let jump = () => {};
+    function goPic(k) {
+      k = Math.max(0, Math.min(imgs.length - 1, k)); if (k === curImg) return;
+      jump(k);
+    }
+    pvs.forEach((b) => b.addEventListener('click', () => { SFX.click(); goPic(curImg + +b.dataset.d); }));
+    const strip = A.$('.pdots', view); let drag = false;
+    const pickDot = (e) => { const r = strip.getBoundingClientRect(); goPic(Math.floor((e.clientX - r.left) / r.width * imgs.length)); };
+    strip.addEventListener('pointerdown', (e) => { drag = true; try { strip.setPointerCapture(e.pointerId); } catch (x) { /* */ } pickDot(e); });
+    strip.addEventListener('pointermove', (e) => { if (drag) pickDot(e); });
+    ['pointerup', 'pointercancel'].forEach((n) => strip.addEventListener(n, () => { drag = false; }));
+
     showImg(0, false);
     let marked = !!A.SV.read[c];
     const markRead = () => { if (marked) return; marked = true; A.bump(() => { A.SV.read[c] = 1; }); };
@@ -186,6 +203,11 @@
         if (t >= d - 1.5) markRead();
       };
       audio.addEventListener('timeupdate', upd);
+      jump = (k) => {
+        const t = ch.a[k] && ch.a[k][1]; if (t === null || t === undefined) return;
+        const go = () => { audio.currentTime = t + .06; lastTop = -1; upd(); };
+        if (audio.readyState >= 1) go(); else { audio.addEventListener('loadedmetadata', go, { once: true }); audio.load(); }
+      };
       audio.addEventListener('play', () => { pp.textContent = '❚❚'; A.guide(''); });
       audio.addEventListener('pause', () => { pp.textContent = '▶'; });
       audio.addEventListener('ended', () => { pp.textContent = '▶'; markRead(); A.confetti(40); SFX.win(); });
@@ -205,6 +227,7 @@
     } else {
       // بدون صوت: الصورة تتبع الجملة اللي الطفل بيقراها
       setSn(0, false);
+      jump = (k) => { showImg(k, true); setSn(ch.a[k][0], true); };
       sns.forEach((s) => s.addEventListener('click', () => { const i = +s.dataset.i; setSn(i, false); showImg(imgForSentence(i), true); if (i >= sns.length - 1) markRead(); }));
       const io = new IntersectionObserver((es) => {
         es.forEach((e) => { if (e.isIntersecting) { const i = +e.target.dataset.i; if (i > curSn) { setSn(i, false); showImg(imgForSentence(i), true); } if (i >= sns.length - 1) markRead(); } });
