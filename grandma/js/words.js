@@ -13,7 +13,7 @@
   const sayW = (w, L) => {
     SFX.stopSpeak(); if (wAud) { wAud.pause(); wAud = null; }
     if (L !== 'ar') { SFX.speak(wl(w, L), L); return; }
-    const a = new Audio(`audio/words/${w[0]}.mp3`); wAud = a; let fb = false;
+    const a = new Audio(`audio/words/${w[0]}.m4a`); wAud = a; let fb = false;
     const back = () => { if (!fb && wAud === a) { fb = true; SFX.speak(wl(w, 'ar'), 'ar'); } };
     a.addEventListener('error', back); a.play().catch((e) => { if (e && e.name === 'NotSupportedError') back(); });
   };
@@ -100,7 +100,7 @@
       const play = () => {
         stopS(); const a = ch.t && ch.t[si] !== undefined;
         if (!a) { SFX.speak(sen, L); return; }
-        const end = ch.t[si + 1] || ch.d; const au = new Audio(`audio/${L}/${String(c).padStart(2, '0')}.mp3`); sAud = au;
+        const end = ch.t[si + 1] || ch.d; const au = new Audio(`audio/${L}/${String(c).padStart(2, '0')}.m4a`); sAud = au;
         au.addEventListener('loadedmetadata', () => { au.currentTime = Math.max(0, ch.t[si] - .05); au.play().catch(() => {}); }, { once: true });
         // نقف في السكتة بعد الجملة بالظبط، قبل ما تبدأ الجملة اللي بعدها
         const stopAt = end - (ch.t[si + 1] ? .2 : 0); const iv = setInterval(() => { if (sAud !== au) { clearInterval(iv); return; } if (au.currentTime >= stopAt) { au.pause(); clearInterval(iv); } }, 30);

@@ -40,7 +40,7 @@
   const stopSnd = () => { if (snd) { snd.pause(); snd.src = ''; snd = null; } };
   function playSeg(n, seg) {
     stopSnd(); if (!seg) return;
-    const a = new Audio(`audio/${A.lang}/${String(n).padStart(2, '0')}.mp3`); snd = a;
+    const a = new Audio(`audio/${A.lang}/${String(n).padStart(2, '0')}.m4a`); snd = a;
     a.addEventListener('loadedmetadata', () => { a.currentTime = seg[0]; a.play().catch(() => {}); }, { once: true });
     a.addEventListener('timeupdate', () => { if (a.currentTime >= seg[1] + .15) a.pause(); });
   }
