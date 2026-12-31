@@ -62,7 +62,7 @@
       <p class="yi-hint">${A.esc(A.t('tapBook'))}</p>
       <button class="yi-skip">${A.esc(A.lang === 'ar' ? 'تخطَّ' : A.lang === 'en' ? 'Skip' : A.lang === 'fr' ? 'Passer' : 'Überspringen')}</button>
       <div class="yi-langs" id="introLang"></div>
-      <footer class="yi-sign"><span>${A.esc(A.t('author'))}</span><i></i><span class="logo"><img src="img/ui/ilh_logo.png" alt="">${A.esc(A.t('pub'))}</span></footer>
+      <footer class="yi-sign"><span>${A.esc(A.t('author'))}</span><i></i><span class="logo"><img src="img/ui/ilh_logo.png" alt="">${A.esc(A.t('pub'))}</span><small style="opacity:.75;font-size:.8em">v${A.VER}</small></footer>
       <button class="yi-replay">↺</button>
     </div>`;
     const st = A.$('.yi', view), chs = A.$$('.yi-ch', view), g1 = A.$('.g1', view), g2 = A.$('.g2', view), pull = A.$('.pull', view), yarn = A.$('.yi-yarn', view), tip = A.$('.yi-tip', view), tt = A.$('.yi-title text', view);

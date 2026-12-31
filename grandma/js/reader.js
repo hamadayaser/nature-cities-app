@@ -115,7 +115,7 @@
       return { s, x, y };
     }
     // صور مهمة أطرافها: حركة أهدى عشان مفيش حاجة تتقص
-    const GENTLE = { c14_12: .35 };
+    const GENTLE = { c14_12: .35, c08_43: .2, c17_56: .25, c17_74: .25 };
     const tf = (st, g = 1) => `scale(${(1 + (st.s - 1) * g).toFixed(4)}) translate(${(st.x * g).toFixed(3)}%,${(st.y * g).toFixed(3)}%)`;
     function startCamera(im, k, id) {
       const g = GENTLE[id] || 1;
