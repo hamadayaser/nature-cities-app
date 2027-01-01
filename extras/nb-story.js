@@ -84,6 +84,8 @@
         [17, 'a13', 'rain', { s: 'rain' }], [18, 'a14', 'storm', { s: 'thunder' }], [20, 'a15', 'rain', { s: 'pop' }], [22, 'a16', 'rain', { s: 'pop' }],
         [26, 'a17', 'sparkle', { s: 'chime' }], [27, 'a18', '', { s: 'pop' }], [34, 'a18', 'sparkle', { f: [50, 45], s: 'chime' }], [36, 'a19', 'drive', { s: 'whoosh' }]],
   };
+  // إصلاح (يناير 2027): ماينفعش نفس الصورة تظهر مرتين ورا بعض — المشهد المكرر بيتشال والصورة اللي قبله بتغطي نصه
+  Object.keys(STORY).forEach((k) => { STORY[k] = STORY[k].filter((x, i, a) => i === 0 || String(a[i - 1][1]) !== String(x[1])); });
   // حركة الكاميرا: كل صورة لها اتجاه مختلف عشان المشهد يفضل حي
   const CAM = ['zin', 'pl', 'zout', 'pr', 'pu', 'zin2'];
   const TR = ['tr-zoom', 'tr-slide', 'tr-iris', 'tr-rise'];

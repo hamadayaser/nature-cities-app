@@ -520,3 +520,19 @@ main:has(#view-home.active.h2-on){padding-bottom:4px!important;padding-top:10px!
 .nbx .dimg{flex:1 1 0;min-width:0;height:auto!important;max-height:none!important}
 .nbx .dimg img{width:100%!important;height:auto!important}
 @media (orientation: portrait){.nbx .diff{flex-direction:column;align-items:center!important}.nbx .dimg{width:100%;flex:none}}
+
+/* ===== إصلاح (يناير 2027): النص فوق النص =====
+   السبب: منطقة النص متغلّفة في .text-col (nb-layout.js) في كل الأجهزة، لكن .text-col كان ليه ستايل في الموبايل/التابلت بس.
+   على اللابتوب والشاشات القصيرة (ارتفاع 600 أو أقل)، .reader-split طوله ثابت والنص كان بيطوّل .text-col لحد آخر القصة،
+   فصف الجريد بيطلع برّا الإطار ويترسم فوق قسم «هل تعلم؟ وسؤال وجواب» اللي تحته. دلوقتي النص بيسكرول جوه إطاره دايمًا. */
+.reader-split>*{min-width:0;min-height:0}
+.text-col{display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0}
+.text-col .text-panel{overflow-y:auto}
+@media (orientation:landscape) and (max-height:600px){
+  .reader-split{grid-template-rows:minmax(0,1fr)}
+  .reader-split>.stage-panel,.reader-split>.text-col{height:100%;min-height:0}
+  .text-col .text-panel{flex:1 1 auto;min-height:0;height:auto!important;max-height:none!important}
+}
+@media (orientation:landscape) and (pointer:coarse){
+  .reader-split{grid-template-rows:minmax(0,1fr)}
+}
