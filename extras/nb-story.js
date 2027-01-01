@@ -86,6 +86,9 @@
   };
   // إصلاح (يناير 2027): ماينفعش نفس الصورة تظهر مرتين ورا بعض — المشهد المكرر بيتشال والصورة اللي قبله بتغطي نصه
   Object.keys(STORY).forEach((k) => { STORY[k] = STORY[k].filter((x, i, a) => i === 0 || String(a[i - 1][1]) !== String(x[1])); });
+  // ولقطتين شبه بعض ورا بعض (نفس الأبطال ونفس المكان): التانية بتتشال والصورة اللي قبلها بتكمّل
+  const NEAR = { 5: ['a15'], 10: ['a3'], 11: ['a17'] };
+  Object.keys(NEAR).forEach((k) => { if (STORY[k]) STORY[k] = STORY[k].filter((x) => !NEAR[k].includes(String(x[1]))); });
   // حركة الكاميرا: كل صورة لها اتجاه مختلف عشان المشهد يفضل حي
   const CAM = ['zin', 'pl', 'zout', 'pr', 'pu', 'zin2'];
   const TR = ['tr-zoom', 'tr-slide', 'tr-iris', 'tr-rise'];
