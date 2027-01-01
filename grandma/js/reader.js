@@ -134,22 +134,35 @@
       // الصورة اللي بتختفي تكمّل حركتها لحد ما تخلص الفيد وبعدين تقف
       const other = cams[1 - slot]; if (other) setTimeout(() => { other.stop = true; }, 1300);
     }
+    /* الانتقال بين الصور: الصورة الجديدة بتتحمّل وتتفك في الخلفية الأول، وبعدين بتتحط في طبقة فاضية وتظهر بفيد هادي.
+       (قبل كده الطبقة كانت بتبدأ تظهر وهي لسه شايلة صورة قديمة من مشهدين فاتوا، فكانت بتلمع لحظة وتتشال) */
+    let showTok = 0;
+    const decoded = (im) => (im.decode ? im.decode() : new Promise((r) => { if (im.complete) r(); else { im.onload = r; im.onerror = r; } })).catch(() => {});
+    function predecode(k) { if (!imgs[k]) return; const p = new Image(); p.decoding = 'async'; p.src = A.img(imgs[k][0]); decoded(p); }
     function showImg(k, playing) {
       if (k === curImg || k < 0) return; curImg = k;
       dots.forEach((d, i) => { d.classList.toggle('on', i === k); d.classList.toggle('past', i < k); });
       pvs[0].disabled = k === 0; pvs[1].disabled = k === imgs.length - 1;
       const [id, tag] = imgs[k];
-      layer = 1 - layer; const sc = scs[layer], im = A.$('img', sc);
-      im.src = A.img(id);
-      // حركة كاميرا هادية ومتعمّدة: زووم بطيء مع ميل ناحية مختلفة كل مرة
-      startCamera(im, k, id);
-      scs.forEach((s, i) => s.classList.toggle('on', i === layer));
-      // المؤثرات
-      fx.set(c === 6 || tag === 'festival' ? '' : PART[tag] || '');
-      tint.style.background = TINT[tag] || 'transparent'; tint.style.opacity = TINT[tag] ? 1 : 0;
-      if (['quake', 'cave', 'boom'].includes(tag)) { stage.classList.remove('shake'); void stage.offsetWidth; stage.classList.add('shake'); }
-      if (['storm', 'glass', 'genie', 'door'].includes(tag)) { flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go'); }
-      if (playing) SFX.fx(tag);
+      const tok = ++showTok;
+      const im = document.createElement('img'); im.alt = ''; im.decoding = 'async'; im.src = A.img(id);
+      decoded(im).then(() => {
+        if (tok !== showTok || !stage.isConnected) return;  // صورة تانية اتطلبت في النص، أو القارئ اتقفل
+        layer = 1 - layer; const sc = scs[layer];
+        // الطبقة اللي هتستقبل الصورة لازم تبقى مختفية تمامًا قبل ما الصورة تتحط فيها
+        sc.style.transition = 'none'; sc.classList.remove('on'); void sc.offsetWidth; sc.style.transition = '';
+        const old = A.$('img', sc); if (old) old.replaceWith(im); else sc.appendChild(im);
+        // حركة كاميرا هادية ومتعمّدة: زووم بطيء مع ميل ناحية مختلفة كل مرة
+        startCamera(im, k, id);
+        requestAnimationFrame(() => { scs.forEach((s, i) => s.classList.toggle('on', i === layer)); });
+        // المؤثرات
+        fx.set(c === 6 || tag === 'festival' ? '' : PART[tag] || '');
+        tint.style.background = TINT[tag] || 'transparent'; tint.style.opacity = TINT[tag] ? 1 : 0;
+        if (['quake', 'cave', 'boom'].includes(tag)) { stage.classList.remove('shake'); void stage.offsetWidth; stage.classList.add('shake'); }
+        if (['storm', 'glass', 'genie', 'door'].includes(tag)) { flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go'); }
+        if (playing) SFX.fx(tag);
+        predecode(k + 1);  // الصورة الجاية تبقى جاهزة من دلوقتي
+      });
     }
     function nextImgTime(k) {
       if (!hasA || !ch.a[k + 1]) return null;
